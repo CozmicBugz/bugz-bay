@@ -40,6 +40,17 @@
         "face": "down"
       },
       "label": "To Neighborhood"
+    },
+    {
+      "id": "home-kitchen-door",
+      "zone": [
+        0.25,
+        0.76,
+        0.1,
+        0.035
+      ],
+      "target": "home-kitchen",
+      "label": "To Kitchen"
     }
   ],
   "pieces": []
