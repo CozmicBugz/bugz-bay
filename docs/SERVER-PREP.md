@@ -45,11 +45,15 @@ the list of places, which is changing in the town rework.
 Messages are in `server/PROTOCOL.md`. Shape is provisional until the game side
 agrees.
 
-## What is built and checked (0.1.0)
+## What is built and checked (0.2.0)
 
 - `server/server.js` + `server/protocol.js`: Node 18+ and one dependency (`ws`).
 - Join, leave (polite / dropped / timeout / kicked), position broadcast,
   heartbeat, `/health`, clean shutdown on SIGTERM.
+- Chat (added in 0.2.0, protocol v1.1): a line goes to the players in the
+  sender's place, sender included. Sender id, name and place come from the
+  server. 1 to 200 characters, control characters stripped, 5 lines per 5
+  seconds per player. Nothing is stored.
 - Guards: player cap, message size cap, flood limit, input validation,
   optional Origin allow-list, name cleaning.
 - `npm test`: starts the real server as its own process and drives it with
@@ -82,8 +86,9 @@ agrees.
    "Play online" setting holding the server address. New source file must
    go into `package.json` build files or the packaged app ships without it.
 2. **LAN test**: server on the NAS, two machines on the home network.
-3. **Chat**: a `chat` message with length cap and rate limit, shown in the
-   existing speech bubbles.
+3. **Chat**: server side done in 0.2.0 (see `server/PROTOCOL.md`). Still to do on
+   the game side: send `chat`, draw the echoed line as plain text.
+   Whispers, moderation and history are not built.
 4. **Shared building**: only once the grid Build Mode data shape is
    settled. The server would then need to own that state and save it to
    disk (one JSON file on a NAS volume is enough at this size).

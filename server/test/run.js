@@ -244,6 +244,133 @@ async function main() {
   const ex = await Promise.race([srv.exited, sleep(4000).then(() => null)]);
   ok(ex && ex.code === 0, "server exits cleanly (code 0)", ex);
 
+  console.log("== chat (5 lines per 1200ms) ==");
+  const s4 = await startServer({ CHAT_WINDOW_MS: "1200", TICK_MS: "50" });
+  const isChat = (m) => m.t === "chat";
+  const quiet = async (c, label) => { await sleep(250); ok(!c.inbox.some(isChat), label, c.inbox.filter(isChat)); };
+
+  const preChat = client(s4.port); await preChat.open;
+  preChat.send({ t: "chat", text: "hi before hello" });
+  er = await preChat.next((m) => m.t === "error");
+  ok(er && er.code === "hello_first", "chat before hello is refused", er);
+  preChat.ws.terminate();
+
+  const ca = await join(s4.port, "Ann", { place: "cafe" });
+  const cb = await join(s4.port, "Bo", { place: "cafe" });
+  const cc = await join(s4.port, "Cy", { place: "park" });
+  ok(ca.welcome && ca.welcome.chat && ca.welcome.chat.maxLen === 200 && ca.welcome.chat.max === 5 && ca.welcome.chat.windowMs === 1200, "welcome tells the client the chat limits", ca.welcome && ca.welcome.chat);
+
+  console.log("-- same place hears it, other place does not");
+  const before = Date.now();
+  ca.send({ t: "chat", text: "hello cafe" });
+  let ch = await cb.next(isChat);
+  ok(ch && ch.id === ca.welcome.id && ch.name === "Ann" && ch.place === "cafe" && ch.text === "hello cafe", "B (same place) receives A's line with A's id, name and place", ch);
+  ok(ch && typeof ch.ts === "number" && ch.ts >= before - 5 && ch.ts <= Date.now() + 5, "the line carries the server's time", ch);
+  ok(ch && Object.keys(ch).sort().join(",") === "id,name,place,t,text,ts", "chat message has exactly t,id,name,place,text,ts", ch && Object.keys(ch));
+  let echo = await ca.next(isChat);
+  ok(echo && echo.id === ca.welcome.id && echo.text === "hello cafe" && echo.ts === ch.ts, "A gets its own line echoed back, same as B saw", echo);
+  await quiet(cc, "C (other place) hears nothing");
+  cb.send({ t: "chat", text: "hi Ann" });
+  ch = await ca.next(isChat);
+  ok(ch && ch.id === cb.welcome.id && ch.name === "Bo" && ch.text === "hi Ann", "A receives B's reply", ch);
+  await cb.next(isChat);
+  cc.send({ t: "chat", text: "anyone in the park?" });
+  echo = await cc.next(isChat);
+  ok(echo && echo.place === "park" && echo.text === "anyone in the park?", "C alone in the park still gets its own echo", echo);
+  await quiet(ca, "A (cafe) does not hear the park");
+  await quiet(cb, "B (cafe) does not hear the park");
+
+  console.log("-- moving place changes who hears");
+  cc.send({ t: "move", x: 0.5, y: 0.8, place: "cafe" });
+  await ca.next((m) => m.t === "state");
+  ca.inbox = ca.inbox.filter((m) => m.t !== "state"); cb.inbox = cb.inbox.filter((m) => m.t !== "state");
+  await sleep(1250);   /* let the chat window empty */
+  ca.send({ t: "chat", text: "welcome Cy" });
+  ch = await cc.next(isChat);
+  ok(ch && ch.id === ca.welcome.id && ch.place === "cafe" && ch.text === "welcome Cy", "after C walks into the cafe, C hears A", ch);
+  await ca.next(isChat); await cb.next(isChat);
+  cb.send({ t: "move", x: 0.2, y: 0.8, place: "park" });
+  await ca.next((m) => m.t === "state");
+  ca.send({ t: "chat", text: "Bo left" });
+  ch = await cc.next(isChat);
+  ok(ch && ch.text === "Bo left", "C (still in the cafe) hears the next line", ch);
+  await ca.next(isChat);
+  await quiet(cb, "B, who walked out to the park, no longer hears the cafe");
+  /* place is taken from the sender at send time, in the same breath as a move */
+  cb.send({ t: "move", x: 0.3, y: 0.8, place: "cafe" });
+  cb.send({ t: "chat", text: "back" });
+  ch = await ca.next(isChat);
+  ok(ch && ch.id === cb.welcome.id && ch.place === "cafe" && ch.text === "back", "a line sent right after a move uses the new place", ch);
+  await cb.next(isChat); await cc.next(isChat);
+
+  console.log("-- spoofing");
+  await sleep(1250);
+  cb.send({ t: "chat", text: "it is me", id: ca.welcome.id, name: "Ann", place: "park", ts: 1, to: cc.welcome.id });
+  ch = await ca.next(isChat);
+  ok(ch && ch.id === cb.welcome.id && ch.name === "Bo" && ch.place === "cafe" && ch.ts > 1000, "id, name, place and ts typed in by the client are ignored", ch);
+  ok(ch && ch.to === undefined, "extra client fields are not passed on", ch);
+  await cb.next(isChat); await cc.next(isChat);
+
+  console.log("-- text rules");
+  const refused = async (payload, code, label) => {
+    ca.send(payload);
+    const e = await ca.next((m) => m.t === "error");
+    ok(e && e.code === code, label, e);
+  };
+  await refused({ t: "chat", text: "" }, "chat_empty", "empty text is refused (chat_empty)");
+  await refused({ t: "chat", text: "   \n\t  " }, "chat_empty", "only spaces and line breaks is refused (chat_empty)");
+  await refused({ t: "chat", text: "\u0007\u0000\u001b" }, "chat_empty", "only control characters is refused (chat_empty)");
+  await refused({ t: "chat", text: "x".repeat(201) }, "chat_too_long", "201 characters is refused (chat_too_long)");
+  await refused({ t: "chat", text: 42 }, "chat_bad_text", "a number as text is refused (chat_bad_text)");
+  await refused({ t: "chat", text: ["hi"] }, "chat_bad_text", "a list as text is refused (chat_bad_text)");
+  await refused({ t: "chat" }, "chat_bad_text", "missing text is refused (chat_bad_text)");
+  await refused({ t: "chat", text: null }, "chat_bad_text", "null text is refused (chat_bad_text)");
+  await sleep(250);
+  ok(!cb.inbox.some(isChat) && !ca.inbox.some(isChat), "none of the 8 refused lines reached anyone", cb.inbox);
+  ok(ca.ws.readyState === 1 && ca.closed === null, "8 refused lines in a row did not disconnect the sender");
+  /* refused lines must not use up the flood allowance either */
+  ca.send({ t: "chat", text: "  a\u0007b\u0000c\nd\te\u009f  " });
+  ch = await cb.next(isChat);
+  ok(ch && ch.text === "abc d e", "control characters are stripped, line break and tab become a space, ends trimmed", ch);
+  await ca.next(isChat); await cc.next(isChat);
+  ca.send({ t: "chat", text: "y".repeat(200) });
+  ch = await cb.next(isChat);
+  ok(ch && ch.text.length === 200, "exactly 200 characters is accepted", ch && ch.text.length);
+  await ca.next(isChat); await cc.next(isChat);
+  const emoji = "\u{1F41B}".repeat(200);   /* 200 bugs = 400 UTF-16 units, 800 bytes */
+  ca.send({ t: "chat", text: emoji });
+  ch = await cb.next(isChat);
+  ok(ch && ch.text === emoji, "200 emoji count as 200 characters and arrive intact", ch && ch.text.length);
+  await ca.next(isChat); await cc.next(isChat);
+  ca.send({ t: "chat", text: "<b>hi</b> & \"quotes\" \u{1F468}\u200D\u{1F469}\u200D\u{1F467}" });
+  ch = await cb.next(isChat);
+  ok(ch && ch.text === "<b>hi</b> & \"quotes\" \u{1F468}\u200D\u{1F469}\u200D\u{1F467}", "markup-looking text and joined emoji pass through untouched (client must draw it as text)", ch);
+  await ca.next(isChat); await cc.next(isChat);
+
+  console.log("-- flood limit");
+  await sleep(1250);
+  for (let i = 1; i <= 7; i++) ca.send({ t: "chat", text: "spam " + i });
+  await sleep(300);
+  let got = cb.inbox.filter(isChat).map((m) => m.text);
+  ok(got.length === 5 && got[0] === "spam 1" && got[4] === "spam 5", "7 lines at once: only the first 5 are delivered", got);
+  let rate = ca.inbox.filter((m) => m.t === "error");
+  ok(rate.length === 2 && rate.every((m) => m.code === "chat_rate"), "the 2 extra lines each get error chat_rate", rate);
+  ok(ca.inbox.filter(isChat).length === 5, "the sender's echoes match what was delivered (5)", ca.inbox.filter(isChat).length);
+  ok(ca.ws.readyState === 1 && ca.closed === null, "going over the chat limit does not disconnect");
+  cb.send({ t: "chat", text: "Bo can still talk" });
+  ch = await ca.next((m) => isChat(m) && m.id === cb.welcome.id);
+  ok(ch && ch.text === "Bo can still talk", "the limit is per player: B is not blocked by A's flood", ch);
+  await cb.next((m) => isChat(m) && m.id === cb.welcome.id);   /* B's own echo */
+  await cc.next((m) => isChat(m) && m.id === cb.welcome.id);
+  ca.inbox = []; cb.inbox = []; cc.inbox = [];
+  await sleep(1300);
+  ca.send({ t: "chat", text: "calm again" });
+  ch = await cb.next(isChat);
+  ok(ch && ch.id === ca.welcome.id && ch.text === "calm again", "after the window passes A can chat again", ch);
+  h = await getHealth(s4.port);
+  ok(h.body.players === 3 && h.body.version === "0.2.0", "all 3 players still connected, server reports 0.2.0", h.body);
+  s4.child.kill("SIGTERM"); await s4.exited;
+
   console.log("== full town (MAX_PLAYERS=2) ==");
   const s2 = await startServer({ MAX_PLAYERS: "2" });
   const f1 = await join(s2.port, "One"); const f2 = await join(s2.port, "Two");

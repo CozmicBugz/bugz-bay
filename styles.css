@@ -348,3 +348,11 @@ body.scene-mode #btnPhoto{background-image:url(assets/ui/token.png),url(assets/u
 body.scene-mode #btnZoom{background-image:url(assets/ui/token.png),url(assets/ui/icons/magnifier.png);background-size:100% 100%,30px 30px;background-position:center,center;background-repeat:no-repeat}
 body.scene-mode #btnDecorate{width:auto;padding:0 22px;border-radius:0;background:url(assets/ui/plaque.png) center/100% 100% no-repeat;color:#fff3da;font-size:14px;font-family:var(--display);text-shadow:0 1px 0 rgba(74,44,20,.6)}
 body.scene-mode #btnBuild{width:auto;padding:0 22px;border-radius:0;background:url(assets/ui/plaque.png) center/100% 100% no-repeat;color:#fff3da;font-size:14px;font-family:var(--display);text-shadow:0 1px 0 rgba(74,44,20,.6)}
+@media(max-height:500px){
+  #creator{padding:6px}
+  .creator-card{max-height:calc(100vh - 12px);grid-template-columns:170px 1fr}
+  .creator-preview{padding:8px}
+  .creator-preview canvas{width:130px;height:170px}
+  .creator-form{padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .sheet-body,.sheet{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+}

@@ -47,7 +47,8 @@ var PLACES = {
   petshop:      { name: "Pet Shop",     kind: "indoor",  theme: "petshop", n: 3, wx: [.16, .84] },
   bank:         { name: "Bank",         kind: "indoor",  theme: "bank",   n: 3, wx: [.25, .75] },
   mia:          { name: "Mia's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
-  leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
+  leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
+  "home-kitchen": { name: "Kitchen",    kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
 };
 var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop"];
 var PLACE_ICON = { downtown: "🏙️", neighborhood: "🏘️", home: "🏠", garage: "🚗", market: "🛒", bank: "🏦", park: "🌳", beach: "🏖️", cafe: "☕", club: "🪩", arcade: "🕹️", petshop: "🐾" };
@@ -194,7 +195,7 @@ function blankSave() {
     owned: [], placed: {}, build: {}, walls: {}, floors: {}, cars: [], activeCar: null, catchBag: {},
     tickets: 0, /* Arcade tickets (v2.6) */
     clock: 600, weather: null,
-    ash: { bond: 0, lastFedDay: -1, gifts: 0, day: 0, giftDay: -1, petDay: -1, petCount: 0,
+    ash: { owned: false, bond: 0, lastFedDay: -1, gifts: 0, day: 0, giftDay: -1, petDay: -1, petCount: 0,
            pet: { treats: 0, ball: false, collars: ["red"], collar: "red", ballDay: -1, ballCount: 0 } }, /* Ash care (v2.12); Pet Shop goods (v2.13) live in ash.pet */
     lastDay: today(), daily: { quests: {}, bonus: false },
     stats: { visits: 0, waves: 0, dances: 0, drives: 0, chats: 0, purchases: 0, shifts: 0 },
@@ -219,7 +220,8 @@ function load() {
     S.placed = d.placed || {}; S.build = d.build || {}; S.walls = d.walls || {}; S.floors = d.floors || {};
     S.cars = d.cars || []; S.owned = d.owned || []; S.flags = d.flags || {}; S.catchBag = d.catchBag || {};
     delete S.friends; /* v2.14: NPC friendship retired — old saves load fine, the field is dropped */
-    S.ash = Object.assign(blankSave().ash, d.ash || {}); /* v2.12: old saves get Ash defaults (bond 0) */
+    S.ash = Object.assign(blankSave().ash, d.ash || {});
+    if (d.ash && d.ash.owned === undefined && d.started) S.ash.owned = true; /* pre-rule saves keep their pet */ /* v2.12: old saves get Ash defaults (bond 0) */
     S.ash.pet = Object.assign(blankSave().ash.pet, (d.ash && d.ash.pet) || {}); /* v2.13: pre-Pet-Shop saves get red collar, no ball, 0 treats */
     if (!Array.isArray(S.ash.pet.collars) || !S.ash.pet.collars.length) S.ash.pet.collars = ["red"];
     if (S.ash.pet.collars.indexOf("red") < 0) S.ash.pet.collars.unshift("red"); /* red is free, always owned */
@@ -1322,6 +1324,9 @@ function buildPetShop() {
   var html = '<p class="hint">The sign over the counter reads: "Everything here is for him." 🐾 You have <b>' + fmt(S.coins) + "</b> coins — " +
     "🦴 <b>" + pet.treats + "</b> Gourmet Biscuit" + (pet.treats === 1 ? "" : "s") + " in your pocket" +
     (pet.ball ? ", a 🎾 Fetch Ball" : "") + ", and Ash is wearing his <b>" + collarDef().n + "</b> collar.</p>";
+  if (!S.ash.owned && !S.player.admin) {
+    html += '<div class="section-t">Adopt a pet</div><div class="grid"><div class="item"><div class="thumb">🐶</div><div class="nm">Puppy</div><div class="ds">Your very own follower — name it, feed it, play fetch.</div><div class="row">' + money(500) + '<button class="buy" data-pet-adopt="1"' + (S.coins < 500 ? " disabled" : "") + '>Adopt</button></div></div></div>';
+  }
   html += '<div class="section-t">For Ash</div><div class="grid">';
   /* premium treats — repeatable */
   html += '<div class="item">' +
@@ -1366,6 +1371,10 @@ function buildPetShop() {
     toast(label);
     buildPetShop();
   }
+  var ab = $("#sheetBody [data-pet-adopt]");
+  if (ab) ab.onclick = function () {
+    petBuy(500, function () { S.ash.owned = true; }, "Welcome home, pup! 🐶");
+  };
   var tb = $("#sheetBody [data-pet-treat]");
   if (tb) tb.onclick = function () {
     petBuy(TREAT_PRICE, function () { petState().treats++; }, "Bought a Gourmet Biscuit 🦴");
@@ -1858,7 +1867,8 @@ var SCENES = {
   mia: {"place": "mia", "bg": "bg.png", "walk": [[0.02, 0.745], [0.98, 0.745], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.869, "y": 0.845, "face": "down"}, "doors": [{"id": "mia-door", "zone": [0.819, 0.745, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.55, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "../pieces-shared/plant.png", "x": 0.25, "y": 0.78, "footprint": [0.225, 0.745, 0.05, 0.035]}, {"file": "pieces/bookshelf.png", "x": 0.68, "y": 0.775, "footprint": [0.615, 0.745, 0.13, 0.03]}, {"file": "pieces/pink-sofa.png", "x": 0.43, "y": 0.805, "footprint": [0.345, 0.745, 0.17, 0.06], "sit": {"x": 0.43, "y": 0.81, "face": "down"}}]},
   leo: {"place": "leo", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.128, "y": 0.86, "face": "down"}, "doors": [{"id": "leo-door", "zone": [0.078, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.802, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "pieces/floor-lamp.png", "x": 0.8, "y": 0.79, "footprint": [0.78, 0.76, 0.04, 0.03]}, {"file": "pieces/tv-stand.png", "x": 0.915, "y": 0.79, "footprint": [0.855, 0.76, 0.12, 0.03]}, {"file": "pieces/round-table.png", "x": 0.36, "y": 0.8, "footprint": [0.33, 0.76, 0.06, 0.04]}, {"file": "pieces/mint-sofa.png", "x": 0.62, "y": 0.82, "footprint": [0.518, 0.76, 0.204, 0.06], "sit": {"x": 0.655, "y": 0.825, "face": "right"}}]},
   garage: {"place": "garage", "bg": "bg.png", "walk": [[0.02, 0.725], [0.98, 0.725], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.114, "y": 0.83, "face": "down"}, "doors": [{"id": "garage-door", "zone": [0.064, 0.725, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.127, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "pieces/workbench.png", "x": 0.331, "y": 0.762, "footprint": [0.258, 0.727, 0.146, 0.035]}, {"file": "pieces/tool-chest.png", "x": 0.862, "y": 0.762, "footprint": [0.819, 0.727, 0.086, 0.035]}, {"file": "pieces/tyre-stack.png", "x": 0.943, "y": 0.76, "footprint": [0.91, 0.727, 0.066, 0.033]}]},
-  home: {"place": "home", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "home-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.311, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": []}
+  home: {"place": "home", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "home-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.311, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}, {"id": "home-kitchen-door", "zone": [0.25, 0.76, 0.1, 0.035], "target": "home-kitchen", "label": "To Kitchen"}], "pieces": []},
+  "home-kitchen": {"place": "home-kitchen", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "kitchen-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "home", "label": "To My Home", "spawn": {"x": 0.3, "y": 0.84, "face": "down"}}], "pieces": [{"file": "pieces/fridge.png", "x": 0.37, "y": 0.79, "footprint": [0.324, 0.76, 0.092, 0.03], "interact": "kitchen-fridge"}, {"file": "pieces/stove.png", "x": 0.591, "y": 0.79, "footprint": [0.541, 0.76, 0.1, 0.03], "interact": "kitchen-stove"}, {"file": "pieces/breakfast-table.png", "x": 0.8, "y": 0.89, "footprint": [0.755, 0.85, 0.09, 0.04]}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -1950,7 +1960,7 @@ function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
   var fidx = { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
   if (fidx === undefined) fidx = 0;
   var row = seated ? 4 : fidx;
-  var col = seated ? fidx : (moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0);
+  var col = seated ? fidx : (moving ? (Math.floor(walk * .5) % 4) : 0);
   var dw = fw / 1920 * W * scale, dh = fh / 1080 * H * scale;
   shadow(x, y + 2, dw * .32, .2);
   ctx.drawImage(img, col * fw, row * fh, fw, fh, x - dw / 2, y - dh, dw, dh);
@@ -3548,8 +3558,9 @@ function draw(t) {
   var scn = sceneOf();
   if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
   if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
-  var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
+  if (S.ash.owned || S.player.admin) { var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp }); }
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
+  for (var nid in NET.players) { var np = NET.players[nid]; if (np.place === S.place) { var nsp = posOf(np); list.push({ t: "remote", d: nsp.d, sp: nsp, np: np }); } }
   list.sort(function (a, b) { return a.d - b.d; });
 
   for (var q = 0; q < list.length; q++) {
@@ -3572,6 +3583,12 @@ function draw(t) {
       ctx.beginPath(); ctx.arc(o.sp.x - 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, -.9, .9); ctx.stroke();
       ctx.beginPath(); ctx.arc(o.sp.x + 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, Math.PI - .9, Math.PI + .9); ctx.stroke();
       ctx.restore();
+    } else if (o.t === "remote") {
+      if (!sceneOf() || !drawSheet("assets/scenes/characters/player-sheet.png", 240, 300, o.sp.x, o.sp.y, sceneScale(o.np.y), o.np.face, 0, false, o.np.action === "sit"))
+        drawPerson(o.sp.x, o.sp.y, k * 1.15 * sceneScale(o.np.y), { skin: (o.np.look || {}).skin, hair: (o.np.look || {}).hair, shirt: (o.np.look || {}).shirt }, { face: o.np.face });
+      ctx.font = "900 " + Math.round(11.5 * k) + "px Nunito, sans-serif";
+      ctx.textAlign = "center"; ctx.fillStyle = "rgba(27,20,48,.78)";
+      ctx.fillText(o.np.name || "Bug", o.sp.x, o.sp.y + 12 * k);
     } else if (o.t === "worker") {
       drawCafeWorker(t);
     } else if (o.t === "prop") {
@@ -3756,7 +3773,7 @@ function updateActors(dt) {
         else { var ws = Math.min(wd, aStep); ash.x += wdx / wd * ws; ash.y += wdy / wd * ws; }
       }
     } else if (aProg >= aStep * .35) ash.path = null;
-    ash.walk += dt * .02;
+    ash.walk += dt * .013;
     ash.moving = true;
     var asdx = adx, asdy = ady;
     if (isIso()) { asdx = adx - ady; asdy = (adx + ady) * .5; }
@@ -3904,6 +3921,8 @@ stage.addEventListener("pointerdown", function (e) {
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
   if (pieceHit && pieceHit.interact === "bank-allowance") { collectAllowance(); return; }
   if (pieceHit && pieceHit.interact === "petshop") { openSheet("petshop"); return; }
+  if (pieceHit && pieceHit.interact === "kitchen-fridge") { eat(itemDef("fridge")); if (S.ash.owned || S.player.admin) feedAsh(); return; }
+  if (pieceHit && pieceHit.interact === "kitchen-stove") { toast("Cooking something tasty 🍳"); addXP(3); sfx("click"); return; }
   if (pieceHit && /tv-stand/.test(pieceHit.file || "")) { say(S.player.name, "Watching something good 📺", player.x, player.y - .12); addXP(2); sfx("click"); return; }
   if (pieceHit && pieceHit.interact && pieceHit.interact.indexOf("arcade-") === 0) {
     var ag = pieceHit.interact.slice(7);
@@ -4439,6 +4458,7 @@ $("#chatForm").addEventListener("submit", function (e) {
   inp.value = "";
   chatLine(S.player.name, v);
   say(S.player.name, v, player.x, player.y - .12);
+  if (typeof netChat === "function") netChat(v);
   S.stats.chats++; qTick("chat3"); addXP(2);
 });
 
@@ -5359,4 +5379,88 @@ window.addEventListener("beforeunload", function () {
     localStorage.setItem("yoworld-wallet", JSON.stringify({ coins: S.coins }));
   } catch (e) {}
 });
+
+/* Online play (local proof): opt-in, offline-safe. Connect with
+   ?online=1 or localStorage bugzbay-online=1. No server = single-player. */
+var NET = { ws: null, id: null, players: {}, lastSend: 0 };
+function netConnect() {
+  try {
+    var want = /[?&]online=1/.test(location.search) || localStorage.getItem("bugzbay-online") === "1";
+    if (!want || NET.ws) return;
+    var srv = (location.search.match(/[?&]server=([^&]+)/) || [])[1] || localStorage.getItem("bugzbay-server") || "localhost:8787";
+    var ws = new WebSocket("ws://" + decodeURIComponent(srv));
+    NET.ws = ws;
+    ws.onopen = function () {
+      ws.send(JSON.stringify({ t: "hello", v: 1, name: S.player.name,
+        look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory },
+        place: S.place, x: player.x, y: player.y, face: player.face }));
+    };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.t === "welcome") { NET.id = m.id; (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
+      else if (m.t === "join") NET.players[m.player.id] = m.player;
+      else if (m.t === "state") (m.players || []).forEach(function (pl) { Object.assign(NET.players[pl.id] || (NET.players[pl.id] = {}), pl); });
+      else if (m.t === "leave") delete NET.players[m.id];
+      else if (m.t === "chat" && NET.players[m.id]) say(NET.players[m.id].name || "Bug", m.text, NET.players[m.id].x, NET.players[m.id].y - .12);
+    };
+    ws.onclose = function () { NET.ws = null; NET.players = {}; };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  } catch (e) { NET.ws = null; }
+}
+function netTick() {
+  if (!NET.ws || NET.ws.readyState !== 1) return;
+  var t = now(); if (t - NET.lastSend < 100) return;
+  NET.lastSend = t;
+  NET.ws.send(JSON.stringify({ t: "move", x: player.x, y: player.y, face: player.face, action: player.action || null, place: S.place }));
+}
+function netChat(text) {
+  if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify({ t: "chat", text: text }));
+}
+setTimeout(netConnect, 1500);
+setInterval(netTick, 100);
+
+/* Gamepad (Xbox layout): additive, no pad = no change. */
+var padPrev = {};
+function padTick() {
+  var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+  var gp = null;
+  for (var i = 0; i < gps.length; i++) if (gps[i] && gps[i].connected) { gp = gps[i]; break; }
+  if (!gp) return;
+  var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, dz = .25;
+  heldDirs.left = ax < -dz || !!(gp.buttons[14] && gp.buttons[14].pressed);
+  heldDirs.right = ax > dz || !!(gp.buttons[15] && gp.buttons[15].pressed);
+  heldDirs.up = ay < -dz || !!(gp.buttons[12] && gp.buttons[12].pressed);
+  heldDirs.down = ay > dz || !!(gp.buttons[13] && gp.buttons[13].pressed);
+  function edge(idx) {
+    var down = !!(gp.buttons[idx] && gp.buttons[idx].pressed);
+    var was = !!padPrev[idx]; padPrev[idx] = down;
+    return down && !was;
+  }
+  if (edge(0)) { /* A: interact in front */
+    var fx = player.x + (player.face === "left" ? -.06 : player.face === "right" ? .06 : 0);
+    var fy = player.y + (player.face === "up" ? -.06 : player.face === "down" ? .06 : 0);
+    var pc = scenePieceAt({ x: fx, y: fy });
+    if (workerAt({ x: fx, y: fy })) { talkToWorker(); openSheet("cafe-order"); }
+    else if (pc && pc.interact === "shop") openSheet("shop");
+    else if (pc && pc.sit) { setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.sitFace = pc.sit.face || null; }
+  }
+  if (edge(1)) { closeCtx(); closeSheet(); } /* B: close */
+}
+setInterval(padTick, 50);
+
+/* Touch: long-press = right-click */
+(function () {
+  var lpTimer = null, lpX = 0, lpY = 0;
+  document.addEventListener("touchstart", function (e) {
+    var t = e.touches[0]; lpX = t.clientX; lpY = t.clientY;
+    lpTimer = setTimeout(function () {
+      var ev = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: lpX, clientY: lpY });
+      (document.elementFromPoint(lpX, lpY) || document.body).dispatchEvent(ev);
+    }, 550);
+  }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(function (n) {
+    document.addEventListener(n, function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }, { passive: true });
+  });
+})();
+
 })();

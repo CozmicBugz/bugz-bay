@@ -1,4 +1,10 @@
-# BugzVille town protocol v1 (provisional)
+# BugzVille town protocol v1.1 (provisional)
+
+v1.1 is v1 plus **chat** (server 0.2.0). Nothing in v1 changed: `hello`
+still says `"v":1`, and a client that never sends `chat` works as before.
+A v1 client that ignores message types it does not know is unaffected,
+because `chat` is only ever sent to players in the place of someone who
+chatted.
 
 Status: **provisional**. Built from reading the game at bugzville main
 `ea185a7` (v2.14.0). The game side has agreed to follow this file. Every
@@ -24,6 +30,7 @@ message, always with a `t` (type) field. Max message size 4096 bytes.
 ```json
 {"t":"hello","v":1,"name":"Bugz","look":{"shirt":"#ff9ec4"},"place":"downtown","x":0.5,"y":0.78,"face":"down"}
 {"t":"move","x":0.31,"y":0.72,"face":"left","action":null,"place":"park"}
+{"t":"chat","text":"hi everyone"}
 {"t":"ping","ts":1766500000000}
 {"t":"leave"}
 ```
@@ -33,15 +40,18 @@ message, always with a `t` (type) field. Max message size 4096 bytes.
 - `move` needs `x` and `y`. `face`, `action`, `place` are optional and keep
   their last value when left out. Send it when something changes; sending
   faster than the server tick (100 ms) gains nothing.
+- `chat` carries only `text`. Anything else in the message (`id`, `name`,
+  `place`, `ts`, ...) is ignored. See **Chat** below.
 - `ping` is optional (for showing latency). The answer echoes `ts`.
 - `leave` is the polite exit. Closing the socket works too.
 
 ## Server to client
 
 ```json
-{"t":"welcome","v":1,"id":"58d5abfa","room":"town","you":{...player},"players":[{...player}],"tickMs":100,"heartbeatMs":10000,"maxPlayers":32}
+{"t":"welcome","v":1,"id":"58d5abfa","room":"town","you":{...player},"players":[{...player}],"tickMs":100,"heartbeatMs":10000,"maxPlayers":32,"chat":{"maxLen":200,"max":5,"windowMs":5000}}
 {"t":"join","player":{...player}}
 {"t":"state","players":[{"id":"58d5abfa","place":"park","x":0.31,"y":0.72,"face":"left","action":null}]}
+{"t":"chat","id":"58d5abfa","name":"Bugz","place":"cafe","text":"hi everyone","ts":1766500000123}
 {"t":"leave","id":"58d5abfa","reason":"left"}
 {"t":"pong","ts":1766500000000,"now":1766500000012}
 {"t":"error","code":"bad_xy"}
@@ -49,7 +59,8 @@ message, always with a `t` (type) field. Max message size 4096 bytes.
 ```
 
 - `welcome`: your id, yourself as the server stored you, and everyone
-  already in town.
+  already in town. `chat` holds the chat limits this server runs with, so
+  the client can cap its input box instead of guessing.
 - `join`: somebody new arrived.
 - `state`: sent every tick, only for players who moved since the last tick,
   and never containing yourself. Many moves inside one tick arrive as one
@@ -59,7 +70,50 @@ message, always with a `t` (type) field. Max message size 4096 bytes.
   too many bad messages).
 - `error` codes: `bad_json`, `bad_message`, `unknown_type`, `hello_first`,
   `already_joined`, `bad_version`, `room_full`, `bad_xy`, `bad_face`,
-  `bad_action`, `bad_place`. A refused message changes nothing.
+  `bad_action`, `bad_place`, and for chat `chat_bad_text`, `chat_empty`,
+  `chat_too_long`, `chat_rate`. A refused message changes nothing.
+
+## Chat (added in v1.1)
+
+**Who sent it.** The server fills in `id`, `name` and `place` from its own
+record of the sender, and `ts` from its own clock (milliseconds). The
+client cannot set any of them. `name` is the cleaned name from `hello`.
+
+**Who hears it.** Only the players whose `place` equals the sender's
+`place` at the moment the line arrives, and that includes the sender. The
+echo back to the sender is the confirmation: show a line when the echo
+arrives, not when the player presses Enter, and what is on screen is
+exactly what everyone else got. A player who walks into a place hears
+lines from then on; there is no history. A `move` that changes `place`
+takes effect at once, so a `chat` sent right after it goes to the new
+place.
+
+**Text rules.**
+
+- `text` must be a string. Anything else: `chat_bad_text`.
+- Tabs and line breaks become a space, every other control character is
+  removed, then the ends are trimmed.
+- What is left must be 1 to 200 characters. Characters are counted as
+  code points, so one emoji counts as 1 (a joined emoji such as a family
+  counts each part). Nothing left: `chat_empty`. More than 200:
+  `chat_too_long`. Lines are refused, never cut short.
+- Emoji and every other printable character pass through as they are.
+  **`<`, `>` and `&` are not stripped or escaped.** The server never reads
+  chat as markup. The client must draw `text` as plain text (canvas
+  `fillText`, or `textContent` in a page) and never put it into `innerHTML`.
+
+**Flood limit.** 5 lines per 5 seconds for each player (a sliding window;
+only delivered lines count). A line over the limit gets
+`{"t":"error","code":"chat_rate"}` and is dropped.
+
+**Refused chat never disconnects.** The four `chat_*` errors do not count
+toward the 5-bad-messages kick (4007), so typing too much or too fast
+cannot throw a player out. The overall 40-messages-a-second guard (4008)
+still applies to chat like every other message.
+
+**Not in this step:** whispers or private messages, any moderation or word
+filter, mute or block, chat history or saving anything to disk, and the
+wallet, premium and inventory economy. Those are separate pieces of work.
 
 ## Heartbeat
 
@@ -83,7 +137,7 @@ game needs no heartbeat code.
 | 4007 | 5 bad messages |
 | 4008 | more than 40 messages in a second |
 
-## Not in v1 on purpose
+## Not in v1.1 on purpose
 
-Chat, emotes beyond `action`, placed furniture and buildings, Ash, friends,
-coins. See `docs/SERVER-PREP.md` for the order they would come in.
+Emotes beyond `action`, placed furniture and buildings, Ash, friends,
+coins, and the chat extras listed above. See `docs/SERVER-PREP.md` for the order they would come in.

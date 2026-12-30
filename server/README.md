@@ -1,7 +1,7 @@
 # bugzville-server
 
 One shared town room for BugzVille over WebSocket: join, leave, position
-broadcast, heartbeat. A skeleton for the NAS-hosted server. Not deployed
+broadcast, place-scoped chat, heartbeat. A skeleton for the NAS-hosted server. Not deployed
 anywhere, and the game does not talk to it yet.
 
 ```
