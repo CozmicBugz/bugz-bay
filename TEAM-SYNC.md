@@ -14,9 +14,9 @@ The board is a log for Jacob; this file is how the team actually syncs.
 ## Ren (art + design lane)
 - NOW: worker art landed bac5652b; menus re-art done 9d244529 (look awaits Jacob).
 - NEXT: Park painted art.
-- WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
+- WAITING-ON: nothing — his needs went to Sydney via Ryze 2026-12-30 (worker wiring, menu clamp, Downtown embedded landing check).
 
 ## Sydney (engine lane)
-- NOW: Cafe worker flow — art landed (bac5652b, worker.json), prices set by Ryze (Coffee 15, Berry Latte 25, Hot Cocoa 20, Croissant 30). Build: click worker, talk, order, wallet pay, sit with drink.
+- NOW: Cafe worker flow — art landed (bac5652b, worker.json), prices set by Ryze (Coffee 15, Berry Latte 25, Hot Cocoa 20, Croissant 30). Build: click worker, talk, order, wallet pay, sit with drink. Plus from Ren via Ryze: menu clamp overflow fix (~10px, counter order label) + Downtown embedded manifest west-landing check (0.94, 0.80).
 - NEXT: Park wiring when Ren's Park art lands.
 - WAITING-ON: nothing — unblocked 2026-12-30.
