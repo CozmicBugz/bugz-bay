@@ -194,7 +194,7 @@ function blankSave() {
     owned: [], placed: {}, build: {}, walls: {}, floors: {}, cars: [], activeCar: null, catchBag: {},
     tickets: 0, /* Arcade tickets (v2.6) */
     clock: 600, weather: null,
-    ash: { bond: 0, lastFedDay: -1, gifts: 0, day: 0, giftDay: -1, petDay: -1, petCount: 0,
+    ash: { owned: false, bond: 0, lastFedDay: -1, gifts: 0, day: 0, giftDay: -1, petDay: -1, petCount: 0,
            pet: { treats: 0, ball: false, collars: ["red"], collar: "red", ballDay: -1, ballCount: 0 } }, /* Ash care (v2.12); Pet Shop goods (v2.13) live in ash.pet */
     lastDay: today(), daily: { quests: {}, bonus: false },
     stats: { visits: 0, waves: 0, dances: 0, drives: 0, chats: 0, purchases: 0, shifts: 0 },
@@ -219,7 +219,8 @@ function load() {
     S.placed = d.placed || {}; S.build = d.build || {}; S.walls = d.walls || {}; S.floors = d.floors || {};
     S.cars = d.cars || []; S.owned = d.owned || []; S.flags = d.flags || {}; S.catchBag = d.catchBag || {};
     delete S.friends; /* v2.14: NPC friendship retired — old saves load fine, the field is dropped */
-    S.ash = Object.assign(blankSave().ash, d.ash || {}); /* v2.12: old saves get Ash defaults (bond 0) */
+    S.ash = Object.assign(blankSave().ash, d.ash || {});
+    if (d.ash && d.ash.owned === undefined && d.started) S.ash.owned = true; /* pre-rule saves keep their pet */ /* v2.12: old saves get Ash defaults (bond 0) */
     S.ash.pet = Object.assign(blankSave().ash.pet, (d.ash && d.ash.pet) || {}); /* v2.13: pre-Pet-Shop saves get red collar, no ball, 0 treats */
     if (!Array.isArray(S.ash.pet.collars) || !S.ash.pet.collars.length) S.ash.pet.collars = ["red"];
     if (S.ash.pet.collars.indexOf("red") < 0) S.ash.pet.collars.unshift("red"); /* red is free, always owned */
@@ -1322,6 +1323,9 @@ function buildPetShop() {
   var html = '<p class="hint">The sign over the counter reads: "Everything here is for him." 🐾 You have <b>' + fmt(S.coins) + "</b> coins — " +
     "🦴 <b>" + pet.treats + "</b> Gourmet Biscuit" + (pet.treats === 1 ? "" : "s") + " in your pocket" +
     (pet.ball ? ", a 🎾 Fetch Ball" : "") + ", and Ash is wearing his <b>" + collarDef().n + "</b> collar.</p>";
+  if (!S.ash.owned && !S.player.admin) {
+    html += '<div class="section-t">Adopt a pet</div><div class="grid"><div class="item"><div class="thumb">🐶</div><div class="nm">Puppy</div><div class="ds">Your very own follower — name it, feed it, play fetch.</div><div class="row">' + money(500) + '<button class="buy" data-pet-adopt="1"' + (S.coins < 500 ? " disabled" : "") + '>Adopt</button></div></div></div>';
+  }
   html += '<div class="section-t">For Ash</div><div class="grid">';
   /* premium treats — repeatable */
   html += '<div class="item">' +
@@ -1366,6 +1370,10 @@ function buildPetShop() {
     toast(label);
     buildPetShop();
   }
+  var ab = $("#sheetBody [data-pet-adopt]");
+  if (ab) ab.onclick = function () {
+    petBuy(500, function () { S.ash.owned = true; }, "Welcome home, pup! 🐶");
+  };
   var tb = $("#sheetBody [data-pet-treat]");
   if (tb) tb.onclick = function () {
     petBuy(TREAT_PRICE, function () { petState().treats++; }, "Bought a Gourmet Biscuit 🦴");
@@ -3548,7 +3556,7 @@ function draw(t) {
   var scn = sceneOf();
   if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
   if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
-  var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
+  if (S.ash.owned || S.player.admin) { var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp }); }
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   list.sort(function (a, b) { return a.d - b.d; });
 
