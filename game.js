@@ -3647,7 +3647,7 @@ function draw(t) {
   }
   var car = null;
   for (var ci = 0; ci < S.cars.length; ci++) if (S.cars[ci].id === S.activeCar) car = S.cars[ci];
-  if (car && (place.kind === "outdoor" || S.place === "garage")) { /* v2.15: cars park in the iso town + garage */
+  if (car && ((place.kind === "outdoor" && !sceneOf()) || S.place === "garage")) { /* v2.15: cars park in the iso town + garage */
     var cdef = itemDef(car.itemId);
     var cp = (car.park && car.park[S.place]) || { x: .64, y: .87 };
     if (cdef) { var cps = posOf(cp); drawCar(cdef, cps.x, cps.y, k * 1.15); }
@@ -3795,6 +3795,7 @@ function updateActors(dt) {
         else { var ws = Math.min(wd, aStep); ash.x += wdx / wd * ws; ash.y += wdy / wd * ws; }
       }
     } else if (aProg >= aStep * .35) ash.path = null;
+    if (sceneOf() && sceneBlocked(ash.x, ash.y)) { var ac = clampToWalk(sceneOf(), ash.x, ash.y); ash.x = ac.x; ash.y = ac.y; }
     ash.walk += dt * .013;
     ash.moving = true;
     var asdx = adx, asdy = ady;
@@ -4027,7 +4028,7 @@ stage.addEventListener("pointerdown", function (e) {
   }
   var car = null;
   for (var ci = 0; ci < S.cars.length; ci++) if (S.cars[ci].id === S.activeCar) car = S.cars[ci];
-  if (car && (PLACES[S.place].kind === "outdoor" || S.place === "garage")) {
+  if (car && ((PLACES[S.place].kind === "outdoor" && !sceneOf()) || S.place === "garage")) {
     var cp = car.park && car.park[S.place];
     if (cp && distPx(cp, px) < 60 * k) { drive(); return; }
   }
@@ -4436,7 +4437,7 @@ function goTo(place, spawn) {
   seedHouse(place); if (place === "cafe") seedCafe();
   makeNPCs(place);
   $("#locName").textContent = p.name;
-  var bb = $("#btnBuild"); if (bb) bb.style.display = place === "neighborhood" ? "" : "none";
+  var bb = $("#btnBuild"); if (bb) bb.style.display = (place === "neighborhood" && !sceneOf()) ? "" : "none";
   $$("[data-go]").forEach(function (b) { b.classList.toggle("active", b.dataset.go === place); });
   var car = null;
   for (var i = 0; i < S.cars.length; i++) if (S.cars[i].id === S.activeCar) car = S.cars[i];
