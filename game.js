@@ -3471,8 +3471,7 @@ function updateAmbient(dt) {
     amb.steamT -= dt;
     if (amb.steamT <= 0) {
       amb.steamT = 280;
-      var srcs = [{ x: .34, y: .12 }, { x: .62, y: .12 }];
-      (S.placed.cafe || []).forEach(function (it) { var d = itemDef(it.id); if (d && d.kind === "table") srcs.push({ x: it.x, y: it.y }); });
+      var srcs = [{ x: .80, y: .60 }];
       var sp = pick(srcs), spp = posOf(sp);
       amb.steam.push({ sx: spp.x + rnd(-6, 6), sy: spp.y - 24 * (W / 900), life: 1, seed: rnd(0, 6.28) });
       if (amb.steam.length > 14) amb.steam.shift();
@@ -3690,6 +3689,7 @@ function draw(t) {
   }
   drawFishing(t);
   drawAmbient(t);
+  drawLeaves(t);
   drawBubbles(t);
   drawShiftOrder();
   drawEmotes(t);
@@ -3824,7 +3824,7 @@ function say(who, text, x, y) {
 
 /* Ambient: wind leaves outdoors, water sparkles, sway pieces. */
 var leaves = [];
-function drawAmbient(t) {
+function drawLeaves(t) {
   if (!sceneOf()) return;
   var outdoor = ["downtown","neighborhood","park","beach"].indexOf(S.place) >= 0;
   if (!outdoor) { leaves = []; return; }
@@ -4012,7 +4012,7 @@ stage.addEventListener("pointerdown", function (e) {
   if (shift && shift.order && distPx(shift.order, px) < 62 * k + 14) { serveOrder(); return; }
 
   /* 2) objects */
-  var placed = S.placed[S.place] || [];
+  var placed = (sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
   var obj = null, objD = Infinity;
   for (var j = 0; j < placed.length; j++) {
     var dd = distPx(placed[j], px);
