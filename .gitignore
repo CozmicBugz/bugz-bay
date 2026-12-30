@@ -8,3 +8,7 @@ out/
 # Packaged app binaries (rebuildable output)
 *.exe
 *.AppImage
+
+# Android (Capacitor) build staging + signing material
+www/
+*.keystore

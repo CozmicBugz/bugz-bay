@@ -1,0 +1,94 @@
+# Builds the signed Android APK (Capacitor wrapper around the same web game)
+# and uploads it + latest-android.json to the named GitHub Release.
+# The in-app updater polls latest-android.json from the newest release.
+# Signing material lives ONLY in GitHub Secrets (base64 keystore + passwords);
+# the keystore itself is never committed.
+
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the APK to"
+        required: true
+        default: "v2.20.0"
+      ref:
+        description: "Git ref to build from (defaults to the tag)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref != '' && inputs.ref || inputs.tag }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Stage web files + sync Capacitor
+        run: |
+          npm run stage:www
+          npx cap sync android
+
+      - name: Set version from package.json
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          IFS='.' read -r MAJ MIN PAT <<< "$VER"
+          CODE=$((MAJ * 10000 + MIN * 100 + PAT))
+          sed -i "s/versionCode .*/versionCode $CODE/" android/app/build.gradle
+          sed -i "s/versionName .*/versionName \"$VER\"/" android/app/build.gradle
+          echo "APK_VERSION=$VER" >> "$GITHUB_ENV"
+          grep -E "versionCode|versionName" android/app/build.gradle
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > android/release.keystore
+          ls -la android/release.keystore
+
+      - name: Build signed release APK
+        env:
+          KEYSTORE_FILE: ../release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Verify + name the APK
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          echo "built: $APK"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -1)
+          "$AAPT" dump badging "$APK" | head -3
+          cp "$APK" "BugzVille-$APK_VERSION.apk"
+          ls -la "BugzVille-$APK_VERSION.apk"
+
+      - name: Write update feed + upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > latest-android.json <<EOF
+          {"version": "$APK_VERSION", "url": "https://github.com/CozmicBugz/bugzville/releases/download/${{ inputs.tag }}/BugzVille-$APK_VERSION.apk"}
+          EOF
+          cat latest-android.json
+          gh release upload "${{ inputs.tag }}" \
+            "BugzVille-$APK_VERSION.apk" latest-android.json \
+            --clobber
