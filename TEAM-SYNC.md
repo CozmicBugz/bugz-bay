@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Park geometry fixes pushing (pond ellipse interact+splash south rim+blocked, bench label, old scenery off in painted scenes; park scene.json present on branch).
-- NEXT: Beach wiring when Ren's Beach art lands.
-- WAITING-ON: Ren — Beach painted art (scene.json + bg).
+- NOW: Beach wired (manifest embedded, sea splash at painted shoreline .335, W to Park) — pushing.
+- NEXT: remaining interiors wiring as Ren art lands (Market/Pet Shop/Arcade/Bank/Club/Garage/homes).
+- WAITING-ON: Ren — next interior painted art.
