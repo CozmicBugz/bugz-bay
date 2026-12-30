@@ -1905,7 +1905,20 @@ function checkDoors() {
     }
   }
 }
+function sceneImg(path) {
+  if (!sceneImgs[path]) { var im = new Image(); im.src = path; sceneImgs[path] = im; }
+  var img = sceneImgs[path];
+  return (img.complete && img.naturalWidth) ? img : null;
+}
 function drawSceneProp(prop, t) {
+  if (prop.file) {
+    var pimg = sceneImg("assets/scenes/" + S.place + "/" + prop.file);
+    if (pimg) {
+      var pw = pimg.naturalWidth / 1920 * W, ph = pimg.naturalHeight / 1080 * H;
+      ctx.drawImage(pimg, prop.x * W - pw / 2, prop.y * H - ph, pw, ph);
+      return;
+    }
+  }
   var x = prop.x * W, y = prop.y * H, k = W / 900;
   var kind = /counter/.test(prop.file || "") ? "counter" : /chair/.test(prop.file || "") ? "chair" : "table";
   var w = (kind === "counter" ? .52 : kind === "chair" ? .09 : .16) * W;
@@ -3454,6 +3467,11 @@ function draw(t) {
     }
   }
 
+  var scFg = sceneOf();
+  if (scFg && scFg.fg) {
+    var fgImg = sceneImg("assets/scenes/" + S.place + "/" + scFg.fg);
+    if (fgImg) ctx.drawImage(fgImg, 0, 0, W, H);
+  }
   var car = null;
   for (var ci = 0; ci < S.cars.length; ci++) if (S.cars[ci].id === S.activeCar) car = S.cars[ci];
   if (car && (place.kind === "outdoor" || S.place === "garage")) { /* v2.15: cars park in the iso town + garage */
@@ -3784,6 +3802,11 @@ stage.addEventListener("pointerdown", function (e) {
   }
   if (obj) { interactWith(obj); return; }
 
+  var scFg = sceneOf();
+  if (scFg && scFg.fg) {
+    var fgImg = sceneImg("assets/scenes/" + S.place + "/" + scFg.fg);
+    if (fgImg) ctx.drawImage(fgImg, 0, 0, W, H);
+  }
   var car = null;
   for (var ci = 0; ci < S.cars.length; ci++) if (S.cars[ci].id === S.activeCar) car = S.cars[ci];
   if (car && (PLACES[S.place].kind === "outdoor" || S.place === "garage")) {
