@@ -1,0 +1,174 @@
+{
+  "_note": "PROPOSAL by Ren for Sydney - nothing in game.js reads this yet. Flying leaf sprites for the wind pass: 4 leaf greens, 1 petal, 1 blossom, each in 3 sizes (l/m/s). sizePx includes a 1px clear margin. Sizes are stage pixels on the 1920x1080 stage: draw at natural size / 1920 * stage width, like scene pieces. Rotate and drift them in code.",
+  "path": "assets/scenes/pieces-shared/leaves/",
+  "sprites": [
+    {
+      "file": "leaf-lime-l.png",
+      "kind": "leaf-lime",
+      "size": "l",
+      "sizePx": [
+        28,
+        46
+      ]
+    },
+    {
+      "file": "leaf-lime-m.png",
+      "kind": "leaf-lime",
+      "size": "m",
+      "sizePx": [
+        21,
+        34
+      ]
+    },
+    {
+      "file": "leaf-lime-s.png",
+      "kind": "leaf-lime",
+      "size": "s",
+      "sizePx": [
+        15,
+        24
+      ]
+    },
+    {
+      "file": "leaf-green-l.png",
+      "kind": "leaf-green",
+      "size": "l",
+      "sizePx": [
+        36,
+        46
+      ]
+    },
+    {
+      "file": "leaf-green-m.png",
+      "kind": "leaf-green",
+      "size": "m",
+      "sizePx": [
+        27,
+        34
+      ]
+    },
+    {
+      "file": "leaf-green-s.png",
+      "kind": "leaf-green",
+      "size": "s",
+      "sizePx": [
+        19,
+        24
+      ]
+    },
+    {
+      "file": "leaf-deep-l.png",
+      "kind": "leaf-deep",
+      "size": "l",
+      "sizePx": [
+        45,
+        46
+      ]
+    },
+    {
+      "file": "leaf-deep-m.png",
+      "kind": "leaf-deep",
+      "size": "m",
+      "sizePx": [
+        33,
+        34
+      ]
+    },
+    {
+      "file": "leaf-deep-s.png",
+      "kind": "leaf-deep",
+      "size": "s",
+      "sizePx": [
+        23,
+        24
+      ]
+    },
+    {
+      "file": "leaf-olive-l.png",
+      "kind": "leaf-olive",
+      "size": "l",
+      "sizePx": [
+        44,
+        46
+      ]
+    },
+    {
+      "file": "leaf-olive-m.png",
+      "kind": "leaf-olive",
+      "size": "m",
+      "sizePx": [
+        33,
+        34
+      ]
+    },
+    {
+      "file": "leaf-olive-s.png",
+      "kind": "leaf-olive",
+      "size": "s",
+      "sizePx": [
+        23,
+        24
+      ]
+    },
+    {
+      "file": "petal-pink-l.png",
+      "kind": "petal-pink",
+      "size": "l",
+      "sizePx": [
+        36,
+        35
+      ]
+    },
+    {
+      "file": "petal-pink-m.png",
+      "kind": "petal-pink",
+      "size": "m",
+      "sizePx": [
+        27,
+        26
+      ]
+    },
+    {
+      "file": "petal-pink-s.png",
+      "kind": "petal-pink",
+      "size": "s",
+      "sizePx": [
+        20,
+        19
+      ]
+    },
+    {
+      "file": "blossom-pink-l.png",
+      "kind": "blossom-pink",
+      "size": "l",
+      "sizePx": [
+        36,
+        34
+      ]
+    },
+    {
+      "file": "blossom-pink-m.png",
+      "kind": "blossom-pink",
+      "size": "m",
+      "sizePx": [
+        27,
+        25
+      ]
+    },
+    {
+      "file": "blossom-pink-s.png",
+      "kind": "blossom-pink",
+      "size": "s",
+      "sizePx": [
+        20,
+        19
+      ]
+    }
+  ],
+  "suggest": {
+    "mix": "about 3 leaves to 1 petal/blossom; blossoms only where blossom trees are on screen",
+    "count": "8-14 on screen in a breeze",
+    "spin": "slow tumble, 0.3-1 turn per second",
+    "drift": "left to right with a gentle sine bob"
+  }
+}
