@@ -86,7 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > latest-android.json <<EOF
-          {"version": "$APK_VERSION", "url": "https://github.com/CozmicBugz/bugzville/releases/download/${{ inputs.tag }}/Bugz.Bay-$APK_VERSION.apk"}
+          {"version": "$APK_VERSION", "url": "https://github.com/CozmicBugz/bugz-bay/releases/download/${{ inputs.tag }}/Bugz.Bay-$APK_VERSION.apk"}
           EOF
           cat latest-android.json
           gh release upload "${{ inputs.tag }}" \
