@@ -1,0 +1,132 @@
+{
+  "place": "cafe",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.72
+    ],
+    [
+      0.36,
+      0.575
+    ],
+    [
+      0.58,
+      0.6
+    ],
+    [
+      0.98,
+      0.7
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.49,
+    "y": 0.67,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "cafe-door",
+      "zone": [
+        0.43,
+        0.575,
+        0.13,
+        0.045
+      ],
+      "target": "downtown",
+      "spawn": {
+        "x": 0.39,
+        "y": 0.62,
+        "face": "down"
+      },
+      "label": "To Downtown"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/counter.png",
+      "x": 0.76,
+      "y": 0.83,
+      "footprint": [
+        0.664,
+        0.755,
+        0.192,
+        0.075
+      ],
+      "interact": "shop"
+    },
+    {
+      "file": "../pieces-shared/cafe-table.png",
+      "x": 0.27,
+      "y": 0.84,
+      "footprint": [
+        0.247,
+        0.8,
+        0.045,
+        0.04
+      ]
+    },
+    {
+      "file": "../pieces-shared/cafe-chair.png",
+      "x": 0.165,
+      "y": 0.86,
+      "footprint": [
+        0.134,
+        0.82,
+        0.062,
+        0.04
+      ],
+      "sit": {
+        "x": 0.165,
+        "y": 0.865,
+        "face": "down"
+      }
+    },
+    {
+      "file": "../pieces-shared/cafe-table.png",
+      "x": 0.47,
+      "y": 0.9,
+      "footprint": [
+        0.447,
+        0.86,
+        0.045,
+        0.04
+      ]
+    },
+    {
+      "file": "../pieces-shared/cafe-chair.png",
+      "x": 0.575,
+      "y": 0.92,
+      "footprint": [
+        0.544,
+        0.88,
+        0.062,
+        0.04
+      ],
+      "sit": {
+        "x": 0.575,
+        "y": 0.925,
+        "face": "down"
+      }
+    },
+    {
+      "file": "../pieces-shared/plant.png",
+      "x": 0.065,
+      "y": 0.775,
+      "footprint": [
+        0.041,
+        0.74,
+        0.049,
+        0.035
+      ]
+    }
+  ]
+}
