@@ -1837,9 +1837,9 @@ var SCENES = {
     pieces: [
       { file: "pieces/counter.png", x: .76, y: .83, footprint: [.664,.755,.192,.075], interact: "shop" },
       { file: "../pieces-shared/cafe-table.png", x: .27, y: .84, footprint: [.247,.80,.045,.04] },
-      { file: "../pieces-shared/cafe-chair.png", x: .165, y: .86, footprint: [.134,.82,.062,.04], sit: { x: .165, y: .865, face: "down" } },
+      { file: "../pieces-shared/cafe-chair.png", x: .165, y: .86, footprint: [.134,.82,.062,.04], sit: { x: .165, y: .865, face: "right" } },
       { file: "../pieces-shared/cafe-table.png", x: .47, y: .90, footprint: [.447,.86,.045,.04] },
-      { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "down" } },
+      { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "left" } },
       { file: "../pieces-shared/plant.png", x: .065, y: .775, footprint: [.041,.74,.049,.035] }
     ]
   },
@@ -1921,9 +1921,10 @@ function sceneImg(path) {
    rows down/left/right/up (+ player row 5 seated), cols stand/step. */
 function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
   var img = sceneImg(path); if (!img) return false;
-  var row = seated ? 4 : { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
-  if (row === undefined) row = 0;
-  var col = moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0;
+  var fidx = { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
+  if (fidx === undefined) fidx = 0;
+  var row = seated ? 4 : fidx;
+  var col = seated ? fidx : (moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0);
   var dw = fw / 1920 * W * scale, dh = fh / 1080 * H * scale;
   shadow(x, y + 2, dw * .32, .2);
   ctx.drawImage(img, col * fw, row * fh, fw, fh, x - dw / 2, y - dh, dw, dh);
@@ -3416,7 +3417,8 @@ function draw(t) {
   if (buildMode && S.place === "neighborhood") drawBuildGrid();
   var k = W / 900;
   var list = [];
-  (S.placed[S.place] || []).forEach(function (it) {
+  /* painted scene: manifest pieces replace old placed furniture */
+  (sceneOf() ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
