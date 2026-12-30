@@ -1,0 +1,96 @@
+{
+  "place": "leo",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.76
+    ],
+    [
+      0.98,
+      0.76
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.128,
+    "y": 0.86,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "leo-door",
+      "zone": [
+        0.078,
+        0.76,
+        0.1,
+        0.035
+      ],
+      "target": "neighborhood",
+      "spawn": {
+        "x": 0.802,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Neighborhood"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/floor-lamp.png",
+      "x": 0.8,
+      "y": 0.79,
+      "footprint": [
+        0.78,
+        0.76,
+        0.04,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/tv-stand.png",
+      "x": 0.915,
+      "y": 0.79,
+      "footprint": [
+        0.855,
+        0.76,
+        0.12,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/round-table.png",
+      "x": 0.36,
+      "y": 0.8,
+      "footprint": [
+        0.33,
+        0.76,
+        0.06,
+        0.04
+      ]
+    },
+    {
+      "file": "pieces/mint-sofa.png",
+      "x": 0.62,
+      "y": 0.82,
+      "footprint": [
+        0.545,
+        0.76,
+        0.15,
+        0.06
+      ],
+      "sit": {
+        "x": 0.62,
+        "y": 0.825,
+        "face": "down"
+      }
+    }
+  ]
+}
