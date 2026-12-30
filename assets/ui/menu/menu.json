@@ -1,0 +1,98 @@
+{
+ "note": "Start menu art. bg.png is the whole 1920x1080 screen with three BLANK planks painted in. All lettering is drawn by the game as real text and is never baked into the art: \"Bugz Bay\" on the title plank, \"Single Player\" and \"Multiplayer\" on the two buttons. All rectangles are [x, y, w, h] in 0..1 of the stage, same convention as scene.json zones. Proposal for the engine/CSS author; nothing here is wired into the game.",
+ "size": [
+  1920,
+  1080
+ ],
+ "bg": "bg.png",
+ "title": {
+  "text": "Bugz Bay",
+  "rect": [
+   0.0807,
+   0.2259,
+   0.176,
+   0.0759
+  ],
+  "textCentre": [
+   0.1688,
+   0.2639
+  ],
+  "textMaxWidth": 0.1604,
+  "textHeight": 0.0852,
+  "clickable": false
+ },
+ "buttons": [
+  {
+   "id": "single",
+   "label": "Single Player",
+   "action": "Start the game exactly as today, using the save on this machine.",
+   "rect": [
+    0.0635,
+    0.3565,
+    0.225,
+    0.0889
+   ],
+   "textCentre": [
+    0.176,
+    0.4009
+   ],
+   "textMaxWidth": 0.2042,
+   "textHeight": 0.0519,
+   "hover": "hover-single.png",
+   "press": "press-single.png",
+   "overlayRect": [
+    0.0354,
+    0.3046,
+    0.2859,
+    0.1907
+   ]
+  },
+  {
+   "id": "multi",
+   "label": "Multiplayer",
+   "action": "Connect to the server and create or load a server-side character (server/PROTOCOL.md, Characters).",
+   "rect": [
+    0.0599,
+    0.4981,
+    0.225,
+    0.0889
+   ],
+   "textCentre": [
+    0.1724,
+    0.5426
+   ],
+   "textMaxWidth": 0.2042,
+   "textHeight": 0.0519,
+   "hover": "hover-multi.png",
+   "press": "press-multi.png",
+   "overlayRect": [
+    0.0365,
+    0.4472,
+    0.2849,
+    0.2009
+   ]
+  }
+ ],
+ "text": {
+  "colour": "#fff4d6",
+  "outline": "#5c2e0e",
+  "outlineWidth": "about 1/9 of the text height",
+  "shadow": "rgba(60,28,6,0.6) 0 0.1em 2px",
+  "font": "the game's own rounded heading font; the previews use DejaVu Sans Bold as a stand-in"
+ },
+ "feedback": {
+  "hover": "draw the button's hover PNG at overlayRect (plank-shaped warm glow)",
+  "press": "draw the button's press PNG at overlayRect and move the label down 2 stage pixels",
+  "focus": "same as hover (keyboard / gamepad)"
+ },
+ "gear": {
+  "baked": false,
+  "centre": [
+   0.9266,
+   0.8231
+  ],
+  "diameter": 0.0646,
+  "use": "assets/ui/token.png with assets/ui/icons/gear.png, drawn by the game; the painted gear was removed from bg.png"
+ },
+ "kid": "The teal-haired kid is painted into bg.png, pointing at the board; no dog. Not a sprite."
+}
