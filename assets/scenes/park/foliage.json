@@ -1,0 +1,1045 @@
+{
+  "_note": "PROPOSAL by Ren for Sydney - nothing in game.js reads this yet, and scene.json is not changed. Each overlay is the exact painted pixels of this scene's bg.png. It is laid out like a scene piece: draw it bottom-centre at (x, y) at natural size (naturalWidth/1920 of the stage), and it sits pixel-for-pixel over bg.png. (x, y) is also the sway pivot. Sway = rotate about (x, y) by maxDeg * sin(2*pi*t/periodS + phase) * windStrength. layer 'back' = draw straight after the background, before pieces and characters (keeps today's look: characters stay in front of the bottom flowers). layer 'piece' = draw right after the tree piece it belongs to (same depth as depthY). rect and anchor are 0..1 of the stage; *Px fields are 1920x1080 pixels. tipPx is how far the farthest pixel moves at maxDeg.",
+  "place": "park",
+  "bg": "bg.png",
+  "bgBlob": "e3f3f84caf3923417a464adc3469cdce053e03b0",
+  "overlays": [
+    {
+      "file": "foliage/canopy-nw.png",
+      "x": 0.03125,
+      "y": 0.222222,
+      "rect": [
+        -0.175521,
+        0.005556,
+        0.413542,
+        0.216667
+      ],
+      "anchor": [
+        0.03125,
+        0.222222
+      ],
+      "sizePx": [
+        794,
+        234
+      ],
+      "rectPx": [
+        -337,
+        6,
+        794,
+        234
+      ],
+      "anchorPx": [
+        60,
+        240
+      ],
+      "sway": true,
+      "maxDeg": 0.8,
+      "tipPx": 6.4,
+      "periodS": 5.2,
+      "phase": 0.0,
+      "layer": "back",
+      "what": "big corner tree, top-left"
+    },
+    {
+      "file": "foliage/canopy-1.png",
+      "x": 0.154167,
+      "y": 0.311111,
+      "rect": [
+        0.101562,
+        0.153704,
+        0.105208,
+        0.157407
+      ],
+      "anchor": [
+        0.154167,
+        0.311111
+      ],
+      "sizePx": [
+        202,
+        170
+      ],
+      "rectPx": [
+        195,
+        166,
+        202,
+        170
+      ],
+      "anchorPx": [
+        296,
+        336
+      ],
+      "sway": true,
+      "maxDeg": 1.0,
+      "tipPx": 3.4,
+      "periodS": 6.1,
+      "phase": 2.4,
+      "layer": "back",
+      "what": "small tree, left"
+    },
+    {
+      "file": "foliage/canopy-2.png",
+      "x": 0.265625,
+      "y": 0.311111,
+      "rect": [
+        0.205729,
+        0.122222,
+        0.119792,
+        0.188889
+      ],
+      "anchor": [
+        0.265625,
+        0.311111
+      ],
+      "sizePx": [
+        230,
+        204
+      ],
+      "rectPx": [
+        395,
+        132,
+        230,
+        204
+      ],
+      "anchorPx": [
+        510,
+        336
+      ],
+      "sway": true,
+      "maxDeg": 1.0,
+      "tipPx": 4.0,
+      "periodS": 4.6,
+      "phase": 4.8,
+      "layer": "back",
+      "what": "tree left of centre"
+    },
+    {
+      "file": "foliage/canopy-3.png",
+      "x": 0.408333,
+      "y": 0.305556,
+      "rect": [
+        0.317708,
+        0.028704,
+        0.18125,
+        0.276852
+      ],
+      "anchor": [
+        0.408333,
+        0.305556
+      ],
+      "sizePx": [
+        348,
+        299
+      ],
+      "rectPx": [
+        610,
+        31,
+        348,
+        299
+      ],
+      "anchorPx": [
+        784,
+        330
+      ],
+      "sway": true,
+      "maxDeg": 0.9,
+      "tipPx": 5.4,
+      "periodS": 5.7,
+      "phase": 0.917,
+      "layer": "back",
+      "what": "big tree, centre-left"
+    },
+    {
+      "file": "foliage/canopy-4.png",
+      "x": 0.625,
+      "y": 0.305556,
+      "rect": [
+        0.528646,
+        0.026852,
+        0.192708,
+        0.278704
+      ],
+      "anchor": [
+        0.625,
+        0.305556
+      ],
+      "sizePx": [
+        370,
+        301
+      ],
+      "rectPx": [
+        1015,
+        29,
+        370,
+        301
+      ],
+      "anchorPx": [
+        1200,
+        330
+      ],
+      "sway": true,
+      "maxDeg": 0.9,
+      "tipPx": 5.5,
+      "periodS": 6.6,
+      "phase": 3.317,
+      "layer": "back",
+      "what": "big tree, centre-right"
+    },
+    {
+      "file": "foliage/canopy-5.png",
+      "x": 0.747917,
+      "y": 0.301852,
+      "rect": [
+        0.69375,
+        0.112037,
+        0.108333,
+        0.189815
+      ],
+      "anchor": [
+        0.747917,
+        0.301852
+      ],
+      "sizePx": [
+        208,
+        205
+      ],
+      "rectPx": [
+        1332,
+        121,
+        208,
+        205
+      ],
+      "anchorPx": [
+        1436,
+        326
+      ],
+      "sway": true,
+      "maxDeg": 1.0,
+      "tipPx": 4.0,
+      "periodS": 4.9,
+      "phase": 5.717,
+      "layer": "back",
+      "what": "tree right of centre"
+    },
+    {
+      "file": "foliage/canopy-ne.png",
+      "x": 0.972917,
+      "y": 0.233333,
+      "rect": [
+        0.815625,
+        0.005556,
+        0.314583,
+        0.227778
+      ],
+      "anchor": [
+        0.972917,
+        0.233333
+      ],
+      "sizePx": [
+        604,
+        246
+      ],
+      "rectPx": [
+        1566,
+        6,
+        604,
+        246
+      ],
+      "anchorPx": [
+        1868,
+        252
+      ],
+      "sway": true,
+      "maxDeg": 0.8,
+      "tipPx": 5.4,
+      "periodS": 5.2,
+      "phase": 1.833,
+      "layer": "back",
+      "what": "big corner tree, top-right"
+    },
+    {
+      "file": "foliage/bush-1.png",
+      "x": 0.497917,
+      "y": 0.364815,
+      "rect": [
+        0.461979,
+        0.266667,
+        0.071875,
+        0.098148
+      ],
+      "anchor": [
+        0.497917,
+        0.364815
+      ],
+      "sizePx": [
+        138,
+        106
+      ],
+      "rectPx": [
+        887,
+        288,
+        138,
+        106
+      ],
+      "anchorPx": [
+        956,
+        394
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 3.5,
+      "periodS": 6.1,
+      "phase": 4.233,
+      "layer": "back",
+      "what": "blossom bush in the hedge line"
+    },
+    {
+      "file": "foliage/bush-2.png",
+      "x": 0.447917,
+      "y": 0.475926,
+      "rect": [
+        0.420312,
+        0.361111,
+        0.055208,
+        0.114815
+      ],
+      "anchor": [
+        0.447917,
+        0.475926
+      ],
+      "sizePx": [
+        106,
+        124
+      ],
+      "rectPx": [
+        807,
+        390,
+        106,
+        124
+      ],
+      "anchorPx": [
+        860,
+        514
+      ],
+      "sway": true,
+      "maxDeg": 1.8,
+      "tipPx": 4.1,
+      "periodS": 4.6,
+      "phase": 0.35,
+      "layer": "back",
+      "what": "rose bush beside the path"
+    },
+    {
+      "file": "foliage/bush-3.png",
+      "x": 0.802083,
+      "y": 0.357407,
+      "rect": [
+        0.768229,
+        0.272222,
+        0.067708,
+        0.085185
+      ],
+      "anchor": [
+        0.802083,
+        0.357407
+      ],
+      "sizePx": [
+        130,
+        92
+      ],
+      "rectPx": [
+        1475,
+        294,
+        130,
+        92
+      ],
+      "anchorPx": [
+        1540,
+        386
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 3.1,
+      "periodS": 5.7,
+      "phase": 2.75,
+      "layer": "back",
+      "what": "blossom bush, right hedge line"
+    },
+    {
+      "file": "foliage/reeds-1.png",
+      "x": 0.553125,
+      "y": 0.483333,
+      "rect": [
+        0.526042,
+        0.383333,
+        0.054167,
+        0.1
+      ],
+      "anchor": [
+        0.553125,
+        0.483333
+      ],
+      "sizePx": [
+        104,
+        108
+      ],
+      "rectPx": [
+        1010,
+        414,
+        104,
+        108
+      ],
+      "anchorPx": [
+        1062,
+        522
+      ],
+      "sway": true,
+      "maxDeg": 2.2,
+      "tipPx": 4.5,
+      "periodS": 6.6,
+      "phase": 5.15,
+      "layer": "back",
+      "what": "cattails, pond top-left (soft patch, lawn moves with them)"
+    },
+    {
+      "file": "foliage/reeds-2.png",
+      "x": 0.795833,
+      "y": 0.485185,
+      "rect": [
+        0.767188,
+        0.381481,
+        0.057292,
+        0.103704
+      ],
+      "anchor": [
+        0.795833,
+        0.485185
+      ],
+      "sizePx": [
+        110,
+        112
+      ],
+      "rectPx": [
+        1473,
+        412,
+        110,
+        112
+      ],
+      "anchorPx": [
+        1528,
+        524
+      ],
+      "sway": true,
+      "maxDeg": 2.2,
+      "tipPx": 4.7,
+      "periodS": 4.9,
+      "phase": 1.267,
+      "layer": "back",
+      "what": "cattails, pond top-right (soft patch, lawn moves with them)"
+    },
+    {
+      "file": "foliage/reeds-3.png",
+      "x": 0.567708,
+      "y": 0.662963,
+      "rect": [
+        0.541667,
+        0.57037,
+        0.052083,
+        0.092593
+      ],
+      "anchor": [
+        0.567708,
+        0.662963
+      ],
+      "sizePx": [
+        100,
+        100
+      ],
+      "rectPx": [
+        1040,
+        616,
+        100,
+        100
+      ],
+      "anchorPx": [
+        1090,
+        716
+      ],
+      "sway": true,
+      "maxDeg": 2.4,
+      "tipPx": 4.6,
+      "periodS": 5.2,
+      "phase": 3.667,
+      "layer": "back",
+      "what": "cattails in the water, pond lower-left"
+    },
+    {
+      "file": "foliage/reeds-4.png",
+      "x": 0.8125,
+      "y": 0.662963,
+      "rect": [
+        0.789062,
+        0.557407,
+        0.046875,
+        0.105556
+      ],
+      "anchor": [
+        0.8125,
+        0.662963
+      ],
+      "sizePx": [
+        90,
+        114
+      ],
+      "rectPx": [
+        1515,
+        602,
+        90,
+        114
+      ],
+      "anchorPx": [
+        1560,
+        716
+      ],
+      "sway": true,
+      "maxDeg": 2.4,
+      "tipPx": 5.0,
+      "periodS": 6.1,
+      "phase": 6.067,
+      "layer": "back",
+      "what": "cattails in the water, pond lower-right"
+    },
+    {
+      "file": "foliage/bed-w1.png",
+      "x": 0.067708,
+      "y": 0.789815,
+      "rect": [
+        0.011458,
+        0.631481,
+        0.1125,
+        0.158333
+      ],
+      "anchor": [
+        0.067708,
+        0.789815
+      ],
+      "sizePx": [
+        216,
+        171
+      ],
+      "rectPx": [
+        22,
+        682,
+        216,
+        171
+      ],
+      "anchorPx": [
+        130,
+        853
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 5.6,
+      "periodS": 4.6,
+      "phase": 2.184,
+      "layer": "back",
+      "what": "left flower bed, tulips half"
+    },
+    {
+      "file": "foliage/bed-w2.png",
+      "x": 0.159375,
+      "y": 0.791667,
+      "rect": [
+        0.103125,
+        0.633333,
+        0.1125,
+        0.158333
+      ],
+      "anchor": [
+        0.159375,
+        0.791667
+      ],
+      "sizePx": [
+        216,
+        171
+      ],
+      "rectPx": [
+        198,
+        684,
+        216,
+        171
+      ],
+      "anchorPx": [
+        306,
+        855
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 5.6,
+      "periodS": 5.7,
+      "phase": 4.584,
+      "layer": "back",
+      "what": "left flower bed, lavender + daisy half"
+    },
+    {
+      "file": "foliage/bed-mid.png",
+      "x": 0.31875,
+      "y": 0.819444,
+      "rect": [
+        0.267188,
+        0.731481,
+        0.103125,
+        0.087963
+      ],
+      "anchor": [
+        0.31875,
+        0.819444
+      ],
+      "sizePx": [
+        198,
+        95
+      ],
+      "rectPx": [
+        513,
+        790,
+        198,
+        95
+      ],
+      "anchorPx": [
+        612,
+        885
+      ],
+      "sway": true,
+      "maxDeg": 1.8,
+      "tipPx": 4.2,
+      "periodS": 6.6,
+      "phase": 0.7,
+      "layer": "back",
+      "what": "yellow flowers by the path"
+    },
+    {
+      "file": "foliage/bed-e1.png",
+      "x": 0.896875,
+      "y": 0.802778,
+      "rect": [
+        0.847396,
+        0.659259,
+        0.098958,
+        0.143519
+      ],
+      "anchor": [
+        0.896875,
+        0.802778
+      ],
+      "sizePx": [
+        190,
+        155
+      ],
+      "rectPx": [
+        1627,
+        712,
+        190,
+        155
+      ],
+      "anchorPx": [
+        1722,
+        867
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 5.0,
+      "periodS": 4.9,
+      "phase": 3.1,
+      "layer": "back",
+      "what": "right flower bed, lavender half"
+    },
+    {
+      "file": "foliage/bed-e2.png",
+      "x": 0.963542,
+      "y": 0.801852,
+      "rect": [
+        0.926042,
+        0.669444,
+        0.075,
+        0.132407
+      ],
+      "anchor": [
+        0.963542,
+        0.801852
+      ],
+      "sizePx": [
+        144,
+        143
+      ],
+      "rectPx": [
+        1778,
+        723,
+        144,
+        143
+      ],
+      "anchorPx": [
+        1850,
+        866
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 4.4,
+      "periodS": 5.2,
+      "phase": 5.5,
+      "layer": "back",
+      "what": "right flower bed, daisy half"
+    },
+    {
+      "file": "foliage/border-1.png",
+      "x": 0.065625,
+      "y": 1.0,
+      "rect": [
+        -0.001042,
+        0.862963,
+        0.133333,
+        0.137037
+      ],
+      "anchor": [
+        0.065625,
+        1.0
+      ],
+      "sizePx": [
+        256,
+        148
+      ],
+      "rectPx": [
+        -2,
+        932,
+        256,
+        148
+      ],
+      "anchorPx": [
+        126,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 5.0,
+      "periodS": 6.1,
+      "phase": 1.617,
+      "layer": "back",
+      "what": "bottom flower border, chunk 1 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-2.png",
+      "x": 0.1875,
+      "y": 1.0,
+      "rect": [
+        0.117708,
+        0.900926,
+        0.139583,
+        0.099074
+      ],
+      "anchor": [
+        0.1875,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        107
+      ],
+      "rectPx": [
+        226,
+        973,
+        268,
+        107
+      ],
+      "anchorPx": [
+        360,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 4.4,
+      "periodS": 4.6,
+      "phase": 4.017,
+      "layer": "back",
+      "what": "bottom flower border, chunk 2 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-3.png",
+      "x": 0.3125,
+      "y": 1.0,
+      "rect": [
+        0.242708,
+        0.913889,
+        0.139583,
+        0.086111
+      ],
+      "anchor": [
+        0.3125,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        93
+      ],
+      "rectPx": [
+        466,
+        987,
+        268,
+        93
+      ],
+      "anchorPx": [
+        600,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 4.2,
+      "periodS": 5.7,
+      "phase": 0.134,
+      "layer": "back",
+      "what": "bottom flower border, chunk 3 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-4.png",
+      "x": 0.4375,
+      "y": 1.0,
+      "rect": [
+        0.367708,
+        0.95,
+        0.139583,
+        0.05
+      ],
+      "anchor": [
+        0.4375,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        54
+      ],
+      "rectPx": [
+        706,
+        1026,
+        268,
+        54
+      ],
+      "anchorPx": [
+        840,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 3.7,
+      "periodS": 6.6,
+      "phase": 2.534,
+      "layer": "back",
+      "what": "bottom flower border, chunk 4 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-5.png",
+      "x": 0.5625,
+      "y": 1.0,
+      "rect": [
+        0.492708,
+        0.969444,
+        0.139583,
+        0.030556
+      ],
+      "anchor": [
+        0.5625,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        33
+      ],
+      "rectPx": [
+        946,
+        1047,
+        268,
+        33
+      ],
+      "anchorPx": [
+        1080,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 3.5,
+      "periodS": 4.9,
+      "phase": 4.934,
+      "layer": "back",
+      "what": "bottom flower border, chunk 5 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-6.png",
+      "x": 0.6875,
+      "y": 1.0,
+      "rect": [
+        0.617708,
+        0.931481,
+        0.139583,
+        0.068519
+      ],
+      "anchor": [
+        0.6875,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        74
+      ],
+      "rectPx": [
+        1186,
+        1006,
+        268,
+        74
+      ],
+      "anchorPx": [
+        1320,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 3.9,
+      "periodS": 5.2,
+      "phase": 1.05,
+      "layer": "back",
+      "what": "bottom flower border, chunk 6 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-7.png",
+      "x": 0.8125,
+      "y": 1.0,
+      "rect": [
+        0.742708,
+        0.908333,
+        0.139583,
+        0.091667
+      ],
+      "anchor": [
+        0.8125,
+        1.0
+      ],
+      "sizePx": [
+        268,
+        99
+      ],
+      "rectPx": [
+        1426,
+        981,
+        268,
+        99
+      ],
+      "anchorPx": [
+        1560,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 4.3,
+      "periodS": 6.1,
+      "phase": 3.45,
+      "layer": "back",
+      "what": "bottom flower border, chunk 7 of 8 (left to right)"
+    },
+    {
+      "file": "foliage/border-8.png",
+      "x": 0.934375,
+      "y": 1.0,
+      "rect": [
+        0.867708,
+        0.878704,
+        0.133333,
+        0.121296
+      ],
+      "anchor": [
+        0.934375,
+        1.0
+      ],
+      "sizePx": [
+        256,
+        131
+      ],
+      "rectPx": [
+        1666,
+        949,
+        256,
+        131
+      ],
+      "anchorPx": [
+        1794,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.5,
+      "tipPx": 4.7,
+      "periodS": 4.6,
+      "phase": 5.85,
+      "layer": "back",
+      "what": "bottom flower border, chunk 8 of 8 (left to right)"
+    }
+  ],
+  "pieceCanopies": [
+    {
+      "file": "../pieces-shared/town-tree-canopy.png",
+      "x": 0.06,
+      "y": 0.548519,
+      "depthY": 0.63,
+      "anchor": [
+        0.06,
+        0.548519
+      ],
+      "sizePx": [
+        256,
+        212
+      ],
+      "sway": true,
+      "maxDeg": 1.4,
+      "tipPx": 6.1,
+      "periodS": 5.7,
+      "phase": 1.967,
+      "layer": "piece",
+      "what": "canopy of the town-tree piece at x 0.060, y 0.630: draw right after that tree"
+    },
+    {
+      "file": "../pieces-shared/town-tree-canopy.png",
+      "x": 0.25,
+      "y": 0.448519,
+      "depthY": 0.53,
+      "anchor": [
+        0.25,
+        0.448519
+      ],
+      "sizePx": [
+        256,
+        212
+      ],
+      "sway": true,
+      "maxDeg": 1.4,
+      "tipPx": 6.1,
+      "periodS": 6.6,
+      "phase": 4.367,
+      "layer": "piece",
+      "what": "canopy of the town-tree piece at x 0.250, y 0.530: draw right after that tree"
+    },
+    {
+      "file": "../pieces-shared/town-tree-canopy.png",
+      "x": 0.955,
+      "y": 0.518519,
+      "depthY": 0.6,
+      "anchor": [
+        0.955,
+        0.518519
+      ],
+      "sizePx": [
+        256,
+        212
+      ],
+      "sway": true,
+      "maxDeg": 1.4,
+      "tipPx": 6.1,
+      "periodS": 4.9,
+      "phase": 0.484,
+      "layer": "piece",
+      "what": "canopy of the town-tree piece at x 0.955, y 0.600: draw right after that tree"
+    }
+  ]
+}
