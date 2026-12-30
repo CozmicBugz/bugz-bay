@@ -140,7 +140,12 @@
         0.02
       ],
       "target": "mia",
-      "label": "To Mia's House"
+      "label": "To Mia's House",
+      "spawn": {
+        "x": 0.869,
+        "y": 0.845,
+        "face": "down"
+      }
     },
     {
       "id": "neighborhood-leo",

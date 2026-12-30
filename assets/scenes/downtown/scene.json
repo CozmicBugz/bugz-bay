@@ -173,7 +173,12 @@
         0.02
       ],
       "target": "petshop",
-      "label": "To Pet Shop"
+      "label": "To Pet Shop",
+      "spawn": {
+        "x": 0.314,
+        "y": 0.85,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-arcade",

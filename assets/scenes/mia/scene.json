@@ -1,0 +1,85 @@
+{
+  "place": "mia",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.745
+    ],
+    [
+      0.98,
+      0.745
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.869,
+    "y": 0.845,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "mia-door",
+      "zone": [
+        0.819,
+        0.745,
+        0.1,
+        0.035
+      ],
+      "target": "neighborhood",
+      "spawn": {
+        "x": 0.55,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Neighborhood"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "../pieces-shared/plant.png",
+      "x": 0.25,
+      "y": 0.78,
+      "footprint": [
+        0.225,
+        0.745,
+        0.05,
+        0.035
+      ]
+    },
+    {
+      "file": "pieces/bookshelf.png",
+      "x": 0.68,
+      "y": 0.775,
+      "footprint": [
+        0.615,
+        0.745,
+        0.13,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/pink-sofa.png",
+      "x": 0.43,
+      "y": 0.805,
+      "footprint": [
+        0.345,
+        0.745,
+        0.17,
+        0.06
+      ],
+      "sit": {
+        "x": 0.43,
+        "y": 0.81,
+        "face": "down"
+      }
+    }
+  ]
+}
