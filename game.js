@@ -2614,7 +2614,7 @@ function splashAt(kind, p) {
   var ex, ey;
   if (kind === "pond") {
     ex = clamp(player.x, .55, .82); ey = .723; /* south rim of painted pond */
-  } else { ex = clamp(player.x, .06, .94); ey = .36; }
+  } else { ex = clamp(p.x, .06, .94); ey = .40; } /* shoreline point on land, like pond rim */
   setPlayerTarget(ex, ey);
   pendingSplash = { x: ex, y: ey };
   sfx("click");
@@ -3627,7 +3627,7 @@ function updateActors(dt) {
   if (clockUiT > 900) { clockUiT = 0; updateClockChip(); }
   if (clockSaveT > 20000) { clockSaveT = 0; save(); }
   if (fishing && now() >= fishing.biteAt) doCatch();
-  if (pendingSplash && !player.moving && Math.hypot(player.x - pendingSplash.x, player.y - pendingSplash.y) < .06) doSplash();
+  if (pendingSplash && !player.moving && Math.hypot(player.x - pendingSplash.x, player.y - pendingSplash.y) < .09) doSplash();
   if (pendingKnock && !player.moving && Math.hypot(player.x - pendingKnock.x, player.y - (pendingKnock.y + .15)) < .06) doKnock();
   if (shift) {
     if (now() >= shift.endsAt) {
