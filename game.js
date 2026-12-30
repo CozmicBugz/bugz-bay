@@ -5370,7 +5370,6 @@ window.addEventListener("beforeunload", function () {
     localStorage.setItem("yoworld-wallet", JSON.stringify({ coins: S.coins }));
   } catch (e) {}
 });
-})();
 
 /* Online play (local proof): opt-in, offline-safe. Connect with
    ?online=1 or localStorage bugzbay-online=1. No server = single-player. */
@@ -5453,4 +5452,6 @@ setInterval(padTick, 50);
   ["touchend", "touchmove", "touchcancel"].forEach(function (n) {
     document.addEventListener(n, function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }, { passive: true });
   });
+})();
+
 })();
