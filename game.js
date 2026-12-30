@@ -4458,6 +4458,7 @@ $("#chatForm").addEventListener("submit", function (e) {
   inp.value = "";
   chatLine(S.player.name, v);
   say(S.player.name, v, player.x, player.y - .12);
+  if (typeof netChat === "function") netChat(v);
   S.stats.chats++; qTick("chat3"); addXP(2);
 });
 
