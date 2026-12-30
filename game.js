@@ -3844,6 +3844,7 @@ stage.addEventListener("pointerdown", function (e) {
   var pieceHit = scenePieceAt(p);
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
   if (pieceHit && pieceHit.interact === "bank-allowance") { collectAllowance(); return; }
+  if (pieceHit && pieceHit.interact === "petshop") { openSheet("petshop"); return; }
   if (pieceHit && pieceHit.interact && pieceHit.interact.indexOf("arcade-") === 0) {
     var ag = pieceHit.interact.slice(7);
     if (ag === "prizes") openSheet("prizes"); else openArcade(ag);
