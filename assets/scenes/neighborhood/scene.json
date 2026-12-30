@@ -156,7 +156,12 @@
         0.02
       ],
       "target": "leo",
-      "label": "To Leo's House"
+      "label": "To Leo's House",
+      "spawn": {
+        "x": 0.128,
+        "y": 0.86,
+        "face": "down"
+      }
     },
     {
       "id": "neighborhood-east",

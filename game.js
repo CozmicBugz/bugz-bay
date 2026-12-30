@@ -1855,7 +1855,8 @@ var SCENES = {
   bank: {"place": "bank", "bg": "bg.png", "walk": [[0.02, 0.69], [0.98, 0.69], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.135, "y": 0.79, "face": "down"}, "doors": [{"id": "bank-door", "zone": [0.085, 0.69, 0.1, 0.035], "target": "downtown", "spawn": {"x": 0.752, "y": 0.7, "face": "down"}, "label": "To Downtown"}], "pieces": [{"file": "../pieces-shared/plant.png", "x": 0.243, "y": 0.725, "footprint": [0.218, 0.69, 0.049, 0.035]}, {"file": "pieces/waiting-bench.png", "x": 0.885, "y": 0.725, "footprint": [0.82, 0.69, 0.13, 0.035], "sit": {"x": 0.885, "y": 0.73, "face": "down"}}, {"file": "pieces/rope-stanchion.png", "x": 0.76, "y": 0.91, "footprint": [0.713, 0.88, 0.095, 0.03]}, {"file": "pieces/teller-counter.png", "x": 0.5, "y": 0.88, "footprint": [0.393, 0.795, 0.215, 0.085], "interact": "bank-allowance"}]},
   club: {"place": "club", "bg": "bg.png", "walk": [[0.02, 0.615], [0.98, 0.615], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.162, "y": 0.72, "face": "down"}, "doors": [{"id": "club-door", "zone": [0.112, 0.615, 0.1, 0.035], "target": "downtown", "spawn": {"x": 0.938, "y": 0.7, "face": "down"}, "label": "To Downtown"}], "pieces": [{"file": "pieces/speaker-stack.png", "x": 0.32, "y": 0.66, "footprint": [0.275, 0.615, 0.09, 0.045]}, {"file": "pieces/dj-booth.png", "x": 0.5, "y": 0.66, "footprint": [0.415, 0.615, 0.17, 0.045]}, {"file": "pieces/speaker-stack.png", "x": 0.68, "y": 0.66, "footprint": [0.635, 0.615, 0.09, 0.045]}, {"file": "pieces/lounge-sofa.png", "x": 0.885, "y": 0.69, "footprint": [0.8, 0.615, 0.17, 0.075], "sit": {"x": 0.885, "y": 0.695, "face": "down"}}]},
   petshop: {"place": "petshop", "bg": "bg.png", "walk": [[0.02, 0.75], [0.98, 0.75], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.314, "y": 0.85, "face": "down"}, "doors": [{"id": "petshop-door", "zone": [0.264, 0.75, 0.1, 0.035], "target": "downtown", "spawn": {"x": 0.467, "y": 0.7, "face": "down"}, "label": "To Downtown"}], "pieces": [{"file": "pieces/treat-barrel.png", "x": 0.11, "y": 0.79, "footprint": [0.07, 0.75, 0.08, 0.04], "interact": "petshop"}, {"file": "pieces/toy-basket.png", "x": 0.9, "y": 0.79, "footprint": [0.853, 0.75, 0.095, 0.04], "interact": "petshop"}, {"file": "pieces/shop-counter.png", "x": 0.52, "y": 0.9, "footprint": [0.42, 0.815, 0.2, 0.085], "interact": "petshop"}]},
-  mia: {"place": "mia", "bg": "bg.png", "walk": [[0.02, 0.745], [0.98, 0.745], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.869, "y": 0.845, "face": "down"}, "doors": [{"id": "mia-door", "zone": [0.819, 0.745, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.55, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "../pieces-shared/plant.png", "x": 0.25, "y": 0.78, "footprint": [0.225, 0.745, 0.05, 0.035]}, {"file": "pieces/bookshelf.png", "x": 0.68, "y": 0.775, "footprint": [0.615, 0.745, 0.13, 0.03]}, {"file": "pieces/pink-sofa.png", "x": 0.43, "y": 0.805, "footprint": [0.345, 0.745, 0.17, 0.06], "sit": {"x": 0.43, "y": 0.81, "face": "down"}}]}
+  mia: {"place": "mia", "bg": "bg.png", "walk": [[0.02, 0.745], [0.98, 0.745], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.869, "y": 0.845, "face": "down"}, "doors": [{"id": "mia-door", "zone": [0.819, 0.745, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.55, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "../pieces-shared/plant.png", "x": 0.25, "y": 0.78, "footprint": [0.225, 0.745, 0.05, 0.035]}, {"file": "pieces/bookshelf.png", "x": 0.68, "y": 0.775, "footprint": [0.615, 0.745, 0.13, 0.03]}, {"file": "pieces/pink-sofa.png", "x": 0.43, "y": 0.805, "footprint": [0.345, 0.745, 0.17, 0.06], "sit": {"x": 0.43, "y": 0.81, "face": "down"}}]},
+  leo: {"place": "leo", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.128, "y": 0.86, "face": "down"}, "doors": [{"id": "leo-door", "zone": [0.078, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.802, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "pieces/floor-lamp.png", "x": 0.8, "y": 0.79, "footprint": [0.78, 0.76, 0.04, 0.03]}, {"file": "pieces/tv-stand.png", "x": 0.915, "y": 0.79, "footprint": [0.855, 0.76, 0.12, 0.03]}, {"file": "pieces/round-table.png", "x": 0.36, "y": 0.8, "footprint": [0.33, 0.76, 0.06, 0.04]}, {"file": "pieces/mint-sofa.png", "x": 0.62, "y": 0.82, "footprint": [0.518, 0.76, 0.204, 0.06], "sit": {"x": 0.655, "y": 0.825, "face": "right"}}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -2448,12 +2449,60 @@ function setActorTarget(a, x, y) {
     a.tx = clamp(x, .05, .95); a.ty = clamp(y, .44, .95); a.path = null;
   }
 }
+
+/* Scene click-to-walk routing: A* over walk polygon minus footprints,
+   so a click routes around furniture instead of halting at it. */
+function scenePath(sc, sx, sy, tx, ty) {
+  var G = 48;
+  function free(cx, cy) {
+    var x = (cx + .5) / G, y = (cy + .5) / G;
+    return inWalk(sc, x, y) && !sceneBlocked(x, y);
+  }
+  var scx = clamp(Math.floor(sx * G), 0, G - 1), scy = clamp(Math.floor(sy * G), 0, G - 1);
+  var tcx = clamp(Math.floor(tx * G), 0, G - 1), tcy = clamp(Math.floor(ty * G), 0, G - 1);
+  if (!free(tcx, tcy)) {
+    var best = null, bd = 1e9;
+    for (var j = 0; j < G; j++) for (var i = 0; i < G; i++) if (free(i, j)) {
+      var dd = (i - tcx) * (i - tcx) + (j - tcy) * (j - tcy);
+      if (dd < bd) { bd = dd; best = [i, j]; }
+    }
+    if (best) { tcx = best[0]; tcy = best[1]; }
+  }
+  var key = function (x, y) { return y * G + x; };
+  var open = [{ x: scx, y: scy, g: 0, f: 0 }], came = {}, gs = {}, closed = {};
+  gs[key(scx, scy)] = 0;
+  var dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  while (open.length) {
+    var bi = 0;
+    for (var oi = 1; oi < open.length; oi++) if (open[oi].f < open[bi].f) bi = oi;
+    var cur = open.splice(bi, 1)[0], ck = key(cur.x, cur.y);
+    if (closed[ck]) continue;
+    closed[ck] = 1;
+    if (cur.x === tcx && cur.y === tcy) {
+      var path = [], node = cur;
+      while (node) { path.unshift({ x: (node.x + .5) / G, y: (node.y + .5) / G }); node = came[key(node.x, node.y)]; }
+      path.shift();
+      path.push({ x: tx, y: ty });
+      return path;
+    }
+    for (var di = 0; di < dirs.length; di++) {
+      var nx = cur.x + dirs[di][0], ny = cur.y + dirs[di][1];
+      if (nx < 0 || ny < 0 || nx >= G || ny >= G || !free(nx, ny)) continue;
+      if (dirs[di][0] && dirs[di][1] && (!free(cur.x + dirs[di][0], cur.y) || !free(cur.x, cur.y + dirs[di][1]))) continue;
+      var ng = cur.g + ((dirs[di][0] && dirs[di][1]) ? 1.414 : 1), nk = key(nx, ny);
+      if (gs[nk] !== undefined && gs[nk] <= ng) continue;
+      gs[nk] = ng; came[nk] = cur;
+      open.push({ x: nx, y: ny, g: ng, f: ng + Math.abs(nx - tcx) + Math.abs(ny - tcy) });
+    }
+  }
+  return [{ x: tx, y: ty }];
+}
 function setPlayerTarget(x, y) {
   pendingSplash = null; pendingKnock = null; player.sitFace = null;
   var sc = sceneOf();
   if (sc) { var c = clampToWalk(sc, x, y); x = c.x; y = c.y; }
   setActorTarget(player, x, y);
-  if (sc) { player.tx = x; player.ty = y; }
+  if (sc) { player.tx = x; player.ty = y; player.path = scenePath(sc, player.x, player.y, x, y); }
   if (!isIso()) player.ty = clamp(y, PLACES[S.place].kind === "indoor" ? .45 : .44, .95);
   player.action = null; player.actionT = 0;
 }
@@ -3846,6 +3895,7 @@ stage.addEventListener("pointerdown", function (e) {
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
   if (pieceHit && pieceHit.interact === "bank-allowance") { collectAllowance(); return; }
   if (pieceHit && pieceHit.interact === "petshop") { openSheet("petshop"); return; }
+  if (pieceHit && /tv-stand/.test(pieceHit.file || "")) { say(S.player.name, "Watching something good 📺", player.x, player.y - .12); addXP(2); sfx("click"); return; }
   if (pieceHit && pieceHit.interact && pieceHit.interact.indexOf("arcade-") === 0) {
     var ag = pieceHit.interact.slice(7);
     if (ag === "prizes") openSheet("prizes"); else openArcade(ag);
