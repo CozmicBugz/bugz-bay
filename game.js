@@ -5460,4 +5460,32 @@ setInterval(padTick, 50);
   });
 })();
 
+/* Main menu (signpost): Single = local, Multiplayer = server. */
+(function () {
+  if (/[?&]nomenu=1/.test(location.search)) return;
+  var d = document.createElement("div");
+  d.id = "mainMenu";
+  d.style.cssText = "position:fixed;inset:0;z-index:90;background:#1b1430 url(assets/ui/menu/bg.png) center/contain no-repeat";
+  function label(text, cx, cy, size) {
+    var el = document.createElement("div");
+    el.textContent = text;
+    el.style.cssText = "position:absolute;left:" + (cx*100) + "%;top:" + (cy*100) + "%;transform:translate(-50%,-50%);color:#fff4d6;font:900 " + size + "px Nunito,sans-serif;text-shadow:2px 2px 0 #5c2e0e,-1px -1px 0 #5c2e0e,1px -1px 0 #5c2e0e,-1px 1px 0 #5c2e0e;pointer-events:none;white-space:nowrap";
+    d.appendChild(el);
+  }
+  label("Bugz Bay", .1688, .2639, 34);
+  function btn(text, rect, cx, cy, fn) {
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", text);
+    b.style.cssText = "position:absolute;left:" + (rect[0]*100) + "%;top:" + (rect[1]*100) + "%;width:" + (rect[2]*100) + "%;height:" + (rect[3]*100) + "%;background:transparent;border:0;cursor:pointer";
+    b.onclick = fn;
+    d.appendChild(b);
+    label(text, cx, cy, 24);
+  }
+  btn("Single Player", [.0635,.3565,.225,.0889], .176, .4009, function () { d.remove(); });
+  btn("Multiplayer", [.0599,.4981,.225,.0889], .1724, .5426, function () {
+    try { localStorage.setItem("bugzbay-online", "1"); } catch (e) {}
+    d.remove(); netConnect();
+  });
+  document.body.appendChild(d);
+})();
 })();
