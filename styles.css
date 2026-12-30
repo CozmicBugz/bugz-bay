@@ -275,10 +275,9 @@ body.photo-on .rail,body.photo-on .dock,body.photo-on .topbar{visibility:hidden}
    the screen, no top header, no bottom teleport row, slim chat bar */
 body.scene-mode #app{display:block;height:100%;padding:0}
 body.scene-mode #updateBanner{display:none!important}
-body.scene-mode .main{height:100%}
+body.scene-mode .main{display:block;height:100%}
 body.scene-mode .topbar,body.scene-mode .dock,body.scene-mode .rail-left{display:none}
-body.scene-mode .main{grid-template-columns:1fr}
-body.scene-mode .stage-wrap{border-radius:0;border:0;box-shadow:none}
+body.scene-mode .stage-wrap{height:100%;border-radius:0;border:0;box-shadow:none}
 body.scene-mode .rail-right{display:block}
 body.scene-mode .rail-right .card.chat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,92vw);height:48px;min-height:0!important;border-radius:999px;padding:5px 8px;z-index:30;box-sizing:border-box}
 body.scene-mode .rail-right .card-h,body.scene-mode .chat-log{display:none}
