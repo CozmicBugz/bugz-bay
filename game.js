@@ -3553,7 +3553,7 @@ function draw(t) {
   var k = W / 900;
   var list = [];
   /* painted scene: manifest pieces replace old placed furniture */
-  ((sceneOf() && ["home","mia","leo"].indexOf(S.place) < 0) ? [] : (S.placed[S.place] || [])).forEach(function (it) {
+  ((sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
