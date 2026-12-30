@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Beach wired (manifest embedded, sea splash at painted shoreline .335, W to Park) — pushing.
-- NEXT: remaining interiors wiring as Ren art lands (Market/Pet Shop/Arcade/Bank/Club/Garage/homes).
-- WAITING-ON: Ren — next interior painted art.
+- NOW: Decorate gate pushing (own home only; mia/leo permission flag default off; public never). UI re-theme wiring when Ren UI art lands.
+- NEXT: Market wiring when Ren's Market art lands.
+- WAITING-ON: Ren — Market painted art + UI set art.

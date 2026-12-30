@@ -4274,6 +4274,7 @@ function goTo(place, spawn) {
   closeArcade(); /* never leave a mini-game running behind you (v2.6) */
   if (editMode) exitDecorate();
   bubbles = []; emotes = [];
+  setTimeout(refreshDecorateGate, 0);
   amb.birds = []; /* no birds indoors (v2.1) */
   closeCtx();
   fishing = null;
@@ -4800,7 +4801,21 @@ function buildDecorate() {
 }
 
 /* ---------------- DECORATE MODE (v1.6) ---------------- */
+/* Decorate gate (Jacob): own house only, or a friend's house with
+   owner permission (flag, default off); public places never. */
+function canDecorate(place) {
+  place = place || S.place;
+  if (place === "home") return true;
+  if (place === "mia" || place === "leo")
+    return !!(S.decorPerms && S.decorPerms[place]);
+  return false;
+}
+function refreshDecorateGate() {
+  var b = $("#btnDecorate"); if (b) b.style.display = canDecorate() ? "" : "none";
+  if (!canDecorate() && editMode) exitDecorate();
+}
 function enterDecorate() {
+  if (!canDecorate()) { toast("You can only decorate your own house 🏠"); return; }
   editMode = true; editSel = null; editGhost = null;
   $("#btnDecorate").classList.add("on");
   $("#decorBar").hidden = false;
