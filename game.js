@@ -5384,13 +5384,17 @@ function netConnect() {
     var ws = new WebSocket("ws://" + decodeURIComponent(srv));
     NET.ws = ws;
     ws.onopen = function () {
-      ws.send(JSON.stringify({ t: "hello", v: 1, name: S.player.name,
+      var savedChar = null; try { savedChar = JSON.parse(localStorage.getItem("bugzbay-char") || "null"); } catch (e) {}
+      var hello = { t: "hello", v: 1, name: S.player.name,
         look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory },
-        place: S.place, x: player.x, y: player.y, face: player.face }));
+        place: S.place, x: player.x, y: player.y, face: player.face };
+      if (savedChar && savedChar.id && savedChar.token) { hello.charId = savedChar.id; hello.token = savedChar.token; }
+      else hello.create = { name: S.player.name, look: hello.look };
+      ws.send(JSON.stringify(hello));
     };
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-      if (m.t === "welcome") { NET.id = m.id; (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
+      if (m.t === "welcome") { NET.id = m.id; if (m.character && m.token) { try { localStorage.setItem("bugzbay-char", JSON.stringify({ id: m.character.id, token: m.token })); } catch (e) {} NET.character = m.character; } (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
       else if (m.t === "join") NET.players[m.player.id] = m.player;
       else if (m.t === "state") (m.players || []).forEach(function (pl) { Object.assign(NET.players[pl.id] || (NET.players[pl.id] = {}), pl); });
       else if (m.t === "leave") delete NET.players[m.id];
