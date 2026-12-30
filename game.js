@@ -3822,19 +3822,21 @@ function drawBubbles(t) {
     lines.forEach(function (L) { tw = Math.max(tw, ctx.measureText(L).width); });
     var bw = tw + 18 * k, bh = lines.length * (fontPx + 3) + 11 * k;
     var bx = clamp(anchor.x, bw / 2 + 6, W - bw / 2 - 6);
-    var by = anchor.y - 64 * k - bh - si * (bh + 5);
+    var lift = sceneOf() ? (b.who === "Ash" ? 160 : 300) / 1080 * H * sceneScale(b.ref ? b.ref.y : b.y) + 10 * k : 64 * k;
+    var by = anchor.y - lift - bh - si * (bh + 5);
     if (by < 4) by = 4;
     ctx.save();
     ctx.globalAlpha = Math.min(1, clamp((b.until - now()) / 350, 0, 1) + .15);
     ctx.shadowColor = "rgba(27,20,48,.18)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#f7ead0";
     rr(bx - bw / 2, by, bw, bh, 9 * k); ctx.fill();
+    ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = Math.max(2, 2.5 * k); ctx.stroke();
     ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     var tailX = clamp(anchor.x, bx - bw / 2 + 12, bx + bw / 2 - 12);
     ctx.beginPath();
     ctx.moveTo(tailX - 5 * k, by + bh - 1); ctx.lineTo(tailX + 5 * k, by + bh - 1); ctx.lineTo(anchor.x, by + bh + 7 * k);
-    ctx.closePath(); ctx.fillStyle = "#ffffff"; ctx.fill();
-    ctx.fillStyle = "#1b1430"; ctx.textAlign = "center";
+    ctx.closePath(); ctx.fillStyle = "#f7ead0"; ctx.fill(); ctx.strokeStyle = "#7a4a21"; ctx.stroke();
+    ctx.fillStyle = "#4a2c12"; ctx.textAlign = "center";
     for (var li = 0; li < lines.length; li++) {
       ctx.fillText(lines[li], bx, by + 8 * k + fontPx + li * (fontPx + 3));
     }

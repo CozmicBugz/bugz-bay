@@ -356,3 +356,7 @@ body.scene-mode #btnBuild{width:auto;padding:0 22px;border-radius:0;background:u
   .creator-form{padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   .sheet-body,.sheet{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 }
+@media(max-height:500px){
+  .creator-card{height:calc(100vh - 12px);grid-template-rows:100%}
+  .creator-preview{max-height:calc(100vh - 12px);overflow:hidden}
+}
