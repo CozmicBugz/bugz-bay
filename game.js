@@ -5262,6 +5262,7 @@ $("#startBtn").onclick = function () {
    CREDITS_MD is CREDITS.md embedded verbatim so the LPC sprite
    attributions are readable without leaving the game. */
 var VERSIONS = [
+  { v: "2.33.0", t: "The Shops Get Their People", n: "Every counter in town has a person now: a cashier at the Market, a clerk at the Pet Shop, a teller at the Bank who hands you your allowance, an attendant at the Arcade prize counter, and a DJ behind the booth at the Club. Click any of them to talk and do business, just like the Cafe worker." },
   { v: "2.32.0", t: "The Town Breathes", n: "The painted trees, bushes and flower beds now sway in the wind in every outdoor place — Park canopies, Downtown shrubs, Neighborhood hedges, Beach palms bending at the crown and dune grass — and the flying leaves are real painted leaves and petals now, tumbling as they drift." },
       { v: "2.31.0", t: "Old Bones Out", n: "A full sweep of leftovers from the old town: the invisible XP furniture in Mias and Leos houses is gone, building fronts no longer warp you inside (doors only), the car stays in the Garage, Build Mode is out of the painted Neighborhood, Ash minds the furniture — and the wooden buttons finally show their icons." },
       { v: "2.30.0", t: "Wind & Steam", n: "The town breathes: leaves drift and gust through the outdoor scenes, the pond sparkles, and the trees can sway in the wind. Cafe fixes: the steam rises from the espresso machine now, the leftover invisible chairs from the old cafe are gone, and the painted chairs sit facing forward, the way they are drawn." },
