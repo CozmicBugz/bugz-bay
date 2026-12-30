@@ -8,7 +8,7 @@
 // silently — that is an Android rule, not an app limit).
 (function () {
   if (!window.Capacitor) return;
-  var FEED = 'https://github.com/CozmicBugz/bugzville/releases/latest/download/latest-android.json';
+  var FEED = 'https://github.com/CozmicBugz/bugz-bay/releases/latest/download/latest-android.json';
 
   function cmp(a, b) {
     var pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);

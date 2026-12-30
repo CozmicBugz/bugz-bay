@@ -1522,7 +1522,7 @@ function roomsSavePNG(out) {
   octx.textAlign = "right";
   octx.shadowColor = "rgba(0,0,0,.45)"; octx.shadowBlur = 6 * u;
   octx.fillStyle = "#ffffff";
-  octx.fillText("🪲 BugzVille — My Rooms", out.width - 22 * u, out.height - 20 * u);
+  octx.fillText("🪲 Bugz Bay — My Rooms", out.width - 22 * u, out.height - 20 * u);
   const a = document.createElement("a");
   a.download = "bugzville-rooms-" + Date.now() + ".png";
   a.href = out.toDataURL("image/png");

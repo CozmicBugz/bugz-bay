@@ -1,8 +1,8 @@
 # Sprite Credits
 
-BugzVille v1.9 draws its people and Ash from **Liberated Pixel Cup (LPC)** pixel art.
+Bugz Bay v1.9 draws its people and Ash from **Liberated Pixel Cup (LPC)** pixel art.
 The layered sheets live in `assets/lpc/` and were generated from the Universal LPC
-Spritesheet Character Generator sources, palette-remapped to BugzVille's own colours.
+Spritesheet Character Generator sources, palette-remapped to Bugz Bay's own colours.
 
 Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 (credit data below is taken from that project's CREDITS.csv for exactly the files used).
@@ -172,4 +172,4 @@ noted per item.
 ## Palette definitions
 
 - ULPC palette ramps (body / hair / cloth) from the same generator project, used to
-  recolour the base sheets to BugzVille's SKINS / HAIRS / SHIRTS colours.
+  recolour the base sheets to Bugz Bay's SKINS / HAIRS / SHIRTS colours.

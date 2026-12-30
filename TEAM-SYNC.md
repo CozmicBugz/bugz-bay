@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Park geometry fixes pushing (pond ellipse interact+splash south rim+blocked, bench label, old scenery off in painted scenes; park scene.json present on branch).
-- NEXT: Beach wiring when Ren's Beach art lands.
-- WAITING-ON: Ren — Beach painted art (scene.json + bg).
+- NOW: Market flags fixed pushing (shift counter spot market .79,.74 / cafe .76,.70, counter menu title by place).
+- NEXT: UI re-theme + next interior wiring as Ren art lands.
+- WAITING-ON: Ren — UI set + next interior art.
