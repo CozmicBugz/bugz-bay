@@ -3827,14 +3827,15 @@ function drawBubbles(t) {
     ctx.save();
     ctx.globalAlpha = Math.min(1, clamp((b.until - now()) / 350, 0, 1) + .15);
     ctx.shadowColor = "rgba(27,20,48,.18)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#f7ead0";
     rr(bx - bw / 2, by, bw, bh, 9 * k); ctx.fill();
+    ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = Math.max(2, 2.5 * k); ctx.stroke();
     ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     var tailX = clamp(anchor.x, bx - bw / 2 + 12, bx + bw / 2 - 12);
     ctx.beginPath();
     ctx.moveTo(tailX - 5 * k, by + bh - 1); ctx.lineTo(tailX + 5 * k, by + bh - 1); ctx.lineTo(anchor.x, by + bh + 7 * k);
-    ctx.closePath(); ctx.fillStyle = "#ffffff"; ctx.fill();
-    ctx.fillStyle = "#1b1430"; ctx.textAlign = "center";
+    ctx.closePath(); ctx.fillStyle = "#f7ead0"; ctx.fill(); ctx.strokeStyle = "#7a4a21"; ctx.stroke();
+    ctx.fillStyle = "#4a2c12"; ctx.textAlign = "center";
     for (var li = 0; li < lines.length; li++) {
       ctx.fillText(lines[li], bx, by + 8 * k + fontPx + li * (fontPx + 3));
     }
