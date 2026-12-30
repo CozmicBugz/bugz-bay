@@ -273,17 +273,21 @@ body.photo-on .rail,body.photo-on .dock,body.photo-on .topbar{visibility:hidden}
 
 /* World engine scene-mode (BugzVille Redesign): painted scene fills
    the screen, no top header, no bottom teleport row, slim chat bar */
-body.scene-mode #app{grid-template-rows:1fr;padding:0;gap:0}
+body.scene-mode #app{display:block;height:100%;padding:0}
+body.scene-mode #updateBanner{display:none!important}
+body.scene-mode .main{height:100%}
 body.scene-mode .topbar,body.scene-mode .dock,body.scene-mode .rail-left{display:none}
 body.scene-mode .main{grid-template-columns:1fr}
 body.scene-mode .stage-wrap{border-radius:0;border:0;box-shadow:none}
 body.scene-mode .rail-right{display:block}
-body.scene-mode .rail-right .card.chat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,92vw);min-height:0!important;border-radius:999px;padding:6px 8px;z-index:30}
+body.scene-mode .rail-right .card.chat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,92vw);height:48px;min-height:0!important;border-radius:999px;padding:5px 8px;z-index:30;box-sizing:border-box}
 body.scene-mode .rail-right .card-h,body.scene-mode .chat-log{display:none}
 
 .slim-icons{display:none}
 body.scene-mode .slim-icons{display:flex;gap:2px;align-items:center}
 body.scene-mode .slim-icons button{width:34px;height:34px;border-radius:50%;font-size:16px;display:grid;place-items:center}
 body.scene-mode .slim-icons button:hover{background:#f2ecff}
-body.scene-mode .chat-in{display:flex;gap:6px;align-items:center}
+body.scene-mode .chat-in{display:flex;gap:6px;align-items:center;padding:0;border-top:0;height:38px}
+body.scene-mode .chat-in input{height:38px}
+body.scene-mode .chat-in>button{width:38px;height:38px;border-radius:50%}
 body.scene-mode .chat-in input{flex:1}

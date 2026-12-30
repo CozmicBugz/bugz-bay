@@ -3432,7 +3432,7 @@ function draw(t) {
     list.push({ t: "ball", d: bsp.d, sp: bsp, arc: blp.arc });
   }
   var scn = sceneOf();
-  if (scn) scn.props.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
+  if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
   var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   list.sort(function (a, b) { return a.d - b.d; });
