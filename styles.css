@@ -339,3 +339,12 @@ body.scene-mode .chat-in>button{background-image:url(assets/ui/token.png),url(as
 body.scene-mode .sheet{background:none;border:0;box-shadow:none;border-image:url(assets/ui/sheet-frame.png) 66 fill / 33px stretch;padding:26px}
 body.scene-mode .ctxmenu{background:none;border:0;box-shadow:none;border-image:url(assets/ui/menu-frame.png) 44 fill / 22px stretch;padding:14px}
 body.scene-mode .ctxmenu button:hover{background:url(assets/ui/row-hover.png) center/100% 100% no-repeat;box-shadow:none}
+body.scene-mode .loc-chip{height:64px;min-width:150px;padding:26px 30px 0;background:url(assets/ui/place-sign.png) center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#fff3da;font-family:var(--display);font-weight:700;font-size:17px;text-shadow:0 1px 0 rgba(74,44,20,.6);display:flex;align-items:center;justify-content:center}
+body.scene-mode .loc-chip .dot{display:none}
+body.scene-mode .hud .tool{width:52px;height:52px;min-width:52px;padding:0;border-radius:50%;background:url(assets/ui/token.png) center/100% 100% no-repeat;box-shadow:none;color:transparent;font-size:0;justify-content:center}
+body.scene-mode .hud .tool:hover{background-image:url(assets/ui/token-active.png)}
+body.scene-mode .hud .tool svg{display:none}
+body.scene-mode #btnPhoto{background-image:url(assets/ui/token.png),url(assets/ui/icons/camera.png);background-size:100% 100%,30px 30px;background-position:center,center;background-repeat:no-repeat}
+body.scene-mode #btnZoom{background-image:url(assets/ui/token.png),url(assets/ui/icons/magnifier.png);background-size:100% 100%,30px 30px;background-position:center,center;background-repeat:no-repeat}
+body.scene-mode #btnDecorate{width:auto;padding:0 22px;border-radius:0;background:url(assets/ui/plaque.png) center/100% 100% no-repeat;color:#fff3da;font-size:14px;font-family:var(--display);text-shadow:0 1px 0 rgba(74,44,20,.6)}
+body.scene-mode #btnBuild{width:auto;padding:0 22px;border-radius:0;background:url(assets/ui/plaque.png) center/100% 100% no-repeat;color:#fff3da;font-size:14px;font-family:var(--display);text-shadow:0 1px 0 rgba(74,44,20,.6)}
