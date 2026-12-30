@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Market wired (manifest embedded, counter shop, door to Downtown) — pushing; bg/pieces pending Ren.
+- NOW: Edge door zones widened 0.012->0.035 (all W/E, scene.json + embedded) — pushing.
 - NEXT: UI re-theme + next interior wiring as Ren art lands.
-- WAITING-ON: Ren — Market bg/pieces + UI set art.
+- WAITING-ON: Ren — UI set + next interior art.
