@@ -3560,6 +3560,7 @@ function draw(t) {
   if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
   if (S.ash.owned || S.player.admin) { var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp }); }
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
+  for (var nid in NET.players) { var np = NET.players[nid]; if (np.place === S.place) { var nsp = posOf(np); list.push({ t: "remote", d: nsp.d, sp: nsp, np: np }); } }
   list.sort(function (a, b) { return a.d - b.d; });
 
   for (var q = 0; q < list.length; q++) {
@@ -3582,6 +3583,12 @@ function draw(t) {
       ctx.beginPath(); ctx.arc(o.sp.x - 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, -.9, .9); ctx.stroke();
       ctx.beginPath(); ctx.arc(o.sp.x + 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, Math.PI - .9, Math.PI + .9); ctx.stroke();
       ctx.restore();
+    } else if (o.t === "remote") {
+      if (!sceneOf() || !drawSheet("assets/scenes/characters/player-sheet.png", 240, 300, o.sp.x, o.sp.y, sceneScale(o.np.y), o.np.face, 0, false, o.np.action === "sit"))
+        drawPerson(o.sp.x, o.sp.y, k * 1.15 * sceneScale(o.np.y), { skin: (o.np.look || {}).skin, hair: (o.np.look || {}).hair, shirt: (o.np.look || {}).shirt }, { face: o.np.face });
+      ctx.font = "900 " + Math.round(11.5 * k) + "px Nunito, sans-serif";
+      ctx.textAlign = "center"; ctx.fillStyle = "rgba(27,20,48,.78)";
+      ctx.fillText(o.np.name || "Bug", o.sp.x, o.sp.y + 12 * k);
     } else if (o.t === "worker") {
       drawCafeWorker(t);
     } else if (o.t === "prop") {
@@ -5363,3 +5370,41 @@ window.addEventListener("beforeunload", function () {
   } catch (e) {}
 });
 })();
+
+/* Online play (local proof): opt-in, offline-safe. Connect with
+   ?online=1 or localStorage bugzbay-online=1. No server = single-player. */
+var NET = { ws: null, id: null, players: {}, lastSend: 0 };
+function netConnect() {
+  try {
+    var want = /[?&]online=1/.test(location.search) || localStorage.getItem("bugzbay-online") === "1";
+    if (!want || NET.ws) return;
+    var ws = new WebSocket("ws://localhost:8787");
+    NET.ws = ws;
+    ws.onopen = function () {
+      ws.send(JSON.stringify({ t: "hello", v: 1, name: S.player.name,
+        look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory },
+        place: S.place, x: player.x, y: player.y, face: player.face }));
+    };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.t === "welcome") { NET.id = m.id; (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
+      else if (m.t === "join") NET.players[m.player.id] = m.player;
+      else if (m.t === "state") (m.players || []).forEach(function (pl) { Object.assign(NET.players[pl.id] || (NET.players[pl.id] = {}), pl); });
+      else if (m.t === "leave") delete NET.players[m.id];
+      else if (m.t === "chat" && NET.players[m.id]) say(NET.players[m.id].name || "Bug", m.text, NET.players[m.id].x, NET.players[m.id].y - .12);
+    };
+    ws.onclose = function () { NET.ws = null; NET.players = {}; };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  } catch (e) { NET.ws = null; }
+}
+function netTick() {
+  if (!NET.ws || NET.ws.readyState !== 1) return;
+  var t = now(); if (t - NET.lastSend < 100) return;
+  NET.lastSend = t;
+  NET.ws.send(JSON.stringify({ t: "move", x: player.x, y: player.y, face: player.face, action: player.action || null, place: S.place }));
+}
+function netChat(text) {
+  if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify({ t: "chat", text: text }));
+}
+setTimeout(netConnect, 1500);
+setInterval(netTick, 100);
