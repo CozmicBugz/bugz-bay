@@ -5378,7 +5378,8 @@ function netConnect() {
   try {
     var want = /[?&]online=1/.test(location.search) || localStorage.getItem("bugzbay-online") === "1";
     if (!want || NET.ws) return;
-    var ws = new WebSocket("ws://localhost:8787");
+    var srv = (location.search.match(/[?&]server=([^&]+)/) || [])[1] || localStorage.getItem("bugzbay-server") || "localhost:8787";
+    var ws = new WebSocket("ws://" + decodeURIComponent(srv));
     NET.ws = ws;
     ws.onopen = function () {
       ws.send(JSON.stringify({ t: "hello", v: 1, name: S.player.name,
