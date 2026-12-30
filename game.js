@@ -5176,6 +5176,7 @@ $("#startBtn").onclick = function () {
    CREDITS_MD is CREDITS.md embedded verbatim so the LPC sprite
    attributions are readable without leaving the game. */
 var VERSIONS = [
+  { v: "2.27.0", t: "My Home", n: "My Home is painted and open — a warm wooden room off the Neighborhood with curtained windows, and Decorate works right inside it." },
   { v: "2.26.0", t: "The Garage", n: "The Garage is painted and open off the Neighborhood — workbench, tyre stack and tool chest, with the bay kept clear for the car." },
   { v: "2.25.0", t: "Leo's House & Smarter Walking", n: "Leo's house is painted and open — sofa faces the TV now. And walking is smarter everywhere: click across a furnished room and you'll stroll around the furniture instead of bumping into it." },
   { v: "2.24.0", t: "Four New Rooms", n: "The painted Club (sofa under the disco lights), Bank (daily allowance at the teller counter), Pet Shop (treats, toys and collars for Ash) and Mia's house are all open now." },
