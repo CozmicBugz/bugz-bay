@@ -2403,7 +2403,7 @@ function setActorTarget(a, x, y) {
   }
 }
 function setPlayerTarget(x, y) {
-  pendingSplash = null; pendingKnock = null;
+  pendingSplash = null; pendingKnock = null; player.sitFace = null;
   var sc = sceneOf();
   if (sc) { var c = clampToWalk(sc, x, y); x = c.x; y = c.y; }
   setActorTarget(player, x, y);
@@ -3598,6 +3598,9 @@ function updateActors(dt) {
     if (player.actionT > dur) { player.action = null; player.actionT = 0; }
   }
   if (!updateKeyboardMove(dt)) player.moving = stepActor(player, dt, player.speed, .013);
+  /* seated facing applies on arrival, not click: stepActor owns
+     face while walking, the sit spot owns it once seated */
+  if (player.action === "sit" && !player.moving && player.sitFace) player.face = player.sitFace;
   checkDoors();
   /* distance-based footsteps on the local surface (v2.3) */
   if (lastPX >= 0) {
@@ -3789,7 +3792,7 @@ stage.addEventListener("pointerdown", function (e) {
   if (pieceHit && pieceHit.sit) {
     setPlayerTarget(pieceHit.sit.x, pieceHit.sit.y);
     player.action = "sit"; player.actionT = 0;
-    if (pieceHit.sit.face) player.face = pieceHit.sit.face;
+    player.sitFace = pieceHit.sit.face || null;
     say(S.player.name, "Ahh, comfy.", pieceHit.x, pieceHit.y - .12); sfx("pop");
     return;
   }
@@ -3909,7 +3912,7 @@ stage.addEventListener("contextmenu", function (e) {
     openCtx(e.clientX, e.clientY, "🪑 Café chair", [
       { label: "🪑 Sit", fn: (function (pc) { return function () {
         setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.actionT = 0;
-        if (pc.sit.face) player.face = pc.sit.face; sfx("pop");
+        player.sitFace = pc.sit.face || null; sfx("pop");
       }; })(pieceCtx) }
     ]);
     return;
