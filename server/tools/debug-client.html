@@ -22,7 +22,12 @@
   #side { flex: 1; min-width: 0; }
   #who { margin: 0 0 10px; padding: 0; list-style: none; }
   #who li { padding: 2px 0; }
-  #log { height: 250px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 8px; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
+  #chatrow { display: flex; gap: 8px; margin: 0 0 10px; }
+  #chattext { flex: 1; min-width: 0; }
+  #chat { height: 120px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 8px; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #chat .mine { color: #ffe27a; }
+  #chat .err { color: #ff9a9a; }
+  #log { height: 110px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 8px; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -32,6 +37,7 @@
   <span>you: <b id="me">-</b></span>
   <span>in town: <b id="count">0</b></span>
   <span>ping: <b id="lat">-</b></span>
+  <span>place: <select id="place"><option>downtown</option><option>cafe</option><option>park</option></select></span>
   <button id="leave">Leave</button>
   <button id="wave">Wave</button>
 </header>
@@ -39,6 +45,8 @@
   <div id="stage" title="click to walk"></div>
   <div id="side">
     <ul id="who"></ul>
+    <div id="chatrow"><input id="chattext" maxlength="400" placeholder="say something to this place"><button id="say">Say</button></div>
+    <div id="chat"></div>
     <div id="log"></div>
   </div>
 </div>
@@ -50,6 +58,17 @@
   var url = q.get("server") || ((location.protocol === "https:" ? "wss://" : "ws://") + location.host);
   var stage = document.getElementById("stage"), logEl = document.getElementById("log");
   var players = {}, myId = null, ws;
+  var placeEl = document.getElementById("place"), chatEl = document.getElementById("chat"), chatText = document.getElementById("chattext");
+  var startPlace = q.get("place") || "downtown";
+  if (!Array.prototype.some.call(placeEl.options, function (o) { return o.value === startPlace; })) {
+    var extra = document.createElement("option"); extra.textContent = startPlace; placeEl.appendChild(extra);
+  }
+  placeEl.value = startPlace;
+  /* chat is drawn with textContent only: never as markup */
+  function chatLine(s, cls) {
+    var d = document.createElement("div"); if (cls) d.className = cls; d.textContent = s;
+    chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
+  }
 
   function log(s) { logEl.textContent += new Date().toISOString().slice(11, 23) + " " + s + "\n"; logEl.scrollTop = logEl.scrollHeight; }
   function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
@@ -81,7 +100,7 @@
     ws = new WebSocket(url);
     ws.onopen = function () {
       log("connected to " + url);
-      send({ t: "hello", v: 1, name: name, look: { shirt: color }, x: Number(q.get("x") || .5), y: Number(q.get("y") || .78) });
+      send({ t: "hello", v: 1, name: name, look: { shirt: color }, place: startPlace, x: Number(q.get("x") || .5), y: Number(q.get("y") || .78) });
     };
     ws.onmessage = function (e) {
       var m = JSON.parse(e.data);
@@ -93,6 +112,10 @@
       } else if (m.t === "join") { players[m.player.id] = m.player; log("join: " + m.player.name);
       } else if (m.t === "leave") { log("leave: " + (players[m.id] ? players[m.id].name : m.id) + " (" + m.reason + ")"); drop(m.id);
       } else if (m.t === "state") { m.players.forEach(function (s) { if (players[s.id]) Object.assign(players[s.id], s); });
+      } else if (m.t === "chat") {
+        chatLine("[" + m.place + "] " + m.name + ": " + m.text, m.id === myId ? "mine" : "");
+      } else if (m.t === "error" && /^chat_/.test(m.code)) {
+        chatLine("not sent: " + m.code, "err");
       } else if (m.t === "pong") { document.getElementById("lat").textContent = (Date.now() - m.ts) + "ms"; return;
       } else { log(m.t + ": " + JSON.stringify(m)); }
       draw();
@@ -118,6 +141,16 @@
     if (!myId) return; var me = players[myId]; me.action = "wave";
     send({ t: "move", x: me.x, y: me.y, action: "wave" }); draw();
   };
+  placeEl.onchange = function () {
+    if (!myId) return; var me = players[myId]; me.place = placeEl.value;
+    send({ t: "move", x: me.x, y: me.y, place: me.place }); draw();
+  };
+  function say() {
+    if (!myId) return;
+    send({ t: "chat", text: chatText.value }); chatText.value = "";
+  }
+  document.getElementById("say").onclick = say;
+  chatText.addEventListener("keydown", function (e) { if (e.key === "Enter") say(); });
   document.getElementById("leave").onclick = function () { send({ t: "leave" }); };
   /* ?noping=1 turns this off, to prove a silent browser tab stays in on
      the browser's own automatic pong alone */

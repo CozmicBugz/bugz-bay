@@ -32,6 +32,18 @@ plant "leave is never announced" server.js 'broadcast({ t: "leave", id: p.id, re
 plant "join is never announced" server.js 'broadcast({ t: "join", player: P.publicPlayer(player) }, player.id);' ''
 plant "town never fills up" server.js 'if (players.size >= cfg.maxPlayers) {' 'if (false) {'
 plant "flood guard off" server.js 'if (ws.bz.windowCount > cfg.maxMsgsPerSec) {' 'if (false) {'
+# chat (0.2.0)
+plant "chat goes to every place" server.js 'if (q.place === p.place && q.ws.readyState === 1) q.ws.send(text);' 'if (q.ws.readyState === 1) q.ws.send(text);'
+plant "chat trusts the name the client typed" server.js 'name: p.name, place: p.place, text: c.text, ts: now });' 'name: m.name || p.name, place: p.place, text: c.text, ts: now });'
+plant "chat trusts the place the client typed" server.js 'if (q.place === p.place && q.ws.readyState === 1) q.ws.send(text);' 'if (q.place === (m.place || p.place) && q.ws.readyState === 1) q.ws.send(text);'
+plant "chat length is not checked" protocol.js 'if (len > CHAT_MAX_LEN) return { error: "chat_too_long" };' ''
+plant "chat flood limit off" server.js 'if (p.chatTimes.length >= cfg.chatMax) return send(p.ws, { t: "error", code: "chat_rate" });' ''
+plant "chat flood limit never recovers" server.js 'while (p.chatTimes.length && now - p.chatTimes[0] >= cfg.chatWindowMs) p.chatTimes.shift();' ''
+plant "sender gets no echo" server.js 'if (q.place === p.place && q.ws.readyState === 1) q.ws.send(text);' 'if (q !== p && q.place === p.place && q.ws.readyState === 1) q.ws.send(text);'
+plant "control characters are kept" protocol.js '.replace(/[\u0000-\u001f\u007f-\u009f]/g, "")' ''
+plant "empty chat is delivered" protocol.js 'if (len === 0) return { error: "chat_empty" };' ''
+plant "refused chat counts toward the kick" server.js 'if (c.error) return send(p.ws, { t: "error", code: c.error });' 'if (c.error) return strike(p.ws, c.error);'
+plant "chat allowed before hello" server.js 'if (m.t === "ping") return send(' 'if (m.t === "chat") return onChat({ id: "x", name: "x", place: "cafe", chatTimes: [], ws: ws }, m); if (m.t === "ping") return send('
 after="$(sha256sum "$ROOT/server.js" "$ROOT/protocol.js" | sha256sum)"
 echo "$red of $total planted bugs caught"
 [ "$before" = "$after" ] && echo "real files untouched: yes" || echo "real files untouched: NO"

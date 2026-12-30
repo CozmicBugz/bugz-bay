@@ -1,5 +1,6 @@
 "use strict";
-/* BugzVille town protocol v1 (PROVISIONAL).
+/* BugzVille town protocol v1.1 (PROVISIONAL). v1.1 = v1 plus chat.
+   hello still says v:1; a client that never sends chat is unaffected.
    Every guess about the message shape lives in this one file, so if the
    game side wants a different shape this is the only file that changes.
    Human-readable version: PROTOCOL.md. */
@@ -22,6 +23,10 @@ const NAME_MAX = 16;
 const LOOK_MAX_KEYS = 8;
 const LOOK_MAX_LEN = 32;
 
+/* Chat (added in v1.1). Length is counted in characters (code points),
+   after cleaning. */
+const CHAT_MAX_LEN = 200;
+
 /* App close codes (4000-4999 is the range WebSocket leaves for apps). */
 const CLOSE = {
   NO_HELLO: 4001,
@@ -40,6 +45,24 @@ function cleanName(raw) {
   /* drop control chars and anything that could break a name tag */
   const s = raw.replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, NAME_MAX);
   return s || "Bug";
+}
+
+/* Cleans one chat line. Returns { text } when it can be sent, or
+   { error } with a short code. Tabs and line breaks become a space, every
+   other control character is dropped, then the ends are trimmed. Emoji and
+   every other printable character pass through. "<" and ">" are KEPT:
+   the server never reads chat as markup, and the client must draw it as
+   plain text. */
+function cleanChat(raw) {
+  if (typeof raw !== "string") return { error: "chat_bad_text" };
+  const s = raw
+    .replace(/[\t\n\r\u2028\u2029]/g, " ")
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, "")
+    .trim();
+  const len = Array.from(s).length;
+  if (len === 0) return { error: "chat_empty" };
+  if (len > CHAT_MAX_LEN) return { error: "chat_too_long" };
+  return { text: s };
 }
 
 /* look = how the avatar is drawn (skin, hair, shirt, hairStyle, outfit,
@@ -96,6 +119,6 @@ function statePlayer(p) {
 }
 
 module.exports = {
-  PROTOCOL_VERSION, FACES, ACTIONS, PLACE_RE, DEFAULT_PLACE, NAME_MAX, CLOSE,
-  cleanName, cleanLook, applyPosition, publicPlayer, statePlayer,
+  PROTOCOL_VERSION, FACES, ACTIONS, PLACE_RE, DEFAULT_PLACE, NAME_MAX, CHAT_MAX_LEN, CLOSE,
+  cleanName, cleanLook, cleanChat, applyPosition, publicPlayer, statePlayer,
 };

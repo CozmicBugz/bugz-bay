@@ -2,6 +2,7 @@
 /* BugzVille town server (skeleton).
    One shared town room. Players join, their positions are passed to
    everyone else, and they leave (cleanly, by dropping, or by going quiet).
+   Chat lines are passed to the players in the same place.
    It is a relay: it does not own saves, coins or anything in the game.
    Plan: ../docs/SERVER-PREP.md. Messages: PROTOCOL.md. */
 
@@ -35,6 +36,9 @@ function readConfig() {
     maxMsgsPerSec: intEnv("MAX_MSGS_PER_SEC", 40, 5, 1000),
     maxPayload: intEnv("MAX_PAYLOAD_BYTES", 4096, 256, 65536),
     maxStrikes: intEnv("MAX_BAD_MESSAGES", 5, 1, 100),
+    /* chat flood limit: at most chatMax lines per chatWindowMs, per player */
+    chatMax: intEnv("CHAT_MAX_MSGS", 5, 1, 100),
+    chatWindowMs: intEnv("CHAT_WINDOW_MS", 5000, 100, 600000),
     /* comma list of allowed Origin headers; empty = allow all (LAN use) */
     allowedOrigins: (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean),
     /* serve tools/debug-client.html at /debug (off unless asked for) */
@@ -133,6 +137,7 @@ function createTownServer(cfg) {
       name: P.cleanName(m.name),
       look: P.cleanLook(m.look),
       place: P.DEFAULT_PLACE, x: 0.5, y: 0.78, face: "down", action: null,
+      chatTimes: [],   /* send times of this player's recent chat lines */
       ws: ws,
     };
     while (players.has(player.id)) player.id = crypto.randomBytes(4).toString("hex");
@@ -147,9 +152,28 @@ function createTownServer(cfg) {
       t: "welcome", v: P.PROTOCOL_VERSION, id: player.id, room: "town",
       you: P.publicPlayer(player), players: others,
       tickMs: cfg.tickMs, heartbeatMs: cfg.heartbeatMs, maxPlayers: cfg.maxPlayers,
+      chat: { maxLen: P.CHAT_MAX_LEN, max: cfg.chatMax, windowMs: cfg.chatWindowMs },
     });
     broadcast({ t: "join", player: P.publicPlayer(player) }, player.id);
     log("join " + player.id + " " + JSON.stringify(player.name) + " players=" + players.size);
+  }
+
+  /* A chat line goes to everyone standing in the sender's place right now,
+     the sender included (the echo is how the client learns what was
+     accepted). id, name and place come from the server's own record of the
+     sender: nothing the client puts in the message besides text is read.
+     A refused line is an error with no strike, so a typo never kicks. */
+  function onChat(p, m) {
+    const c = P.cleanChat(m.text);
+    if (c.error) return send(p.ws, { t: "error", code: c.error });
+    const now = Date.now();
+    while (p.chatTimes.length && now - p.chatTimes[0] >= cfg.chatWindowMs) p.chatTimes.shift();
+    if (p.chatTimes.length >= cfg.chatMax) return send(p.ws, { t: "error", code: "chat_rate" });
+    p.chatTimes.push(now);
+    const text = JSON.stringify({ t: "chat", id: p.id, name: p.name, place: p.place, text: c.text, ts: now });
+    for (const q of players.values()) {
+      if (q.place === p.place && q.ws.readyState === 1) q.ws.send(text);
+    }
   }
 
   function onMessage(ws, data, isBinary) {
@@ -180,6 +204,7 @@ function createTownServer(cfg) {
       dirty.add(p.id);
       return;
     }
+    if (m.t === "chat") return onChat(p, m);
     if (m.t === "leave") {
       ws.bz.leaveReason = "left";
       removePlayer(ws, "left");
@@ -280,7 +305,7 @@ if (require.main === module) {
   const town = createTownServer(cfg);
   town.listen().then((port) => {
     console.log("bugzville-server " + VERSION + " listening on " + cfg.host + ":" + port +
-      " (max " + cfg.maxPlayers + " players, tick " + cfg.tickMs + "ms, heartbeat " + cfg.heartbeatMs + "ms)");
+      " (max " + cfg.maxPlayers + " players, tick " + cfg.tickMs + "ms, heartbeat " + cfg.heartbeatMs + "ms, chat " + cfg.chatMax + " per " + cfg.chatWindowMs + "ms)");
   }).catch((e) => { console.error("could not start: " + e.message); process.exit(1); });
   let stopping = false;
   function stop(sig) {
