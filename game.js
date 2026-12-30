@@ -1960,7 +1960,7 @@ function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
   var fidx = { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
   if (fidx === undefined) fidx = 0;
   var row = seated ? 4 : fidx;
-  var col = seated ? fidx : (moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0);
+  var col = seated ? fidx : (moving ? (Math.floor(walk * .5) % 4) : 0);
   var dw = fw / 1920 * W * scale, dh = fh / 1080 * H * scale;
   shadow(x, y + 2, dw * .32, .2);
   ctx.drawImage(img, col * fw, row * fh, fw, fh, x - dw / 2, y - dh, dw, dh);
@@ -3773,7 +3773,7 @@ function updateActors(dt) {
         else { var ws = Math.min(wd, aStep); ash.x += wdx / wd * ws; ash.y += wdy / wd * ws; }
       }
     } else if (aProg >= aStep * .35) ash.path = null;
-    ash.walk += dt * .02;
+    ash.walk += dt * .013;
     ash.moving = true;
     var asdx = adx, asdy = ady;
     if (isIso()) { asdx = adx - ady; asdy = (adx + ady) * .5; }
