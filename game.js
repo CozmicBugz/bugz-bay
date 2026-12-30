@@ -1910,6 +1910,18 @@ function sceneImg(path) {
   var img = sceneImgs[path];
   return (img.complete && img.naturalWidth) ? img : null;
 }
+/* Character sheets (spec section 5): player 240x300, Ash 200x160,
+   rows down/left/right/up (+ player row 5 seated), cols stand/step. */
+function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
+  var img = sceneImg(path); if (!img) return false;
+  var row = seated ? 4 : { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
+  if (row === undefined) row = 0;
+  var col = moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0;
+  var dw = fw / 1920 * W * scale, dh = fh / 1080 * H * scale;
+  shadow(x, y + 2, dw * .32, .2);
+  ctx.drawImage(img, col * fw, row * fh, fw, fh, x - dw / 2, y - dh, dw, dh);
+  return true;
+}
 function drawSceneProp(prop, t) {
   if (prop.file) {
     var pimg = sceneImg("assets/scenes/" + S.place + "/" + prop.file);
@@ -3448,12 +3460,14 @@ function draw(t) {
     } else if (o.t === "prop") {
       drawSceneProp(o.prop, t);
     } else if (o.t === "ash") {
-      drawAsh(o.sp.x, o.sp.y, k * sceneScale(ash.y), t);
+      if (!sceneOf() || !drawSheet("assets/scenes/characters/ash-sheet.png", 200, 160, o.sp.x, o.sp.y, sceneScale(ash.y), ash.face, ash.walk, ash.moving, false))
+        drawAsh(o.sp.x, o.sp.y, k * sceneScale(ash.y), t);
     } else {
       var outfit = null;
       for (var oi = 0; oi < OUTFITS.length; oi++) if (OUTFITS[oi].id === S.outfit) outfit = OUTFITS[oi];
       var accDef = S.player.accessory ? itemDef(S.player.accessory) : null;
-      drawPerson(o.sp.x, o.sp.y, k * 1.15 * sceneScale(player.y),
+      var sheetDrawn = sceneOf() && drawSheet("assets/scenes/characters/player-sheet.png", 240, 300, o.sp.x, o.sp.y, sceneScale(player.y), player.face, player.walk, player.moving, player.action === "sit");
+      if (!sheetDrawn) drawPerson(o.sp.x, o.sp.y, k * 1.15 * sceneScale(player.y),
         { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt },
         { style: S.outfit, shirt: outfit ? outfit.c : S.player.shirt, walk: player.walk, action: player.action, actionT: player.actionT,
           hairStyle: S.player.hairStyle, face: player.face, moving: player.moving, accessory: accDef ? accDef.acc : null, accId: accDef ? accDef.id : null, accSize: accDef && accDef.id === "acc-phones" ? 18 : 15 });
