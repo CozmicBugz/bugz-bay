@@ -1,0 +1,378 @@
+{
+  "_note": "PROPOSAL by Ren for Sydney, same shape as park/foliage.json. Each overlay is the exact painted pixels of this scene's bg.png, laid out like a scene piece: draw it bottom-centre at (x, y) at natural size (naturalWidth/1920 of the stage) and it sits pixel-for-pixel over bg.png. (x, y) is also the sway pivot. Every entry has file, x, y and sway:true, so it also works as a `pieces` entry with the sway flag game.js has today (fixed 0.02 rad about the bottom-centre; tipPxEngine is how far the farthest pixel moves at that angle). Suggested instead: rotate about (x, y) by maxDeg * sin(2*pi*t/periodS + phase) * windStrength. layer 'back' = draw straight after the background, before pieces and characters (as depth-sorted pieces, the bottom ones with y near 1.0 would draw over characters). layer 'piece' = draw right after the piece it belongs to (same depth as depthY). rect and anchor are 0..1 of the stage; *Px fields are 1920x1080 pixels. tipPx is the farthest-pixel travel at maxDeg.",
+  "place": "beach",
+  "bg": "bg.png",
+  "bgBlob": "bc0e9cf0be7292f7f8bb1c14bb8334fef0eb61fb",
+  "overlays": [
+    {
+      "file": "foliage/grass-w.png",
+      "x": 0.052083,
+      "y": 1.0,
+      "rect": [
+        -0.0125,
+        0.825,
+        0.129167,
+        0.175
+      ],
+      "anchor": [
+        0.052083,
+        1.0
+      ],
+      "sizePx": [
+        248,
+        189
+      ],
+      "rectPx": [
+        -24,
+        891,
+        248,
+        189
+      ],
+      "anchorPx": [
+        100,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.2,
+      "tipPx": 4.7,
+      "periodS": 5.2,
+      "phase": 0.0,
+      "layer": "back",
+      "what": "big dune grass + flowers, bottom-left (in front of the boardwalk)",
+      "tipPxEngine": 4.5
+    },
+    {
+      "file": "foliage/grass-1.png",
+      "x": 0.385417,
+      "y": 0.887037,
+      "rect": [
+        0.348958,
+        0.828704,
+        0.072917,
+        0.058333
+      ],
+      "anchor": [
+        0.385417,
+        0.887037
+      ],
+      "sizePx": [
+        140,
+        63
+      ],
+      "rectPx": [
+        670,
+        895,
+        140,
+        63
+      ],
+      "anchorPx": [
+        740,
+        958
+      ],
+      "sway": true,
+      "maxDeg": 2.4,
+      "tipPx": 3.8,
+      "periodS": 6.1,
+      "phase": 2.4,
+      "layer": "back",
+      "what": "small grass tuft on the sand",
+      "tipPxEngine": 1.8
+    },
+    {
+      "file": "foliage/grass-2.png",
+      "x": 0.536458,
+      "y": 0.92963,
+      "rect": [
+        0.479167,
+        0.839815,
+        0.114583,
+        0.089815
+      ],
+      "anchor": [
+        0.536458,
+        0.92963
+      ],
+      "sizePx": [
+        220,
+        97
+      ],
+      "rectPx": [
+        920,
+        907,
+        220,
+        97
+      ],
+      "anchorPx": [
+        1030,
+        1004
+      ],
+      "sway": true,
+      "maxDeg": 2.2,
+      "tipPx": 5.5,
+      "periodS": 4.6,
+      "phase": 4.8,
+      "layer": "back",
+      "what": "grass tuft, centre",
+      "tipPxEngine": 2.9
+    },
+    {
+      "file": "foliage/grass-3.png",
+      "x": 0.725,
+      "y": 0.955556,
+      "rect": [
+        0.669792,
+        0.868519,
+        0.110417,
+        0.087037
+      ],
+      "anchor": [
+        0.725,
+        0.955556
+      ],
+      "sizePx": [
+        212,
+        94
+      ],
+      "rectPx": [
+        1286,
+        938,
+        212,
+        94
+      ],
+      "anchorPx": [
+        1392,
+        1032
+      ],
+      "sway": true,
+      "maxDeg": 2.2,
+      "tipPx": 5.3,
+      "periodS": 5.7,
+      "phase": 0.917,
+      "layer": "back",
+      "what": "grass tuft, centre-right",
+      "tipPxEngine": 2.8
+    },
+    {
+      "file": "foliage/grass-4.png",
+      "x": 0.83125,
+      "y": 0.974074,
+      "rect": [
+        0.772917,
+        0.867593,
+        0.116667,
+        0.106481
+      ],
+      "anchor": [
+        0.83125,
+        0.974074
+      ],
+      "sizePx": [
+        224,
+        115
+      ],
+      "rectPx": [
+        1484,
+        937,
+        224,
+        115
+      ],
+      "anchorPx": [
+        1596,
+        1052
+      ],
+      "sway": true,
+      "maxDeg": 2.2,
+      "tipPx": 6.1,
+      "periodS": 6.6,
+      "phase": 3.317,
+      "layer": "back",
+      "what": "grass tuft, right",
+      "tipPxEngine": 3.2
+    },
+    {
+      "file": "foliage/grass-e.png",
+      "x": 0.95625,
+      "y": 1.0,
+      "rect": [
+        0.891146,
+        0.844444,
+        0.130208,
+        0.155556
+      ],
+      "anchor": [
+        0.95625,
+        1.0
+      ],
+      "sizePx": [
+        250,
+        168
+      ],
+      "rectPx": [
+        1711,
+        912,
+        250,
+        168
+      ],
+      "anchorPx": [
+        1836,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.4,
+      "tipPx": 5.0,
+      "periodS": 4.9,
+      "phase": 5.717,
+      "layer": "back",
+      "what": "big dune grass + daisies, bottom-right",
+      "tipPxEngine": 4.1
+    },
+    {
+      "file": "foliage/grass-mid.png",
+      "x": 0.39375,
+      "y": 1.0,
+      "rect": [
+        0.304167,
+        0.917593,
+        0.179167,
+        0.082407
+      ],
+      "anchor": [
+        0.39375,
+        1.0
+      ],
+      "sizePx": [
+        344,
+        89
+      ],
+      "rectPx": [
+        584,
+        991,
+        344,
+        89
+      ],
+      "anchorPx": [
+        756,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.6,
+      "tipPx": 5.3,
+      "periodS": 5.2,
+      "phase": 1.833,
+      "layer": "back",
+      "what": "low grass, lavender and flowers along the bottom, centre-left",
+      "tipPxEngine": 3.8
+    },
+    {
+      "file": "foliage/grass-low.png",
+      "x": 0.626042,
+      "y": 1.0,
+      "rect": [
+        0.573958,
+        0.924074,
+        0.104167,
+        0.075926
+      ],
+      "anchor": [
+        0.626042,
+        1.0
+      ],
+      "sizePx": [
+        200,
+        82
+      ],
+      "rectPx": [
+        1102,
+        998,
+        200,
+        82
+      ],
+      "anchorPx": [
+        1202,
+        1080
+      ],
+      "sway": true,
+      "maxDeg": 1.8,
+      "tipPx": 4.0,
+      "periodS": 6.1,
+      "phase": 4.233,
+      "layer": "back",
+      "what": "low grass along the bottom, centre",
+      "tipPxEngine": 2.5
+    }
+  ],
+  "pieceCanopies": [
+    {
+      "file": "pieces/palm-a-fronds.png",
+      "pieceFile": "pieces/palm-a.png",
+      "x": 0.9,
+      "y": 0.353333,
+      "depthY": 0.52,
+      "anchor": [
+        0.9,
+        0.353333
+      ],
+      "crownPivot": [
+        0.916667,
+        0.24037
+      ],
+      "sizePx": [
+        360,
+        250
+      ],
+      "sway": true,
+      "maxDeg": 1.2,
+      "tipPx": 6.3,
+      "tipPxEngine": 6.0,
+      "tipPxCrown": 3.9,
+      "periodS": 4.6,
+      "phase": 0.35,
+      "layer": "piece",
+      "what": "fronds of palm-a.png: draw right after that palm. (x, y) = bottom-centre of the frond cut, on the trunk; crownPivot = where the fronds meet the trunk (better pivot if the engine can take one)"
+    },
+    {
+      "file": "pieces/palm-b-fronds.png",
+      "pieceFile": "pieces/palm-b.png",
+      "x": 0.08,
+      "y": 0.433704,
+      "depthY": 0.58,
+      "anchor": [
+        0.08,
+        0.433704
+      ],
+      "crownPivot": [
+        0.105521,
+        0.341111
+      ],
+      "sizePx": [
+        350,
+        212
+      ],
+      "sway": true,
+      "maxDeg": 1.2,
+      "tipPx": 5.6,
+      "tipPxEngine": 5.4,
+      "tipPxCrown": 3.4,
+      "periodS": 5.7,
+      "phase": 2.75,
+      "layer": "piece",
+      "what": "fronds of palm-b.png: draw right after that palm. (x, y) = bottom-centre of the frond cut, on the trunk; crownPivot = where the fronds meet the trunk (better pivot if the engine can take one)"
+    }
+  ],
+  "leaves": {
+    "sprites": [
+      "leaf-green-l.png",
+      "leaf-green-m.png",
+      "leaf-green-s.png",
+      "leaf-deep-l.png",
+      "leaf-deep-m.png",
+      "leaf-deep-s.png",
+      "leaf-olive-l.png",
+      "leaf-olive-m.png",
+      "leaf-olive-s.png"
+    ],
+    "count": "2-5 on screen, well under the town scenes",
+    "note": "greens only: no blossom trees in this painting, so no petals or blossoms; palm-coloured greens read best over sand and sea",
+    "path": "../pieces-shared/leaves/"
+  }
+}
