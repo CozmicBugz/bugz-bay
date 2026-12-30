@@ -184,7 +184,12 @@
         0.02
       ],
       "target": "arcade",
-      "label": "To Arcade"
+      "label": "To Arcade",
+      "spawn": {
+        "x": 0.175,
+        "y": 0.81,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-bank",
@@ -195,7 +200,12 @@
         0.02
       ],
       "target": "bank",
-      "label": "To Bank"
+      "label": "To Bank",
+      "spawn": {
+        "x": 0.135,
+        "y": 0.79,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-club",
@@ -206,7 +216,12 @@
         0.02
       ],
       "target": "club",
-      "label": "To Club"
+      "label": "To Club",
+      "spawn": {
+        "x": 0.162,
+        "y": 0.72,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-west",

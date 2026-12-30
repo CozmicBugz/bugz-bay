@@ -1,0 +1,97 @@
+{
+  "place": "bank",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.69
+    ],
+    [
+      0.98,
+      0.69
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.135,
+    "y": 0.79,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "bank-door",
+      "zone": [
+        0.085,
+        0.69,
+        0.1,
+        0.035
+      ],
+      "target": "downtown",
+      "spawn": {
+        "x": 0.752,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Downtown"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "../pieces-shared/plant.png",
+      "x": 0.243,
+      "y": 0.725,
+      "footprint": [
+        0.218,
+        0.69,
+        0.049,
+        0.035
+      ]
+    },
+    {
+      "file": "pieces/waiting-bench.png",
+      "x": 0.885,
+      "y": 0.725,
+      "footprint": [
+        0.82,
+        0.69,
+        0.13,
+        0.035
+      ],
+      "sit": {
+        "x": 0.885,
+        "y": 0.73,
+        "face": "down"
+      }
+    },
+    {
+      "file": "pieces/rope-stanchion.png",
+      "x": 0.76,
+      "y": 0.91,
+      "footprint": [
+        0.713,
+        0.88,
+        0.095,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/teller-counter.png",
+      "x": 0.5,
+      "y": 0.88,
+      "footprint": [
+        0.393,
+        0.795,
+        0.215,
+        0.085
+      ],
+      "interact": "bank-allowance"
+    }
+  ]
+}

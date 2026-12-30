@@ -1,0 +1,96 @@
+{
+  "place": "club",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.615
+    ],
+    [
+      0.98,
+      0.615
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.162,
+    "y": 0.72,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "club-door",
+      "zone": [
+        0.112,
+        0.615,
+        0.1,
+        0.035
+      ],
+      "target": "downtown",
+      "spawn": {
+        "x": 0.938,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Downtown"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/speaker-stack.png",
+      "x": 0.32,
+      "y": 0.66,
+      "footprint": [
+        0.275,
+        0.615,
+        0.09,
+        0.045
+      ]
+    },
+    {
+      "file": "pieces/dj-booth.png",
+      "x": 0.5,
+      "y": 0.66,
+      "footprint": [
+        0.415,
+        0.615,
+        0.17,
+        0.045
+      ]
+    },
+    {
+      "file": "pieces/speaker-stack.png",
+      "x": 0.68,
+      "y": 0.66,
+      "footprint": [
+        0.635,
+        0.615,
+        0.09,
+        0.045
+      ]
+    },
+    {
+      "file": "pieces/lounge-sofa.png",
+      "x": 0.885,
+      "y": 0.69,
+      "footprint": [
+        0.8,
+        0.615,
+        0.17,
+        0.075
+      ],
+      "sit": {
+        "x": 0.885,
+        "y": 0.695,
+        "face": "down"
+      }
+    }
+  ]
+}
