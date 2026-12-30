@@ -1,0 +1,80 @@
+{
+  "place": "garage",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.725
+    ],
+    [
+      0.98,
+      0.725
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.114,
+    "y": 0.83,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "garage-door",
+      "zone": [
+        0.064,
+        0.725,
+        0.1,
+        0.035
+      ],
+      "target": "neighborhood",
+      "spawn": {
+        "x": 0.127,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Neighborhood"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/workbench.png",
+      "x": 0.331,
+      "y": 0.762,
+      "footprint": [
+        0.258,
+        0.727,
+        0.146,
+        0.035
+      ]
+    },
+    {
+      "file": "pieces/tool-chest.png",
+      "x": 0.862,
+      "y": 0.762,
+      "footprint": [
+        0.819,
+        0.727,
+        0.086,
+        0.035
+      ]
+    },
+    {
+      "file": "pieces/tyre-stack.png",
+      "x": 0.943,
+      "y": 0.76,
+      "footprint": [
+        0.91,
+        0.727,
+        0.066,
+        0.033
+      ]
+    }
+  ]
+}
