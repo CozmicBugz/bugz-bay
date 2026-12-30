@@ -1814,8 +1814,150 @@ function drawStars(t) {
 /* --- Isometric interiors (v1.5): homes, Café, Market, Club ---
    Room coords (u,v in 0..1) project onto a diamond floor with two
    back walls. Everything in an iso place is positioned via posOf(). */
-var ISO_PLACES = { home: 1, mia: 1, leo: 1, cafe: 1, market: 1, club: 1, arcade: 1, petshop: 1, bank: 1, garage: 1, downtown: 1, neighborhood: 1, park: 1, beach: 1 }; /* v2.15: EVERYTHING is iso */
+var ISO_PLACES = { home: 1, mia: 1, leo: 1, market: 1, club: 1, arcade: 1, petshop: 1, bank: 1, garage: 1, downtown: 1, neighborhood: 1, park: 1, beach: 1 }; /* v2.15: EVERYTHING is iso */
 function isIso(place) { return !!ISO_PLACES[place || S.place]; }
+
+/* ---- World engine (BugzVille Redesign): painted 2D scenes ----
+   One SCENES entry per place as art lands. Coordinates normalized
+   0..1 to the scene. bg = Ren's painted room (1920x1080); until it
+   lands drawScene paints a placeholder room in the same layout.
+   Doors reuse goTo(); props depth-sort with characters. */
+/* Built-in placeholder manifest in the exact REDESIGN-SPEC section 5
+   schema; Ren's assets/scenes/cafe/scene.json replaces it at load. */
+var SCENES = {
+  cafe: {
+    place: "cafe", bg: "bg.png", fg: "fg.png",
+    walk: [[.06,.42],[.94,.42],[.97,.97],[.03,.97]],
+    spawn: { x: .50, y: .88, face: "up" },
+    doors: [{ id: "cafe-door", zone: [.44,.36,.12,.10], target: "downtown",
+      spawn: { x: .39, y: .62, face: "down" }, label: "To Downtown" }],
+    pieces: [
+      { file: "pieces/counter.png", x: .50, y: .46, footprint: [.30,.40,.40,.09], interact: "shop" },
+      { file: "../pieces-shared/cafe-table.png", x: .28, y: .68, footprint: [.22,.64,.12,.07] },
+      { file: "../pieces-shared/cafe-chair.png", x: .28, y: .76, footprint: [.24,.73,.08,.05], sit: { x: .28, y: .74, face: "up" } },
+      { file: "../pieces-shared/cafe-table.png", x: .72, y: .72, footprint: [.66,.68,.12,.07] },
+      { file: "../pieces-shared/cafe-chair.png", x: .72, y: .80, footprint: [.68,.77,.08,.05], sit: { x: .72, y: .78, face: "up" } }
+    ]
+  }
+};
+function loadSceneManifest(place) {
+  if (!window.fetch) return;
+  fetch("assets/scenes/" + place + "/scene.json").then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (m) {
+    if (m && m.place === place && m.walk && m.doors) SCENES[place] = m;
+  }).catch(function () { /* placeholder manifest stands until art lands */ });
+}
+Object.keys(SCENES).forEach(loadSceneManifest);
+var sceneImgs = {};
+function sceneOf(place) { return SCENES[place || S.place] || null; }
+function sceneScale(y) {
+  var sc = sceneOf(); if (!sc) return 1;
+  var t = clamp((y - .42) / .55, 0, 1);
+  var sc2 = sc.scale || { top: .72, bottom: 1.18 }; return lerp(sc2.top, sc2.bottom, t);
+}
+function inWalk(sc, x, y) {
+  var inside = false, poly = sc.walk;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function clampToWalk(sc, x, y) {
+  if (inWalk(sc, x, y)) return { x: x, y: y };
+  var best = null, bd = Infinity;
+  for (var i = 0; i < sc.walk.length; i++) {
+    var a = sc.walk[i], b = sc.walk[(i + 1) % sc.walk.length];
+    var vx = b[0] - a[0], vy = b[1] - a[1], len2 = vx * vx + vy * vy || 1;
+    var t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / len2, 0, 1);
+    var px = a[0] + vx * t, py = a[1] + vy * t, d = Math.hypot(x - px, y - py);
+    if (d < bd) { bd = d; best = { x: px, y: py }; }
+  }
+  return best;
+}
+function sceneBlocked(x, y) {
+  var sc = sceneOf(); if (!sc || !sc.pieces) return false;
+  for (var i = 0; i < sc.pieces.length; i++) {
+    var f = sc.pieces[i].footprint; if (!f) continue;
+    if (x >= f[0] && x <= f[0] + f[2] && y >= f[1] && y <= f[1] + f[3]) return true;
+  }
+  return false;
+}
+function scenePieceAt(p) {
+  var sc = sceneOf(); if (!sc || !sc.pieces) return null;
+  for (var i = sc.pieces.length - 1; i >= 0; i--) {
+    var pc = sc.pieces[i];
+    if (Math.abs(p.x - pc.x) < .09 && p.y > pc.y - .14 && p.y < pc.y + .04) return pc;
+  }
+  return null;
+}
+var doorCooldownUntil = 0;
+function checkDoors() {
+  var sc = sceneOf(); if (!sc || now() < doorCooldownUntil) return;
+  for (var i = 0; i < sc.doors.length; i++) {
+    var z = sc.doors[i].zone;
+    if (player.x >= z[0] && player.x <= z[0] + z[2] && player.y >= z[1] && player.y <= z[1] + z[3]) {
+      doorCooldownUntil = now() + 1500;
+      goTo(sc.doors[i].target, sc.doors[i].spawn);
+      toast("Welcome to " + PLACES[sc.doors[i].target].name + "!");
+      return;
+    }
+  }
+}
+function drawSceneProp(prop, t) {
+  var x = prop.x * W, y = prop.y * H, k = W / 900;
+  var kind = /counter/.test(prop.file || "") ? "counter" : /chair/.test(prop.file || "") ? "chair" : "table";
+  var w = (kind === "counter" ? .52 : kind === "chair" ? .09 : .16) * W;
+  shadow(x, y + 4 * k, w * .42, .22);
+  if (kind === "counter") {
+    ctx.fillStyle = "#8a5a3b"; rr(x - w / 2, y - 64 * k, w, 64 * k, 8 * k); ctx.fill();
+    ctx.fillStyle = "#c98d5f"; rr(x - w / 2 - 6 * k, y - 74 * k, w + 12 * k, 16 * k, 8 * k); ctx.fill();
+    ctx.fillStyle = "#fff3e0"; ctx.font = "900 " + Math.round(17 * k) + "px Nunito, sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("☕ Café", x, y - 88 * k);
+  } else if (kind === "chair") {
+    ctx.fillStyle = "#8a5a3b"; rr(x - w / 2, y - 52 * k, w, 34 * k, 8 * k); ctx.fill();
+    ctx.fillStyle = "#c98d5f"; rr(x - w / 2, y - 24 * k, w, 10 * k, 5 * k); ctx.fill();
+    ctx.fillRect(x - w / 2 + 4 * k, y - 14 * k, 6 * k, 14 * k);
+    ctx.fillRect(x + w / 2 - 10 * k, y - 14 * k, 6 * k, 14 * k);
+  } else {
+    ctx.fillStyle = "#7a4a2e"; ctx.fillRect(x - 4 * k, y - 30 * k, 8 * k, 30 * k);
+    ctx.fillStyle = "#a9714b"; ctx.beginPath(); ctx.ellipse(x, y - 34 * k, w / 2, 15 * k, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(x, y - 38 * k, 10 * k, 4 * k, 0, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function drawScene(t) {
+  var sc = sceneOf(); if (!sc) return;
+  var img = sceneImgs[S.place];
+  if (img === undefined) {
+    img = new Image(); sceneImgs[S.place] = img;
+    img.src = "assets/scenes/" + S.place + "/" + (sc.bg || "bg.png");
+  }
+  if (img && img.complete && img.naturalWidth) { ctx.drawImage(img, 0, 0, W, H); return; }
+  /* placeholder painted room until Ren's art lands (same layout) */
+  var wall = ctx.createLinearGradient(0, 0, 0, H * .42);
+  wall.addColorStop(0, "#ffe3c2"); wall.addColorStop(1, "#f7c489");
+  ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H * .42);
+  var floor = ctx.createLinearGradient(0, H * .42, 0, H);
+  floor.addColorStop(0, "#b07a4a"); floor.addColorStop(1, "#8a5a34");
+  ctx.fillStyle = floor; ctx.fillRect(0, H * .42, W, H * .58);
+  ctx.strokeStyle = "rgba(90,55,25,.35)"; ctx.lineWidth = 2;
+  for (var i = 0; i <= 8; i++) {
+    ctx.beginPath(); ctx.moveTo(W * (.5 + (i - 4) * .07), H * .42);
+    ctx.lineTo(W * (.5 + (i - 4) * .16), H); ctx.stroke();
+  }
+  /* windows + door */
+  ctx.fillStyle = "#bfe8ff";
+  [.14, .72].forEach(function (fx) { rr(W * fx, H * .12, W * .14, H * .26, 14); ctx.fill(); });
+  ctx.strokeStyle = "#8a5a3b"; ctx.lineWidth = 5;
+  [.14, .72].forEach(function (fx) { rr(W * fx, H * .12, W * .14, H * .26, 14); ctx.stroke(); });
+  var dz = sc.doors[0].zone;
+  ctx.fillStyle = "#6b4226"; rr(dz[0] * W, dz[1] * H, dz[2] * W, H * .22, 10); ctx.fill();
+  ctx.fillStyle = "#ffd98a"; ctx.beginPath();
+  ctx.arc((dz[0] + dz[2] - .015) * W, H * .47, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(60,35,15,.85)"; ctx.font = "900 " + Math.round(W / 55) + "px Nunito, sans-serif";
+  ctx.textAlign = "center"; ctx.fillText("To Downtown", (dz[0] + dz[2] / 2) * W, H * .33);
+}
 function isoGeom() {
   var pl = PLACES[S.place];
   if (pl && pl.kind === "outdoor") {
@@ -2204,7 +2346,12 @@ function stepActor(a, dt, speed, walkRate) {
     return false;
   }
   var st = Math.min(d, speed * dt);
-  a.x += dx / d * st; a.y += dy / d * st;
+  var nx2 = a.x + dx / d * st, ny2 = a.y + dy / d * st;
+  if (a === player && sceneOf()) {
+    if (!sceneBlocked(nx2, a.y)) a.x = nx2;
+    if (!sceneBlocked(a.x, ny2)) a.y = ny2;
+    var cw = clampToWalk(sceneOf(), a.x, a.y); a.x = cw.x; a.y = cw.y;
+  } else { a.x = nx2; a.y = ny2; }
   a.walk += dt * walkRate;
   /* facing for the LPC sprites (v1.9): judge direction on screen, so
      convert world deltas through the iso projection in iso rooms */
@@ -2223,7 +2370,10 @@ function setActorTarget(a, x, y) {
 }
 function setPlayerTarget(x, y) {
   pendingSplash = null; pendingKnock = null;
+  var sc = sceneOf();
+  if (sc) { var c = clampToWalk(sc, x, y); x = c.x; y = c.y; }
   setActorTarget(player, x, y);
+  if (sc) { player.tx = x; player.ty = y; }
   if (!isIso()) player.ty = clamp(y, PLACES[S.place].kind === "indoor" ? .45 : .44, .95);
   player.action = null; player.actionT = 0;
 }
@@ -3223,7 +3373,9 @@ function draw(t) {
     ctx.translate(W / 2, H / 2); ctx.scale(camZoom, camZoom); ctx.translate(-W / 2, -H / 2);
   }
 
-  if (isIso() && place.kind === "outdoor") {
+  if (sceneOf()) {
+    drawScene(t);
+  } else if (isIso() && place.kind === "outdoor") {
     drawIsoTown(place.theme, t);
   } else if (isIso()) {
     drawIsoRoom(t);
@@ -3254,6 +3406,8 @@ function draw(t) {
     var bsp = posOf(blp);
     list.push({ t: "ball", d: bsp.d, sp: bsp, arc: blp.arc });
   }
+  var scn = sceneOf();
+  if (scn) scn.props.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
   var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   list.sort(function (a, b) { return a.d - b.d; });
@@ -3278,13 +3432,15 @@ function draw(t) {
       ctx.beginPath(); ctx.arc(o.sp.x - 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, -.9, .9); ctx.stroke();
       ctx.beginPath(); ctx.arc(o.sp.x + 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, Math.PI - .9, Math.PI + .9); ctx.stroke();
       ctx.restore();
+    } else if (o.t === "prop") {
+      drawSceneProp(o.prop, t);
     } else if (o.t === "ash") {
-      drawAsh(o.sp.x, o.sp.y, k * 1.0, t);
+      drawAsh(o.sp.x, o.sp.y, k * sceneScale(ash.y), t);
     } else {
       var outfit = null;
       for (var oi = 0; oi < OUTFITS.length; oi++) if (OUTFITS[oi].id === S.outfit) outfit = OUTFITS[oi];
       var accDef = S.player.accessory ? itemDef(S.player.accessory) : null;
-      drawPerson(o.sp.x, o.sp.y, k * 1.15,
+      drawPerson(o.sp.x, o.sp.y, k * 1.15 * sceneScale(player.y),
         { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt },
         { style: S.outfit, shirt: outfit ? outfit.c : S.player.shirt, walk: player.walk, action: player.action, actionT: player.actionT,
           hairStyle: S.player.hairStyle, face: player.face, moving: player.moving, accessory: accDef ? accDef.acc : null, accId: accDef ? accDef.id : null, accSize: accDef && accDef.id === "acc-phones" ? 18 : 15 });
@@ -3400,6 +3556,7 @@ function updateActors(dt) {
     if (player.actionT > dur) { player.action = null; player.actionT = 0; }
   }
   if (!updateKeyboardMove(dt)) player.moving = stepActor(player, dt, player.speed, .013);
+  checkDoors();
   /* distance-based footsteps on the local surface (v2.3) */
   if (lastPX >= 0) {
     stepAcc += Math.hypot(player.x - lastPX, player.y - lastPY);
@@ -3584,6 +3741,17 @@ stage.addEventListener("pointerdown", function (e) {
     return;
   }
 
+  /* scene pieces: counter opens its sheet, chair sits (spec proof 5) */
+  var pieceHit = scenePieceAt(p);
+  if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
+  if (pieceHit && pieceHit.sit) {
+    setPlayerTarget(pieceHit.sit.x, pieceHit.sit.y);
+    player.action = "sit"; player.actionT = 0;
+    if (pieceHit.sit.face) player.face = pieceHit.sit.face;
+    say(S.player.name, "Ahh, comfy.", pieceHit.x, pieceHit.y - .12); sfx("pop");
+    return;
+  }
+
   /* 0) the Bank counter comes first — Ash likes to nap right in front of it (v1.8) */
   if (S.place === "bank" && Math.abs(p.x - .5) < .20 && p.y > .68 && p.y < .92) { collectAllowance(); return; }
 
@@ -3689,6 +3857,22 @@ stage.addEventListener("contextmenu", function (e) {
   var p = stagePos(e);
   var px = stagePixel(e);
   var k = W / 900;
+  var pieceCtx = scenePieceAt(p);
+  if (pieceCtx && pieceCtx.sit) {
+    openCtx(e.clientX, e.clientY, "🪑 Café chair", [
+      { label: "🪑 Sit", fn: (function (pc) { return function () {
+        setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.actionT = 0;
+        if (pc.sit.face) player.face = pc.sit.face; sfx("pop");
+      }; })(pieceCtx) }
+    ]);
+    return;
+  }
+  if (pieceCtx && pieceCtx.interact === "shop") {
+    openCtx(e.clientX, e.clientY, "☕ Café counter", [
+      { label: "🛒 Shop", fn: function () { openSheet("shop"); } }
+    ]);
+    return;
+  }
   var bH = houseAt(p);
   var b = buildingAt(p) || bH;
   if (b) {
@@ -3840,9 +4024,16 @@ function updateKeyboardMove(dt) {
     if (!blockedAt(player.x, ny)) player.y = ny;
     player.x = clamp(player.x, .05, .95); player.y = clamp(player.y, .05, .95);
   } else {
-    var minY = (PLACES[S.place] && PLACES[S.place].kind === "indoor") ? .45 : .44;
-    player.x = clamp(nx, .05, .95);
-    player.y = clamp(ny, minY, .95);
+    if (sceneOf()) {
+      if (!sceneBlocked(nx, player.y)) player.x = nx;
+      if (!sceneBlocked(player.x, ny)) player.y = ny;
+      var cw2 = clampToWalk(sceneOf(), player.x, player.y);
+      player.x = cw2.x; player.y = cw2.y;
+    } else {
+      var minY = (PLACES[S.place] && PLACES[S.place].kind === "indoor") ? .45 : .44;
+      player.x = clamp(nx, .05, .95);
+      player.y = clamp(ny, minY, .95);
+    }
   }
   player.tx = player.x; player.ty = player.y;
   player.moving = Math.hypot(player.x - ox, player.y - oy) > .00001;
@@ -3971,7 +4162,7 @@ function drive() {
 }
 
 /* ---------------- NAV ---------------- */
-function goTo(place) {
+function goTo(place, spawn) {
   if (buildMode && place !== "neighborhood") exitBuild();
   if (!PLACES[place]) return;
   closeArcade(); /* never leave a mini-game running behind you (v2.6) */
@@ -3982,10 +4173,14 @@ function goTo(place) {
   fishing = null;
   if (shift && shift.place !== place) shift = null;
   S.place = place;
+  doorCooldownUntil = now() + 1200;
+  document.body.classList.toggle("scene-mode", !!sceneOf(place));
   ballRun = null; /* v2.13: a thrown ball stays behind — Ash keeps the ball itself, it's his */
   var p = PLACES[place];
-  player.x = player.tx = (p.wx[0] + p.wx[1]) / 2;
-  player.y = player.ty = .80;
+  var sp = spawn || (sceneOf(place) && sceneOf(place).spawn);
+  player.x = player.tx = sp ? sp.x : (p.wx[0] + p.wx[1]) / 2;
+  player.y = player.ty = sp ? sp.y : .80;
+  if (sp && sp.face) player.face = sp.face;
   player.path = null;
   player.action = null; player.actionT = 0;
   ash.x = player.x - .05; ash.y = .83; ash.moving = false;
@@ -4622,6 +4817,7 @@ function capturePhoto() {
 }
 window.__bzPhoto = { capture: capturePhoto, mode: function () { return photoMode; }, set: setPhotoMode };
 $("#btnPhoto").onclick = function () { setPhotoMode(!photoMode); };
+var slimPhoto = $("#slimPhoto"); if (slimPhoto) slimPhoto.onclick = function () { setPhotoMode(!photoMode); };
 $("#photoSnap").onclick = capturePhoto;
 $("#photoPose").onclick = photoPose;
 $("#photoFrameBtn").onclick = function () {

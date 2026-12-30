@@ -270,3 +270,20 @@ body.photo-on .rail,body.photo-on .dock,body.photo-on .topbar{visibility:hidden}
 .photo-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:55;background:rgba(20,14,36,.72);padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .photo-bar[hidden]{display:none}
 .photo-bar .arc-btn{font-size:13.5px}
+
+/* World engine scene-mode (BugzVille Redesign): painted scene fills
+   the screen, no top header, no bottom teleport row, slim chat bar */
+body.scene-mode #app{grid-template-rows:1fr;padding:0;gap:0}
+body.scene-mode .topbar,body.scene-mode .dock,body.scene-mode .rail-left{display:none}
+body.scene-mode .main{grid-template-columns:1fr}
+body.scene-mode .stage-wrap{border-radius:0;border:0;box-shadow:none}
+body.scene-mode .rail-right{display:block}
+body.scene-mode .rail-right .card.chat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,92vw);min-height:0!important;border-radius:999px;padding:6px 8px;z-index:30}
+body.scene-mode .rail-right .card-h,body.scene-mode .chat-log{display:none}
+
+.slim-icons{display:none}
+body.scene-mode .slim-icons{display:flex;gap:2px;align-items:center}
+body.scene-mode .slim-icons button{width:34px;height:34px;border-radius:50%;font-size:16px;display:grid;place-items:center}
+body.scene-mode .slim-icons button:hover{background:#f2ecff}
+body.scene-mode .chat-in{display:flex;gap:6px;align-items:center}
+body.scene-mode .chat-in input{flex:1}
