@@ -1837,13 +1837,14 @@ var SCENES = {
     pieces: [
       { file: "pieces/counter.png", x: .76, y: .83, footprint: [.664,.755,.192,.075], interact: "shop" },
       { file: "../pieces-shared/cafe-table.png", x: .27, y: .84, footprint: [.247,.80,.045,.04] },
-      { file: "../pieces-shared/cafe-chair.png", x: .165, y: .86, footprint: [.134,.82,.062,.04], sit: { x: .165, y: .865, face: "down" } },
+      { file: "../pieces-shared/cafe-chair.png", x: .165, y: .86, footprint: [.134,.82,.062,.04], sit: { x: .165, y: .865, face: "right" } },
       { file: "../pieces-shared/cafe-table.png", x: .47, y: .90, footprint: [.447,.86,.045,.04] },
-      { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "down" } },
+      { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "left" } },
       { file: "../pieces-shared/plant.png", x: .065, y: .775, footprint: [.041,.74,.049,.035] }
     ]
   },
-  downtown: {"place": "downtown", "bg": "bg.png", "walk": [[0.0, 0.725], [0.065, 0.715], [0.065, 0.672], [0.119, 0.672], [0.119, 0.645], [0.171, 0.645], [0.171, 0.672], [0.282, 0.672], [0.282, 0.645], [0.334, 0.645], [0.334, 0.672], [0.441, 0.672], [0.441, 0.645], [0.493, 0.645], [0.493, 0.672], [0.602, 0.672], [0.602, 0.645], [0.654, 0.645], [0.654, 0.672], [0.726, 0.672], [0.726, 0.645], [0.778, 0.645], [0.778, 0.672], [0.921, 0.672], [0.921, 0.645], [0.955, 0.645], [0.955, 0.672], [0.955, 0.71], [1.0, 0.72], [1.0, 0.9], [0.1, 0.9], [0.0, 0.83]], "spawn": {"x": 0.5, "y": 0.79, "face": "down"}, "doors": [{"id": "downtown-cafe", "zone": [0.119, 0.645, 0.052, 0.02], "target": "cafe", "label": "To Caf\u00e9"}, {"id": "downtown-market", "zone": [0.282, 0.645, 0.052, 0.02], "target": "market", "label": "To Market"}, {"id": "downtown-petshop", "zone": [0.441, 0.645, 0.052, 0.02], "target": "petshop", "label": "To Pet Shop"}, {"id": "downtown-arcade", "zone": [0.602, 0.645, 0.052, 0.02], "target": "arcade", "label": "To Arcade"}, {"id": "downtown-bank", "zone": [0.726, 0.645, 0.052, 0.02], "target": "bank", "label": "To Bank"}, {"id": "downtown-club", "zone": [0.921, 0.645, 0.034, 0.02], "target": "club", "label": "To Club"}, {"id": "downtown-west", "zone": [0.0, 0.725, 0.012, 0.105], "target": "neighborhood", "label": "To Neighborhood"}, {"id": "downtown-east", "zone": [0.988, 0.72, 0.012, 0.18], "target": "park", "label": "To Park"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.228, "y": 0.73, "footprint": [0.215, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.388, "y": 0.73, "footprint": [0.375, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.69, "y": 0.73, "footprint": [0.677, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.85, "y": 0.73, "footprint": [0.837, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.547, "y": 0.89, "footprint": [0.514, 0.84, 0.067, 0.05]}]}
+  downtown: {"place": "downtown", "bg": "bg.png", "walk": [[0.0, 0.725], [0.065, 0.715], [0.065, 0.672], [0.119, 0.672], [0.119, 0.645], [0.171, 0.645], [0.171, 0.672], [0.282, 0.672], [0.282, 0.645], [0.334, 0.645], [0.334, 0.672], [0.441, 0.672], [0.441, 0.645], [0.493, 0.645], [0.493, 0.672], [0.602, 0.672], [0.602, 0.645], [0.654, 0.645], [0.654, 0.672], [0.726, 0.672], [0.726, 0.645], [0.778, 0.645], [0.778, 0.672], [0.921, 0.672], [0.921, 0.645], [0.955, 0.645], [0.955, 0.672], [0.955, 0.71], [1.0, 0.72], [1.0, 0.9], [0.1, 0.9], [0.0, 0.83]], "spawn": {"x": 0.5, "y": 0.79, "face": "down"}, "doors": [{"id": "downtown-cafe", "zone": [0.119, 0.645, 0.052, 0.02], "target": "cafe", "label": "To Caf\u00e9"}, {"id": "downtown-market", "zone": [0.282, 0.645, 0.052, 0.02], "target": "market", "label": "To Market"}, {"id": "downtown-petshop", "zone": [0.441, 0.645, 0.052, 0.02], "target": "petshop", "label": "To Pet Shop"}, {"id": "downtown-arcade", "zone": [0.602, 0.645, 0.052, 0.02], "target": "arcade", "label": "To Arcade"}, {"id": "downtown-bank", "zone": [0.726, 0.645, 0.052, 0.02], "target": "bank", "label": "To Bank"}, {"id": "downtown-club", "zone": [0.921, 0.645, 0.034, 0.02], "target": "club", "label": "To Club"}, {"id": "downtown-west", "zone": [0.0, 0.725, 0.012, 0.105], "target": "neighborhood", "label": "To Neighborhood"}, {"id": "downtown-east", "zone": [0.988, 0.72, 0.012, 0.18], "target": "park", "label": "To Park"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.228, "y": 0.73, "footprint": [0.215, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.388, "y": 0.73, "footprint": [0.375, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.69, "y": 0.73, "footprint": [0.677, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.85, "y": 0.73, "footprint": [0.837, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.547, "y": 0.89, "footprint": [0.514, 0.84, 0.067, 0.05]}]},
+  neighborhood: {"place": "neighborhood", "bg": "bg.png", "walk": [[0.02, 0.705], [0.06, 0.7], [0.06, 0.678], [0.077, 0.678], [0.077, 0.656], [0.177, 0.656], [0.177, 0.678], [0.285, 0.678], [0.285, 0.656], [0.337, 0.656], [0.337, 0.678], [0.524, 0.678], [0.524, 0.656], [0.576, 0.656], [0.576, 0.678], [0.776, 0.678], [0.776, 0.656], [0.828, 0.656], [0.828, 0.678], [0.955, 0.678], [0.965, 0.7], [1.0, 0.705], [1.0, 0.9], [0.1, 0.9], [0.02, 0.84]], "spawn": {"x": 0.311, "y": 0.73, "face": "down"}, "doors": [{"id": "neighborhood-garage", "zone": [0.077, 0.656, 0.1, 0.02], "target": "garage", "label": "To Garage"}, {"id": "neighborhood-home", "zone": [0.285, 0.656, 0.052, 0.02], "target": "home", "label": "To My Home"}, {"id": "neighborhood-mia", "zone": [0.524, 0.656, 0.052, 0.02], "target": "mia", "label": "To Mia's House"}, {"id": "neighborhood-leo", "zone": [0.776, 0.656, 0.052, 0.02], "target": "leo", "label": "To Leo's House"}, {"id": "neighborhood-east", "zone": [0.988, 0.705, 0.012, 0.195], "target": "downtown", "spawn": {"x": 0.06, "y": 0.78, "face": "right"}, "label": "To Downtown"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.215, "y": 0.725, "footprint": [0.202, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.905, "y": 0.725, "footprint": [0.892, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.05, "y": 0.85, "footprint": [0.017, 0.8, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.43, "y": 0.89, "footprint": [0.396, 0.84, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.675, "y": 0.89, "footprint": [0.642, 0.84, 0.067, 0.05]}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -1921,9 +1922,10 @@ function sceneImg(path) {
    rows down/left/right/up (+ player row 5 seated), cols stand/step. */
 function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
   var img = sceneImg(path); if (!img) return false;
-  var row = seated ? 4 : { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
-  if (row === undefined) row = 0;
-  var col = moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0;
+  var fidx = { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
+  if (fidx === undefined) fidx = 0;
+  var row = seated ? 4 : fidx;
+  var col = seated ? fidx : (moving ? (Math.floor(walk * 2) % 2 ? 1 : 3) : 0);
   var dw = fw / 1920 * W * scale, dh = fh / 1080 * H * scale;
   shadow(x, y + 2, dw * .32, .2);
   ctx.drawImage(img, col * fw, row * fh, fw, fh, x - dw / 2, y - dh, dw, dh);
@@ -2401,7 +2403,7 @@ function setActorTarget(a, x, y) {
   }
 }
 function setPlayerTarget(x, y) {
-  pendingSplash = null; pendingKnock = null;
+  pendingSplash = null; pendingKnock = null; player.sitFace = null;
   var sc = sceneOf();
   if (sc) { var c = clampToWalk(sc, x, y); x = c.x; y = c.y; }
   setActorTarget(player, x, y);
@@ -3416,7 +3418,8 @@ function draw(t) {
   if (buildMode && S.place === "neighborhood") drawBuildGrid();
   var k = W / 900;
   var list = [];
-  (S.placed[S.place] || []).forEach(function (it) {
+  /* painted scene: manifest pieces replace old placed furniture */
+  (sceneOf() ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
@@ -3595,6 +3598,9 @@ function updateActors(dt) {
     if (player.actionT > dur) { player.action = null; player.actionT = 0; }
   }
   if (!updateKeyboardMove(dt)) player.moving = stepActor(player, dt, player.speed, .013);
+  /* seated facing applies on arrival, not click: stepActor owns
+     face while walking, the sit spot owns it once seated */
+  if (player.action === "sit" && !player.moving && player.sitFace) player.face = player.sitFace;
   checkDoors();
   /* distance-based footsteps on the local surface (v2.3) */
   if (lastPX >= 0) {
@@ -3786,7 +3792,7 @@ stage.addEventListener("pointerdown", function (e) {
   if (pieceHit && pieceHit.sit) {
     setPlayerTarget(pieceHit.sit.x, pieceHit.sit.y);
     player.action = "sit"; player.actionT = 0;
-    if (pieceHit.sit.face) player.face = pieceHit.sit.face;
+    player.sitFace = pieceHit.sit.face || null;
     say(S.player.name, "Ahh, comfy.", pieceHit.x, pieceHit.y - .12); sfx("pop");
     return;
   }
@@ -3906,7 +3912,7 @@ stage.addEventListener("contextmenu", function (e) {
     openCtx(e.clientX, e.clientY, "🪑 Café chair", [
       { label: "🪑 Sit", fn: (function (pc) { return function () {
         setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.actionT = 0;
-        if (pc.sit.face) player.face = pc.sit.face; sfx("pop");
+        player.sitFace = pc.sit.face || null; sfx("pop");
       }; })(pieceCtx) }
     ]);
     return;
