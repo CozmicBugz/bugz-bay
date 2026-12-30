@@ -1,0 +1,82 @@
+{
+  "place": "home-kitchen",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.76
+    ],
+    [
+      0.98,
+      0.76
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.15,
+    "y": 0.86,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "kitchen-door",
+      "zone": [
+        0.1,
+        0.76,
+        0.1,
+        0.035
+      ],
+      "target": "home",
+      "label": "To My Home",
+      "spawn": {
+        "x": 0.3,
+        "y": 0.84,
+        "face": "down"
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/fridge.png",
+      "x": 0.37,
+      "y": 0.79,
+      "footprint": [
+        0.324,
+        0.76,
+        0.092,
+        0.03
+      ],
+      "interact": "kitchen-fridge"
+    },
+    {
+      "file": "pieces/stove.png",
+      "x": 0.591,
+      "y": 0.79,
+      "footprint": [
+        0.541,
+        0.76,
+        0.1,
+        0.03
+      ],
+      "interact": "kitchen-stove"
+    },
+    {
+      "file": "pieces/breakfast-table.png",
+      "x": 0.8,
+      "y": 0.89,
+      "footprint": [
+        0.755,
+        0.85,
+        0.09,
+        0.04
+      ]
+    }
+  ]
+}
