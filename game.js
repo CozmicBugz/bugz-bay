@@ -4220,7 +4220,7 @@ function goTo(place, spawn) {
   if (sp && sp.face) player.face = sp.face;
   player.path = null;
   player.action = null; player.actionT = 0;
-  ash.x = player.x - .05; ash.y = .83; ash.moving = false;
+  ash.x = player.x - .05; ash.y = player.y + .03; ash.moving = false;
   seedHouse(place); if (place === "cafe") seedCafe();
   makeNPCs(place);
   $("#locName").textContent = p.name;
