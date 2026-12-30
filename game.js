@@ -50,7 +50,7 @@ var PLACES = {
   leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
   "home-kitchen": { name: "Kitchen",    kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
 };
-var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop"];
+var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop", "mia", "leo", "home-kitchen"];
 var PLACE_ICON = { downtown: "🏙️", neighborhood: "🏘️", home: "🏠", garage: "🚗", market: "🛒", bank: "🏦", park: "🌳", beach: "🏖️", cafe: "☕", club: "🪩", arcade: "🕹️", petshop: "🐾" };
 
 var ITEMS = [
@@ -673,7 +673,7 @@ var HOUSES = [
 var BUILDING_ISO = { cafe: [.07, .09], market: [.235, .09], petshop: [.40, .09], arcade: [.565, .09], bank: [.73, .09], club: [.895, .09] };
 var HOUSE_ISO = { home: [.12, .10], mia: [.50, .08], leo: [.88, .10] };
 
-function buildingAt(p) {
+function buildingAt(p) { if (typeof sceneOf === "function" && sceneOf()) return null;
   if (S.place !== "downtown") return null;
   for (var i = 0; i < BUILDINGS.length; i++) {
     var bp = BUILDING_ISO[BUILDINGS[i].place];
@@ -681,7 +681,7 @@ function buildingAt(p) {
   }
   return null;
 }
-function houseAt(p) {
+function houseAt(p) { if (typeof sceneOf === "function" && sceneOf()) return null;
   if (S.place !== "neighborhood") return null;
   for (var i = 0; i < HOUSES.length; i++) {
     var hp = HOUSE_ISO[HOUSES[i].place];
@@ -816,7 +816,7 @@ function drawFishing(t) {
   var px = ps.x, py = ps.y;
   var bp2 = S.place === "beach"
     ? posOf({ x: player.x, y: Math.max(.06, player.y - .24) })
-    : posOf({ x: .68, y: .55 });
+    : posOf({ x: .683, y: .588 });
   var bx = bp2.x, by = bp2.y + Math.sin(t * .003) * 3;
   ctx.strokeStyle = "#6b4a3a"; ctx.lineWidth = 3; ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(px + 10, py - 34); ctx.lineTo(px + 34, py - 58); ctx.stroke();
@@ -1082,7 +1082,7 @@ var ARCADE_CABS = [
   { id: "prizes",  x: .90, y: .55, icon: "🎁", name: "Prizes",       col: "#ff5c8a" }
 ];
 function arcadeCabAt(p) {
-  if (S.place !== "arcade" || SCENES.arcade._live) return null; /* painted pieces own clicks */
+  if (S.place !== "arcade" || sceneOf()) return null; /* painted pieces own clicks */
   for (var i = 0; i < ARCADE_CABS.length; i++)
     if (distPx(ARCADE_CABS[i], p) < 58 * (W / 900) + 12) return ARCADE_CABS[i];
   return null;
@@ -1099,7 +1099,7 @@ var PETSHOP_PROPS = [
   { id: "shelfR",  x: .86, y: .30, icon: "🎾", name: "Toy Shelf",        r: 58 }
 ];
 function petshopPropAt(p) {
-  if (S.place !== "petshop" || SCENES.petshop._live) return null;
+  if (S.place !== "petshop" || sceneOf()) return null;
   for (var i = 0; i < PETSHOP_PROPS.length; i++)
     if (distPx(PETSHOP_PROPS[i], p) < PETSHOP_PROPS[i].r * (W / 900) + 12) return PETSHOP_PROPS[i];
   return null;
@@ -1827,7 +1827,7 @@ function drawStars(t) {
    Room coords (u,v in 0..1) project onto a diamond floor with two
    back walls. Everything in an iso place is positioned via posOf(). */
 var ISO_PLACES = { home: 1, mia: 1, leo: 1, market: 1, club: 1, arcade: 1, petshop: 1, bank: 1, garage: 1, downtown: 1, neighborhood: 1, park: 1, beach: 1 }; /* v2.15: EVERYTHING is iso */
-function isIso(place) { return !!ISO_PLACES[place || S.place] && !(typeof SCENES !== "undefined" && SCENES[place || S.place] && SCENES[place || S.place]._live); }
+function isIso(place) { return !!ISO_PLACES[place || S.place] && !(typeof SCENES !== "undefined" && SCENES[place || S.place] && (SCENES[place || S.place].walk || SCENES[place || S.place]._live)); }
 
 /* ---- World engine (BugzVille Redesign): painted 2D scenes ----
    One SCENES entry per place as art lands. Coordinates normalized
@@ -2404,7 +2404,7 @@ function blockedAt(u, v) {
     if (Math.abs(u - .22) < .10 && Math.abs(v - .26) < .07) return true;
     if (Math.abs(u - .80) < .06 && Math.abs(v - .32) < .06) return true;
   }
-  var placed = S.placed[S.place] || [];
+  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
   for (var i = 0; i < placed.length; i++) {
     var def = itemDef(placed[i].id);
     if (!def || def.kind === "rug") continue;
@@ -2994,7 +2994,7 @@ function drawIsoTownStatic(theme, t) {
   if (theme === "park") {
     isoDiamond(.465, 0, .535, 1, "#c9b18a");
     isoDiamond(0, .465, 1, .535, "#c9b18a");
-    var pond = posOf({ x: .68, y: .55 });
+    var pond = posOf({ x: .683, y: .588 });
     ellipse(pond.x, pond.y, g.hw * .19, g.hw * .095, "#3d7ea6");
     ellipse(pond.x, pond.y - 2, g.hw * .165, g.hw * .08, "#57a8cf");
     [[.12, .18], [.30, .12], [.88, .20], [.10, .62], [.90, .78], [.24, .86], [.52, .16]].forEach(function (tp) { drawIsoTree(tp[0], tp[1], 1.05); });
@@ -3553,7 +3553,7 @@ function draw(t) {
   var k = W / 900;
   var list = [];
   /* painted scene: manifest pieces replace old placed furniture */
-  ((sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || [])).forEach(function (it) {
+  ((sceneOf() && ["home","mia","leo"].indexOf(S.place) < 0) ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
@@ -3989,7 +3989,7 @@ stage.addEventListener("pointerdown", function (e) {
   }
 
   /* 0) the Bank counter comes first — Ash likes to nap right in front of it (v1.8) */
-  if (S.place === "bank" && !SCENES.bank._live && Math.abs(p.x - .5) < .20 && p.y > .68 && p.y < .92) { collectAllowance(); return; }
+  if (S.place === "bank" && !sceneOf() && Math.abs(p.x - .5) < .20 && p.y > .68 && p.y < .92) { collectAllowance(); return; }
 
   /* 0.2) Arcade cabinets (v2.6): click a machine to play, the counter to trade */
   var cabHit = arcadeCabAt(px);
@@ -4178,7 +4178,7 @@ stage.addEventListener("contextmenu", function (e) {
     openCtx(e.clientX, e.clientY, "🐶 Ash · " + ashTierName() + (S.ash.bond ? " · " + S.ash.bond + "❤️" : ""), ashItems);
     return;
   }
-  var placed = S.placed[S.place] || [];
+  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
   var obj = null, od = Infinity;
   for (var j = 0; j < placed.length; j++) {
     var dd = distPx(placed[j], px);
@@ -4375,7 +4375,7 @@ function dance() {
   addXP(4); sfx("coin");
 }
 function sitAction() {
-  var placed = S.placed[S.place] || [];
+  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
   var seat = null;
   for (var i = 0; i < placed.length; i++) {
     var d = itemDef(placed[i].id);
@@ -4389,7 +4389,7 @@ function sitAction() {
   }
 }
 function sleepButton() {
-  var placed = S.placed[S.place] || [];
+  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
   var bed = null;
   for (var i = 0; i < placed.length; i++) { var d = itemDef(placed[i].id); if (d && d.kind === "bed") { bed = placed[i]; break; } }
   if (bed) sleepAction(bed);
