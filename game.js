@@ -47,7 +47,8 @@ var PLACES = {
   petshop:      { name: "Pet Shop",     kind: "indoor",  theme: "petshop", n: 3, wx: [.16, .84] },
   bank:         { name: "Bank",         kind: "indoor",  theme: "bank",   n: 3, wx: [.25, .75] },
   mia:          { name: "Mia's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
-  leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
+  leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
+  "home-kitchen": { name: "Kitchen",    kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
 };
 var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop"];
 var PLACE_ICON = { downtown: "🏙️", neighborhood: "🏘️", home: "🏠", garage: "🚗", market: "🛒", bank: "🏦", park: "🌳", beach: "🏖️", cafe: "☕", club: "🪩", arcade: "🕹️", petshop: "🐾" };
@@ -1866,7 +1867,8 @@ var SCENES = {
   mia: {"place": "mia", "bg": "bg.png", "walk": [[0.02, 0.745], [0.98, 0.745], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.869, "y": 0.845, "face": "down"}, "doors": [{"id": "mia-door", "zone": [0.819, 0.745, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.55, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "../pieces-shared/plant.png", "x": 0.25, "y": 0.78, "footprint": [0.225, 0.745, 0.05, 0.035]}, {"file": "pieces/bookshelf.png", "x": 0.68, "y": 0.775, "footprint": [0.615, 0.745, 0.13, 0.03]}, {"file": "pieces/pink-sofa.png", "x": 0.43, "y": 0.805, "footprint": [0.345, 0.745, 0.17, 0.06], "sit": {"x": 0.43, "y": 0.81, "face": "down"}}]},
   leo: {"place": "leo", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.128, "y": 0.86, "face": "down"}, "doors": [{"id": "leo-door", "zone": [0.078, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.802, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "pieces/floor-lamp.png", "x": 0.8, "y": 0.79, "footprint": [0.78, 0.76, 0.04, 0.03]}, {"file": "pieces/tv-stand.png", "x": 0.915, "y": 0.79, "footprint": [0.855, 0.76, 0.12, 0.03]}, {"file": "pieces/round-table.png", "x": 0.36, "y": 0.8, "footprint": [0.33, 0.76, 0.06, 0.04]}, {"file": "pieces/mint-sofa.png", "x": 0.62, "y": 0.82, "footprint": [0.518, 0.76, 0.204, 0.06], "sit": {"x": 0.655, "y": 0.825, "face": "right"}}]},
   garage: {"place": "garage", "bg": "bg.png", "walk": [[0.02, 0.725], [0.98, 0.725], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.114, "y": 0.83, "face": "down"}, "doors": [{"id": "garage-door", "zone": [0.064, 0.725, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.127, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": [{"file": "pieces/workbench.png", "x": 0.331, "y": 0.762, "footprint": [0.258, 0.727, 0.146, 0.035]}, {"file": "pieces/tool-chest.png", "x": 0.862, "y": 0.762, "footprint": [0.819, 0.727, 0.086, 0.035]}, {"file": "pieces/tyre-stack.png", "x": 0.943, "y": 0.76, "footprint": [0.91, 0.727, 0.066, 0.033]}]},
-  home: {"place": "home", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "home-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.311, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}], "pieces": []}
+  home: {"place": "home", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "home-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "neighborhood", "spawn": {"x": 0.311, "y": 0.7, "face": "down"}, "label": "To Neighborhood"}, {"id": "home-kitchen-door", "zone": [0.25, 0.76, 0.1, 0.035], "target": "home-kitchen", "label": "To Kitchen"}], "pieces": []},
+  "home-kitchen": {"place": "home-kitchen", "bg": "bg.png", "walk": [[0.02, 0.76], [0.98, 0.76], [0.98, 0.97], [0.02, 0.97]], "spawn": {"x": 0.15, "y": 0.86, "face": "down"}, "doors": [{"id": "kitchen-door", "zone": [0.1, 0.76, 0.1, 0.035], "target": "home", "label": "To My Home", "spawn": {"x": 0.3, "y": 0.84, "face": "down"}}], "pieces": [{"file": "pieces/fridge.png", "x": 0.37, "y": 0.79, "footprint": [0.324, 0.76, 0.092, 0.03], "interact": "kitchen-fridge"}, {"file": "pieces/stove.png", "x": 0.591, "y": 0.79, "footprint": [0.541, 0.76, 0.1, 0.03], "interact": "kitchen-stove"}, {"file": "pieces/breakfast-table.png", "x": 0.8, "y": 0.89, "footprint": [0.755, 0.85, 0.09, 0.04]}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -3912,6 +3914,8 @@ stage.addEventListener("pointerdown", function (e) {
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
   if (pieceHit && pieceHit.interact === "bank-allowance") { collectAllowance(); return; }
   if (pieceHit && pieceHit.interact === "petshop") { openSheet("petshop"); return; }
+  if (pieceHit && pieceHit.interact === "kitchen-fridge") { eat(itemDef("fridge")); if (S.ash.owned || S.player.admin) feedAsh(); return; }
+  if (pieceHit && pieceHit.interact === "kitchen-stove") { toast("Cooking something tasty 🍳"); addXP(3); sfx("click"); return; }
   if (pieceHit && /tv-stand/.test(pieceHit.file || "")) { say(S.player.name, "Watching something good 📺", player.x, player.y - .12); addXP(2); sfx("click"); return; }
   if (pieceHit && pieceHit.interact && pieceHit.interact.indexOf("arcade-") === 0) {
     var ag = pieceHit.interact.slice(7);
