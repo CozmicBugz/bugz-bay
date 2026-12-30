@@ -3860,7 +3860,7 @@ stage.addEventListener("pointerdown", function (e) {
   }
 
   /* 0) the Bank counter comes first — Ash likes to nap right in front of it (v1.8) */
-  if (S.place === "bank" && Math.abs(p.x - .5) < .20 && p.y > .68 && p.y < .92) { collectAllowance(); return; }
+  if (S.place === "bank" && !SCENES.bank._live && Math.abs(p.x - .5) < .20 && p.y > .68 && p.y < .92) { collectAllowance(); return; }
 
   /* 0.2) Arcade cabinets (v2.6): click a machine to play, the counter to trade */
   var cabHit = arcadeCabAt(px);
