@@ -78,17 +78,17 @@ jobs:
           echo "built: $APK"
           AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -1)
           "$AAPT" dump badging "$APK" | head -3
-          cp "$APK" "BugzVille-$APK_VERSION.apk"
-          ls -la "BugzVille-$APK_VERSION.apk"
+          cp "$APK" "Bugz.Bay-$APK_VERSION.apk"
+          ls -la "Bugz.Bay-$APK_VERSION.apk"
 
       - name: Write update feed + upload to the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > latest-android.json <<EOF
-          {"version": "$APK_VERSION", "url": "https://github.com/CozmicBugz/bugzville/releases/download/${{ inputs.tag }}/BugzVille-$APK_VERSION.apk"}
+          {"version": "$APK_VERSION", "url": "https://github.com/CozmicBugz/bugzville/releases/download/${{ inputs.tag }}/Bugz.Bay-$APK_VERSION.apk"}
           EOF
           cat latest-android.json
           gh release upload "${{ inputs.tag }}" \
-            "BugzVille-$APK_VERSION.apk" latest-android.json \
+            "Bugz.Bay-$APK_VERSION.apk" latest-android.json \
             --clobber
