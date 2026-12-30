@@ -722,7 +722,10 @@ function openCtx(clientX, clientY, title, items) {
   ctxEl.innerHTML = html;
   wrap.appendChild(ctxEl);
   var x = clientX - wr.left, y = clientY - wr.top;
-  x = Math.min(x, wr.width - 190); y = Math.min(y, wr.height - 40 - items.length * 38);
+  /* clamp by measured size: wrapped long labels are taller than the
+     old 38px-per-item estimate and overflowed the bottom corner */
+  x = Math.min(x, wr.width - ctxEl.offsetWidth - 4);
+  y = Math.min(y, wr.height - ctxEl.offsetHeight - 4);
   ctxEl.style.left = Math.max(4, x) + "px";
   ctxEl.style.top = Math.max(4, y) + "px";
   items.forEach(function (it, i) {
