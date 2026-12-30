@@ -1097,7 +1097,7 @@ var PETSHOP_PROPS = [
   { id: "shelfR",  x: .86, y: .30, icon: "🎾", name: "Toy Shelf",        r: 58 }
 ];
 function petshopPropAt(p) {
-  if (S.place !== "petshop") return null;
+  if (S.place !== "petshop" || SCENES.petshop._live) return null;
   for (var i = 0; i < PETSHOP_PROPS.length; i++)
     if (distPx(PETSHOP_PROPS[i], p) < PETSHOP_PROPS[i].r * (W / 900) + 12) return PETSHOP_PROPS[i];
   return null;
