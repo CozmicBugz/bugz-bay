@@ -5168,6 +5168,7 @@ $("#startBtn").onclick = function () {
    CREDITS_MD is CREDITS.md embedded verbatim so the LPC sprite
    attributions are readable without leaving the game. */
 var VERSIONS = [
+  { v: "2.26.0", t: "The Garage", n: "The Garage is painted and open off the Neighborhood — workbench, tyre stack and tool chest, with the bay kept clear for the car." },
   { v: "2.25.0", t: "Leo's House & Smarter Walking", n: "Leo's house is painted and open — sofa faces the TV now. And walking is smarter everywhere: click across a furnished room and you'll stroll around the furniture instead of bumping into it." },
   { v: "2.24.0", t: "Four New Rooms", n: "The painted Club (sofa under the disco lights), Bank (daily allowance at the teller counter), Pet Shop (treats, toys and collars for Ash) and Mia's house are all open now." },
   { v: "2.23.0", t: "The Wooden UI & The Arcade", n: "The whole town's chrome is carved wood and parchment now: a hanging wooden sign names each place, wooden token buttons, a wood chat bar, and wood-framed menus and sheets. The painted Arcade is open: Whack-a-Bug, Memory Match and Coin Catcher at the cabinets, and a Prize Counter trading tickets for exclusive goodies." },
