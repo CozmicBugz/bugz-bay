@@ -1889,6 +1889,10 @@ function clampToWalk(sc, x, y) {
   return best;
 }
 function sceneBlocked(x, y) {
+  if (S.place === "park") {
+    var pdx = (x - .683) / .19, pdy = (y - .588) / .135;
+    if (pdx * pdx + pdy * pdy < 1) return true;
+  }
   var sc = sceneOf(); if (!sc || !sc.pieces) return false;
   for (var i = 0; i < sc.pieces.length; i++) {
     var f = sc.pieces[i].footprint; if (!f) continue;
@@ -2581,6 +2585,7 @@ var SCENERY = [
   { place: "neighborhood", x: .245, y: .335, kind: "sign", name: "Wooden Sign", text: "🪧 A blank sign. It says nothing, proudly." }
 ];
 function sceneryAt(p) {
+  if (sceneOf()) return null; /* painted pieces replace old scenery */
   var best = null, bd = .06;
   for (var i = 0; i < SCENERY.length; i++) {
     var sc = SCENERY[i]; if (sc.place !== S.place) continue;
@@ -2591,7 +2596,7 @@ function sceneryAt(p) {
 }
 function waterAt(p) {
   if (S.place === "park") {
-    var dx = (p.x - .68) / .20, dy = (p.y - .55) / .20;
+    var dx = (p.x - .683) / .157, dy = (p.y - .588) / .11; /* painted pond ellipse */
     if (dx * dx + dy * dy < 1) return "pond";
   }
   if (S.place === "beach" && p.y < .30) return "sea";
@@ -2606,8 +2611,7 @@ function sitScenery(sc) {
 function splashAt(kind, p) {
   var ex, ey;
   if (kind === "pond") {
-    var dx = player.x - .68, dy = player.y - .55, d = Math.hypot(dx, dy) || 1;
-    ex = .68 + dx / d * .215; ey = .55 + dy / d * .215;
+    ex = clamp(player.x, .55, .82); ey = .723; /* south rim of painted pond */
   } else { ex = clamp(player.x, .06, .94); ey = .335; }
   setPlayerTarget(ex, ey);
   pendingSplash = { x: ex, y: ey };
@@ -3960,7 +3964,7 @@ stage.addEventListener("contextmenu", function (e) {
   }
   var pieceCtx = scenePieceAt(p);
   if (pieceCtx && pieceCtx.sit) {
-    openCtx(e.clientX, e.clientY, "🪑 Café chair", [
+    openCtx(e.clientX, e.clientY, /bench/.test(pieceCtx.file || "") ? "🪑 Park bench" : "🪑 Café chair", [
       { label: "🪑 Sit", fn: (function (pc) { return function () {
         setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.actionT = 0;
         player.sitFace = pc.sit.face || null; sfx("pop");
