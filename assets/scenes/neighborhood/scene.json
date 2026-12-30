@@ -118,7 +118,12 @@
         0.02
       ],
       "target": "garage",
-      "label": "To Garage"
+      "label": "To Garage",
+      "spawn": {
+        "x": 0.114,
+        "y": 0.83,
+        "face": "down"
+      }
     },
     {
       "id": "neighborhood-home",
