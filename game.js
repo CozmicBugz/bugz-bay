@@ -1902,6 +1902,13 @@ function sceneBlocked(x, y) {
     var pdx = (x - .683) / .19, pdy = (y - .588) / .135;
     if (pdx * pdx + pdy * pdy < 1) return true;
   }
+  if (S.place === "home") {
+    var pl = S.placed.home || [];
+    for (var pi2 = 0; pi2 < pl.length; pi2++) {
+      var pd = itemDef(pl[pi2].id);
+      if (pd && pd.kind !== "rug" && Math.abs(x - pl[pi2].x) < .045 && Math.abs(y - pl[pi2].y) < .03) return true;
+    }
+  }
   var sc = sceneOf(); if (!sc || !sc.pieces) return false;
   for (var i = 0; i < sc.pieces.length; i++) {
     var f = sc.pieces[i].footprint; if (!f) continue;
@@ -3515,7 +3522,7 @@ function draw(t) {
   var k = W / 900;
   var list = [];
   /* painted scene: manifest pieces replace old placed furniture */
-  (sceneOf() ? [] : (S.placed[S.place] || [])).forEach(function (it) {
+  ((sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
