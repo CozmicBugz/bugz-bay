@@ -1,0 +1,95 @@
+{
+  "place": "arcade",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.715
+    ],
+    [
+      0.98,
+      0.715
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.175,
+    "y": 0.81,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "arcade-door",
+      "zone": [
+        0.125,
+        0.715,
+        0.1,
+        0.035
+      ],
+      "target": "downtown",
+      "spawn": {
+        "x": 0.628,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Downtown"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/cab-whack.png",
+      "x": 0.345,
+      "y": 0.775,
+      "footprint": [
+        0.292,
+        0.725,
+        0.105,
+        0.05
+      ],
+      "interact": "arcade-whack"
+    },
+    {
+      "file": "pieces/cab-memory.png",
+      "x": 0.535,
+      "y": 0.775,
+      "footprint": [
+        0.483,
+        0.725,
+        0.105,
+        0.05
+      ],
+      "interact": "arcade-memory"
+    },
+    {
+      "file": "pieces/cab-catcher.png",
+      "x": 0.72,
+      "y": 0.775,
+      "footprint": [
+        0.667,
+        0.725,
+        0.105,
+        0.05
+      ],
+      "interact": "arcade-catcher"
+    },
+    {
+      "file": "pieces/prize-counter.png",
+      "x": 0.9,
+      "y": 0.785,
+      "footprint": [
+        0.83,
+        0.725,
+        0.14,
+        0.06
+      ],
+      "interact": "arcade-prizes"
+    }
+  ]
+}

@@ -184,7 +184,12 @@
         0.02
       ],
       "target": "arcade",
-      "label": "To Arcade"
+      "label": "To Arcade",
+      "spawn": {
+        "x": 0.175,
+        "y": 0.81,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-bank",
