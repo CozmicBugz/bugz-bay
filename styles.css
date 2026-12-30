@@ -271,7 +271,7 @@ body.photo-on .rail,body.photo-on .dock,body.photo-on .topbar{visibility:hidden}
 .photo-bar[hidden]{display:none}
 .photo-bar .arc-btn{font-size:13.5px}
 
-/* World engine scene-mode (BugzVille Redesign): painted scene fills
+/* World engine scene-mode (Bugz Bay Redesign): painted scene fills
    the screen, no top header, no bottom teleport row, slim chat bar */
 body.scene-mode #app{display:block;height:100%;padding:0}
 body.scene-mode #updateBanner{display:none!important}
@@ -291,7 +291,7 @@ body.scene-mode .chat-in input{height:38px}
 body.scene-mode .chat-in>button{width:38px;height:38px;border-radius:50%}
 body.scene-mode .chat-in input{flex:1}
 
-/* Painted right-click menus (BugzVille Redesign, Ren): a warm paper card
+/* Painted right-click menus (Bugz Bay Redesign, Ren): a warm paper card
    with a wood title plank, the same family as the painted scenes and the
    concept chat bar. Look only: markup, classes, positioning and behaviour
    are unchanged. Scoped to scene-mode so places that are not painted yet

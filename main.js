@@ -69,7 +69,7 @@ function createWindow() {
     height: 800,
     minWidth: 1024,
     minHeight: 640,
-    title: "BugzVille — Make It Your World",
+    title: "Bugz Bay — Make It Your World",
     backgroundColor: "#171738",
     autoHideMenuBar: true,
     webPreferences: {
