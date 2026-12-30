@@ -3668,6 +3668,7 @@ function draw(t) {
     else if (S.weather.kind === "rain") drawRain(t);
   }
   drawFishing(t);
+  drawAmbient(t);
   drawBubbles(t);
   drawShiftOrder();
   drawEmotes(t);
@@ -3798,6 +3799,33 @@ function say(who, text, x, y) {
   else { for (var i = 0; i < npcs.length; i++) if (npcs[i].name === who) { ref = npcs[i]; break; } }
   bubbles.push({ who: who, text: text, x: x, y: y, ref: ref, until: now() + 4200 });
   if (bubbles.length > 6) bubbles.shift();
+}
+
+/* Ambient: wind leaves outdoors, water sparkles, sway pieces. */
+var leaves = [];
+function drawAmbient(t) {
+  if (!sceneOf()) return;
+  var outdoor = ["downtown","neighborhood","park","beach"].indexOf(S.place) >= 0;
+  if (!outdoor) { leaves = []; return; }
+  var gust = Math.max(0, Math.sin(t / 7000) + Math.sin(t / 2300) * .5);
+  if (leaves.length < 24 && Math.random() < .08 + gust * .15)
+    leaves.push({ x: -20, y: Math.random() * H * .7, vx: 40 + Math.random() * 60, ph: Math.random() * 6.28, c: ["#7ab648","#a8c256","#d9a441","#c96f3b"][Math.floor(Math.random()*4)] });
+  for (var i = leaves.length - 1; i >= 0; i--) {
+    var L = leaves[i];
+    L.x += (L.vx * (0.5 + gust)) / 60; L.y += Math.sin(t / 300 + L.ph) * 1.2;
+    if (L.x > W + 30) { leaves.splice(i, 1); continue; }
+    ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(t / 400 + L.ph);
+    ctx.fillStyle = L.c; ctx.beginPath(); ctx.ellipse(0, 0, 7, 3.5, 0, 0, 6.29); ctx.fill(); ctx.restore();
+  }
+  if (S.place === "park" || S.place === "beach") {
+    ctx.save(); ctx.fillStyle = "rgba(255,255,255,.8)";
+    for (var j = 0; j < 14; j++) {
+      var sx = ((j * 137.5 + Math.floor(t / 900) * 61) % 1000) / 1000 * W;
+      var sy = S.place === "beach" ? (0.08 + ((j * 53) % 22) / 100) * H : (0.50 + ((j * 37) % 16) / 100) * H;
+      if (Math.sin(t / 280 + j * 2.1) > .55) { ctx.beginPath(); ctx.arc(sx, sy, 2, 0, 6.29); ctx.fill(); }
+    }
+    ctx.restore();
+  }
 }
 function drawBubbles(t) {
   var k = W / 900;
