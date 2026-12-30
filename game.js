@@ -5196,6 +5196,7 @@ $("#startBtn").onclick = function () {
    CREDITS_MD is CREDITS.md embedded verbatim so the LPC sprite
    attributions are readable without leaving the game. */
 var VERSIONS = [
+  { v: "2.28.0", t: "The Kitchen & The Puppy", n: "The Kitchen is open off My Home — snack from the fridge, cook at the stove. New players start pet-free now: adopt your own puppy at the Pet Shop for 500 coins and it follows you everywhere. Gamepad support is in (left stick or D-pad to walk, A to interact, B to close), the walk cycle is smooth again, and on phones the character creator fits and scrolls properly, with long-press acting as right-click. First online groundwork is in too, behind an opt-in switch for local testing." },
   { v: "2.27.0", t: "My Home", n: "My Home is painted and open — a warm wooden room off the Neighborhood with curtained windows, and Decorate works right inside it." },
   { v: "2.26.0", t: "The Garage", n: "The Garage is painted and open off the Neighborhood — workbench, tyre stack and tool chest, with the bay kept clear for the car." },
   { v: "2.25.0", t: "Leo's House & Smarter Walking", n: "Leo's house is painted and open — sofa faces the TV now. And walking is smarter everywhere: click across a furnished room and you'll stroll around the furniture instead of bumping into it." },
