@@ -1,6 +1,8 @@
 "use strict";
-/* BugzVille town protocol v1.1 (PROVISIONAL). v1.1 = v1 plus chat.
-   hello still says v:1; a client that never sends chat is unaffected.
+/* BugzVille town protocol v1.2 (PROVISIONAL). v1.1 = v1 plus chat;
+   v1.2 = v1.1 plus server-held characters (looks.js, store.js).
+   hello still says v:1; a client that never sends chat or a character
+   is unaffected.
    Every guess about the message shape lives in this one file, so if the
    game side wants a different shape this is the only file that changes.
    Human-readable version: PROTOCOL.md. */
@@ -112,7 +114,11 @@ function applyPosition(player, m, requireXY) {
 }
 
 function publicPlayer(p) {
-  return { id: p.id, name: p.name, look: p.look, place: p.place, x: p.x, y: p.y, face: p.face, action: p.action };
+  const out = { id: p.id, name: p.name, look: p.look, place: p.place, x: p.x, y: p.y, face: p.face, action: p.action };
+  /* v1.2: only present, and only ever true, for a character whose file on
+     the host says admin. A client cannot set it. */
+  if (p.admin === true) out.admin = true;
+  return out;
 }
 function statePlayer(p) {
   return { id: p.id, place: p.place, x: p.x, y: p.y, face: p.face, action: p.action };

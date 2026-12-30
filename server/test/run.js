@@ -5,6 +5,8 @@
 
 const { spawn } = require("child_process");
 const http = require("http");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const WebSocket = require("ws");
 
@@ -18,15 +20,20 @@ function ok(cond, label, extra) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* every test server gets its own throwaway data folder unless the test
+   passes DATA_DIR itself (the restart checks do) */
+function tmpDataDir() { return fs.mkdtempSync(path.join(os.tmpdir(), "bz-data-")); }
+
 function startServer(env) {
   return new Promise((resolve, reject) => {
+    env = Object.assign({ DATA_DIR: tmpDataDir() }, env);
     const child = spawn(process.execPath, ["server.js"], {
       cwd: ROOT,
       env: Object.assign({}, process.env, { PORT: "0", HOST: "127.0.0.1" }, env),
       stdio: ["ignore", "pipe", "pipe"],
     });
     let out = "", done = false;
-    const srv = { child, out: () => out, exit: null };
+    const srv = { child, out: () => out, exit: null, dataDir: env.DATA_DIR };
     srv.exited = new Promise((r) => child.on("exit", (code, sig) => { srv.exit = { code, sig }; r(srv.exit); }));
     child.stdout.on("data", (d) => {
       out += d;
@@ -368,7 +375,7 @@ async function main() {
   ch = await cb.next(isChat);
   ok(ch && ch.id === ca.welcome.id && ch.text === "calm again", "after the window passes A can chat again", ch);
   h = await getHealth(s4.port);
-  ok(h.body.players === 3 && h.body.version === "0.2.0", "all 3 players still connected, server reports 0.2.0", h.body);
+  ok(h.body.players === 3 && h.body.version === "0.3.0", "all 3 players still connected, server reports 0.3.0", h.body);
   s4.child.kill("SIGTERM"); await s4.exited;
 
   console.log("== full town (MAX_PLAYERS=2) ==");
@@ -400,8 +407,12 @@ async function main() {
   const bcExit = await new Promise((r) => bc2.on("exit", (code) => r(code)));
   ok(bcExit === 2, "nonsense PORT stops with a clear config error (exit 2)", bcExit);
 
+  await require("./char.js").charTests();
+
   console.log("\n" + passed + " passed, " + failed + " failed");
   process.exit(failed ? 1 : 0);
 }
 
-main().catch((e) => { console.error("TEST RUN CRASHED:", e); process.exit(1); });
+module.exports = { ok, sleep, startServer, client, join, getHealth, tmpDataDir, ROOT, counts: () => ({ passed, failed }) };
+
+if (require.main === module) main().catch((e) => { console.error("TEST RUN CRASHED:", e); process.exit(1); });

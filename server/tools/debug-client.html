@@ -27,6 +27,16 @@
   #chat { height: 120px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 8px; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
   #chat .mine { color: #ffe27a; }
   #chat .err { color: #ff9a9a; }
+  #charbox { background: #21214d; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; }
+  #charbox .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0 0; }
+  #charbox input { width: 90px; }
+  #charbox select { font: inherit; padding: 3px 4px; border-radius: 6px; border: 1px solid #5957a8; background: #2c2b63; color: inherit; }
+  #charstate { padding: 1px 8px; border-radius: 10px; background: #3a3a70; }
+  #charstate.has { background: #1f6b4a; }
+  #wallet b { color: #ffe27a; }
+  #cmsg { min-height: 1.4em; }
+  #cmsg.ok { color: #9be8b9; } #cmsg.no { color: #ff9a9a; }
+  #crec { max-height: 150px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 6px 8px; margin: 6px 0 0; font: 11px/1.35 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   #log { height: 110px; overflow: auto; background: #0f0f28; border-radius: 8px; padding: 8px; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
 </style>
 </head>
@@ -44,6 +54,24 @@
 <div id="wrap">
   <div id="stage" title="click to walk"></div>
   <div id="side">
+    <div id="charbox">
+      <b>Character</b> <span id="charstate">guest (no character)</span>
+      <span id="wallet"></span>
+      <div class="row">
+        name <input id="cname" maxlength="16" value="Bugz">
+        hair <select id="chair"></select>
+        outfit <select id="coutfit"></select>
+        style <select id="cstyle"></select>
+      </div>
+      <div class="row">
+        <button id="ccreate">Create character</button>
+        <button id="cload">Load saved character</button>
+        <button id="cwear">Wear this look</button>
+        <button id="cforget">Forget saved key</button>
+      </div>
+      <div id="cmsg"></div>
+      <pre id="crec">no character loaded</pre>
+    </div>
     <ul id="who"></ul>
     <div id="chatrow"><input id="chattext" maxlength="400" placeholder="say something to this place"><button id="say">Say</button></div>
     <div id="chat"></div>
@@ -87,20 +115,74 @@
       }
       p.el.style.left = (p.x * 100) + "%"; p.el.style.top = (p.y * 100) + "%";
       p.el.style.background = (p.look && p.look.shirt) || "#999";
+      if (p.look && p.look.hair) p.el.style.borderColor = id === myId ? "#ffe27a" : p.look.hair;
       p.tag.textContent = p.name;
       p.sub.textContent = p.face + (p.action ? " · " + p.action : "");
       var li = document.createElement("li");
-      li.textContent = p.name + (id === myId ? " (you)" : "") + "  " + p.place + "  " + p.x.toFixed(2) + ", " + p.y.toFixed(2);
+      li.textContent = p.name + (id === myId ? " (you)" : "") + (p.admin ? " [admin]" : "") + "  " + p.place + "  " + p.x.toFixed(2) + ", " + p.y.toFixed(2) +
+        (p.look && p.look.outfit ? "  " + p.look.outfit + " / " + (p.look.hair || "") : "");
       who.appendChild(li);
     });
   }
   function drop(id) { var p = players[id]; if (p && p.el) p.el.remove(); delete players[id]; }
 
-  function connect() {
+  /* ---- characters (v1.2). The lists below are a copy of the server's
+     looks.js for this test page only; the server is what decides. */
+  var HAIR_OPTS = [["#2b1b13", "black-brown"], ["#5b3a1e", "brown"], ["#a0602a", "chestnut"], ["#d9a441", "gold"], ["#e8d6b0", "blonde"], ["#b5452b", "red"], ["#7a4bd6", "violet"], ["#ff6fa5", "pink"], ["#2bb5a8", "TEAL (reserved with sweater)"]];
+  var OUTFIT_OPTS = [["tee", "tee"], ["dress", "dress"], ["hoodie", "hoodie"], ["suit", "suit"], ["shorts", "shorts"], ["denim", "denim"], ["pjs", "pjs"], ["swim", "swim"], ["gown", "gown (shop-locked)"], ["vsuit", "vsuit (shop-locked)"], ["sweater", "STRIPED SWEATER (reserved with teal)"]];
+  var STYLE_OPTS = ["classic", "long", "ponytail", "bun", "mohawk", "bald"];
+  var KEY_STORE = "bugzbay-dev-char" + (q.get("slot") || "");
+  var cmsg = document.getElementById("cmsg"), crec = document.getElementById("crec"), cstate = document.getElementById("charstate");
+  var myChar = null, nextRid = 1, pendingHello = null;
+  function fill(id, opts) {
+    var el = document.getElementById(id);
+    opts.forEach(function (o) { var op = document.createElement("option"); op.value = Array.isArray(o) ? o[0] : o; op.textContent = Array.isArray(o) ? o[1] : o; el.appendChild(op); });
+    return el;
+  }
+  var hairEl = fill("chair", HAIR_OPTS), outfitEl = fill("coutfit", OUTFIT_OPTS), styleEl = fill("cstyle", STYLE_OPTS);
+  function savedKey() { try { return JSON.parse(localStorage.getItem(KEY_STORE) || "null"); } catch (e) { return null; } }
+  function note(s, cls) { cmsg.textContent = s; cmsg.className = cls || ""; if (cls) log("character: " + s); }
+  function showChar() {
+    var w = document.getElementById("wallet");
+    if (!myChar) { cstate.textContent = "guest (no character)"; cstate.className = ""; w.textContent = ""; crec.textContent = savedKey() ? "a key for " + savedKey().id + " is saved in this browser" : "no character loaded"; return; }
+    cstate.textContent = myChar.name + " · " + myChar.charId + (myChar.admin ? " · ADMIN" : ""); cstate.className = "has";
+    w.textContent = "";
+    [["coins", myChar.coins], ["gems", myChar.gems], ["tickets", myChar.tickets]].forEach(function (p) {
+      w.appendChild(document.createTextNode(" " + p[0] + " ")); var bEl = document.createElement("b"); bEl.id = "w-" + p[0]; bEl.textContent = p[1]; w.appendChild(bEl);
+    });
+    crec.textContent = JSON.stringify(myChar);
+    hairEl.value = myChar.look.hair; outfitEl.value = myChar.look.outfit; styleEl.value = myChar.look.hairStyle;
+  }
+  function pickedLook() { return { hair: hairEl.value, outfit: outfitEl.value, hairStyle: styleEl.value }; }
+  function helloBase() { return { t: "hello", v: 1, place: placeEl.value || startPlace, x: Number(q.get("x") || .5), y: Number(q.get("y") || .78) }; }
+  /* join again as somebody else: close the current connection first */
+  function rejoin(extra) {
+    if (ws && ws.readyState < 2) { pendingHello = extra; ws.close(); } else { connect(extra); }
+  }
+  document.getElementById("ccreate").onclick = function () {
+    note("creating...");
+    rejoin({ create: { name: document.getElementById("cname").value, look: pickedLook() } });
+  };
+  document.getElementById("cload").onclick = function () {
+    var k = savedKey();
+    if (!k) return note("no saved key in this browser", "no");
+    note("loading " + k.id + "...");
+    rejoin({ char: { id: k.id, token: k.token } });
+  };
+  document.getElementById("cwear").onclick = function () {
+    if (!myChar) return note("no character: create or load one first", "no");
+    send({ t: "char_update", rid: nextRid++, look: pickedLook() });
+  };
+  document.getElementById("cforget").onclick = function () { localStorage.removeItem(KEY_STORE); note("saved key forgotten"); showChar(); };
+
+  function connect(extra) {
     ws = new WebSocket(url);
     ws.onopen = function () {
       log("connected to " + url);
-      send({ t: "hello", v: 1, name: name, look: { shirt: color }, place: startPlace, x: Number(q.get("x") || .5), y: Number(q.get("y") || .78) });
+      var hello = helloBase();
+      if (extra) Object.keys(extra).forEach(function (k) { hello[k] = extra[k]; });
+      else { hello.name = name; hello.look = { shirt: color }; }
+      send(hello);
     };
     ws.onmessage = function (e) {
       var m = JSON.parse(e.data);
@@ -109,6 +191,21 @@
         document.getElementById("status").textContent = "online"; document.getElementById("status").className = "on";
         document.getElementById("me").textContent = m.you.name + " (" + m.id + ")";
         log("welcome: I am " + m.id + ", " + m.players.length + " already here");
+        myChar = m.char || null;
+        if (m.token) {
+          /* the server shows the key once: keep it, never print it */
+          localStorage.setItem(KEY_STORE, JSON.stringify({ id: m.char.charId, token: m.token, name: m.char.name }));
+          note("created " + m.char.charId + ". Secret key saved in this browser (the server shows it once).", "ok");
+        } else if (m.char) { note("loaded " + m.char.charId + " with the saved key", "ok"); }
+        showChar();
+      } else if (m.t === "ok") {
+        if (myChar) { myChar.look = m.look; players[myId].look = m.look; }
+        note("ok (rid " + m.rid + "): now wearing " + m.look.hair + " hair, " + m.look.outfit + ", " + m.look.hairStyle, "ok"); showChar();
+      } else if (m.t === "no") {
+        note("refused: " + m.code + (m.rid !== null ? " (rid " + m.rid + ")" : ""), "no"); showChar();
+      } else if (m.t === "error" && /^char_/.test(m.code)) {
+        note("refused: " + m.code, "no"); log("error: " + m.code);
+      } else if (m.t === "look") { if (players[m.id]) players[m.id].look = m.look; log("look: " + (players[m.id] ? players[m.id].name : m.id) + " now " + m.look.outfit + ", " + m.look.hair);
       } else if (m.t === "join") { players[m.player.id] = m.player; log("join: " + m.player.name);
       } else if (m.t === "leave") { log("leave: " + (players[m.id] ? players[m.id].name : m.id) + " (" + m.reason + ")"); drop(m.id);
       } else if (m.t === "state") { m.players.forEach(function (s) { if (players[s.id]) Object.assign(players[s.id], s); });
@@ -123,7 +220,8 @@
     ws.onclose = function (e) {
       document.getElementById("status").textContent = "offline (" + e.code + ")"; document.getElementById("status").className = "";
       log("closed " + e.code + " " + e.reason);
-      Object.keys(players).forEach(drop); myId = null; draw();
+      Object.keys(players).forEach(drop); myId = null; myChar = null; showChar(); draw();
+      if (pendingHello) { var ph = pendingHello; pendingHello = null; connect(ph); }
     };
   }
 
@@ -155,7 +253,10 @@
   /* ?noping=1 turns this off, to prove a silent browser tab stays in on
      the browser's own automatic pong alone */
   if (q.get("noping") !== "1") setInterval(function () { send({ t: "ping", ts: Date.now() }); }, 2000);
-  connect();
+  showChar();
+  /* ?char=1 starts offline so the first thing you do is create or load */
+  if (q.get("char") === "1") note("not connected: create a character, or load the saved one");
+  else connect();
 })();
 </script>
 </body>

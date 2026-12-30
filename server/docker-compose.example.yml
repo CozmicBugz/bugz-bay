@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     ports:
       - "8787:8787"
+    volumes:
+      - ./data:/data   # characters + gem ledger: keep this folder, back it up
     environment:
       MAX_PLAYERS: "32"
       # DEBUG_PAGE: "1"

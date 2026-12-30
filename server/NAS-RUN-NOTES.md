@@ -9,7 +9,11 @@ NAS. Pick whichever of the two ways the box supports.
   container app), or Node.js 18 or newer.
 - About 50 MB of RAM and almost no CPU.
 - One free TCP port (default 8787) reachable from the home network.
-- No storage: the server writes nothing to disk in this version.
+- Storage (since 0.3.0): characters and the gem ledger are written under
+  `DATA_DIR` (default `./data` beside `server.js`; `/data` in the Docker
+  image, mounted from `./data`). Keep that folder and back it up: it IS
+  the players' characters. Moving the server is copying that one folder.
+  The Docker and systemd examples have never been run with storage.
 
 ## Way 1: Docker
 

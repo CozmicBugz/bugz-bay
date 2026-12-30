@@ -45,7 +45,7 @@ the list of places, which is changing in the town rework.
 Messages are in `server/PROTOCOL.md`. Shape is provisional until the game side
 agrees.
 
-## What is built and checked (0.2.0)
+## What is built and checked (0.3.0)
 
 - `server/server.js` + `server/protocol.js`: Node 18+ and one dependency (`ws`).
 - Join, leave (polite / dropped / timeout / kicked), position broadcast,
@@ -53,7 +53,15 @@ agrees.
 - Chat (added in 0.2.0, protocol v1.1): a line goes to the players in the
   sender's place, sender included. Sender id, name and place come from the
   server. 1 to 200 characters, control characters stripped, 5 lines per 5
-  seconds per player. Nothing is stored.
+  seconds per player. Chat is not stored.
+- Characters (added in 0.3.0, protocol v1.2): `store.js` + `looks.js`. A
+  player may create a character or load one with its secret key; guests
+  still work. One readable file per character under `data/chars/`, written
+  safely with a `.bak`, survives a restart and a killed server. The client
+  can change only what is worn; coins, gems and items are never taken from
+  a client. Teal hair + striped sweater together is refused unless the
+  character's file says admin. Every gem change is one line in an
+  append-only ledger. Buying and earning are not built yet.
 - Guards: player cap, message size cap, flood limit, input validation,
   optional Origin allow-list, name cleaning.
 - `npm test`: starts the real server as its own process and drives it with
@@ -74,6 +82,13 @@ agrees.
 - Only Node 24 was available to test with. Node 18 and 20 are expected to
   work (nothing newer is used) but were not run.
 - Load: tested with a handful of players, not 32.
+- Characters: files were only ever written on the build box's disk. Not
+  run on a NAS share, in Docker, or with the disk full. The key travels in
+  the clear (`ws://`), so anyone who can read the traffic can copy it.
+  There are no accounts: nothing limits how many characters one person
+  makes, and a lost key is a lost character unless the host steps in.
+- The teal hair and striped sweater values in `looks.js` are stand-ins:
+  the game has neither yet.
 - Internet exposure (TLS, reverse proxy) is described in `server/NAS-RUN-NOTES.md` but
   not set up or tested.
 
