@@ -4113,9 +4113,10 @@ stage.addEventListener("contextmenu", function (e) {
   var px = stagePixel(e);
   var k = W / 900;
   if (workerAt(p)) {
-    openCtx(e.clientX, e.clientY, "☕ Café worker", [
+    var wkc = WORKERS[S.place];
+    openCtx(e.clientX, e.clientY, wkc ? wkc.title : "☕ Café worker", [
       { label: "💬 Talk", fn: function () { talkToWorker(); } },
-      { label: "🧾 Order", fn: function () { talkToWorker(); openSheet("cafe-order"); } }
+      { label: wkc ? "🧾 Open" : "🧾 Order", fn: function () { talkToWorker(); if (wkc) { if (wkc.sheet) openSheet(wkc.sheet); else if (S.place === "bank") collectAllowance(); } else openSheet("cafe-order"); } }
     ]);
     return;
   }
@@ -5511,7 +5512,7 @@ function padTick() {
     var fx = player.x + (player.face === "left" ? -.06 : player.face === "right" ? .06 : 0);
     var fy = player.y + (player.face === "up" ? -.06 : player.face === "down" ? .06 : 0);
     var pc = scenePieceAt({ x: fx, y: fy });
-    if (workerAt({ x: fx, y: fy })) { talkToWorker(); openSheet("cafe-order"); }
+    if (workerAt({ x: fx, y: fy })) { talkToWorker(); var wkg = WORKERS[S.place]; if (wkg) { if (wkg.sheet) openSheet(wkg.sheet); else if (S.place === "bank") collectAllowance(); } else openSheet("cafe-order"); }
     else if (pc && pc.interact === "shop") openSheet("shop");
     else if (pc && pc.sit) { setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.sitFace = pc.sit.face || null; }
   }
