@@ -2009,21 +2009,35 @@ var CAFE_MENU = [
   { id: "hot-cocoa", n: "Hot Cocoa", price: 20, ic: "🍫" },
   { id: "croissant", n: "Croissant", price: 30, ic: "🥐" }
 ];
+var WORKERS = {
+  market: { x: .765, y: .775, title: "Market cashier", sheet: "shop", line: "Fresh today! What do you need?" },
+  petshop: { x: .475, y: .825, title: "Pet clerk", sheet: "petshop", line: "Looking for a new friend?" },
+  bank: { x: .50, y: .805, title: "Bank teller", sheet: null, line: "Your allowance is ready!" },
+  arcade: { x: .90, y: .70, title: "Arcade attendant", sheet: "prizes", line: "Tickets? Prizes are right here!" },
+  club: { x: .50, y: .625, title: "Club DJ", sheet: null, line: "Feel the beat!" }
+};
 function drawCafeWorker(t) {
-  var img = sceneImg("assets/scenes/cafe/worker-sheet.png"); if (!img) return;
+  var wk = WORKERS[S.place];
+  var img = sceneImg("assets/scenes/" + S.place + "/worker-sheet.png"); if (!img) return;
   var talking = now() < workerTalkUntil;
   var frame = talking ? (Math.floor(t / 180) % 2 ? 3 : 2)
     : (Math.floor(t / 2800) % 4 === 3 ? 1 : 0);
   var dw = 240 / 1920 * W, dh = 320 / 1080 * H;
+  var wx = wk ? wk.x : CAFE_WORKER.x, wy = wk ? wk.y : CAFE_WORKER.y;
   ctx.drawImage(img, frame * 240, 0, 240, 320,
-    CAFE_WORKER.x * W - dw / 2, CAFE_WORKER.y * H - dh, dw, dh);
+    wx * W - dw / 2, wy * H - dh, dw, dh);
 }
 function workerAt(p) {
-  return S.place === "cafe" && sceneOf() &&
+  if (!sceneOf()) return false;
+  var wk = WORKERS[S.place];
+  if (wk) return Math.abs(p.x - wk.x) < .07 && Math.abs(p.y - wk.y) < .18;
+  return S.place === "cafe" &&
     Math.abs(p.x - CAFE_WORKER.x) < .07 && p.y > .42 && p.y < .78;
 }
 function talkToWorker() {
   workerTalkUntil = now() + 4200;
+  var wk = WORKERS[S.place];
+  if (wk) { say(wk.title, wk.line, wk.x, wk.y - .30); sfx("pop"); return; }
   var lines = ["Hi there! What can I get you?", "Fresh coffee, just brewed ☕",
     "The Berry Latte is everyone's favourite.", "Take a seat, I'll bring the cosy."];
   say("Café worker", lines[Math.floor(Math.random() * lines.length)],
@@ -3560,7 +3574,7 @@ function draw(t) {
   }
   var scn = sceneOf();
   if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
-  if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
+  if (scn && (S.place === "cafe" || WORKERS[S.place])) list.push({ t: "worker", d: (WORKERS[S.place] || CAFE_WORKER).y });
   if (S.ash.owned || S.player.admin) { var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp }); }
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   for (var nid in NET.players) { var np = NET.players[nid]; if (np.place === S.place) { var nsp = posOf(np); list.push({ t: "remote", d: nsp.d, sp: nsp, np: np }); } }
@@ -3966,7 +3980,7 @@ stage.addEventListener("pointerdown", function (e) {
     return;
   }
 
-  if (workerAt(p)) { talkToWorker(); openSheet("cafe-order"); return; }
+  if (workerAt(p)) { talkToWorker(); var wk2 = WORKERS[S.place]; if (wk2) { if (wk2.sheet) openSheet(wk2.sheet); else if (S.place === "bank") collectAllowance(); } else openSheet("cafe-order"); return; }
   /* scene pieces: counter opens its sheet, chair sits (spec proof 5) */
   var pieceHit = scenePieceAt(p);
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
