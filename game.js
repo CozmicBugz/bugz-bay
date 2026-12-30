@@ -1971,7 +1971,11 @@ function drawSceneProp(prop, t) {
     var pimg = sceneImg("assets/scenes/" + S.place + "/" + prop.file);
     if (pimg) {
       var pw = pimg.naturalWidth / 1920 * W, ph = pimg.naturalHeight / 1080 * H;
-      ctx.drawImage(pimg, prop.x * W - pw / 2, prop.y * H - ph, pw, ph);
+      if (prop.sway) {
+        ctx.save(); ctx.translate(prop.x * W, prop.y * H);
+        ctx.rotate(Math.sin((t || 0) / 900 + prop.x * 17) * .02);
+        ctx.drawImage(pimg, -pw / 2, -ph, pw, ph); ctx.restore();
+      } else ctx.drawImage(pimg, prop.x * W - pw / 2, prop.y * H - ph, pw, ph);
       return;
     }
   }
