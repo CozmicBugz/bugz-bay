@@ -212,7 +212,12 @@
         0.105
       ],
       "target": "neighborhood",
-      "label": "To Neighborhood"
+      "label": "To Neighborhood",
+      "spawn": {
+        "x": 0.94,
+        "y": 0.8,
+        "face": "left"
+      }
     },
     {
       "id": "downtown-east",
