@@ -59,7 +59,7 @@
     "stage:www": "node scripts/stage-www.mjs",
     "android:sync": "npm run stage:www && cap sync android"
   },
-  "version": "2.24.0",
+  "version": "2.25.0",
   "dependencies": {
     "electron-updater": "^6.8.11"
   }
