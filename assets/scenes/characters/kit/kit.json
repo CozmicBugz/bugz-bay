@@ -1,0 +1,35 @@
+{
+  "_status": "PROPOSAL by Ren, 2026-12-30. Draft for Sydney, not an agreed contract. The files beside this one are the base body grey masters for tint wiring: body/skin-master.png (grey, tinted in code), body/body-fixed.png (never tinted), body/body-master.png (the painted base they were cut from, reference only), registration.json (the build script's measurements).",
+  "_flags": ["Look shown to Bugz, not approved.", "2 seated side cells (seated left, seated right) are over the 2% silhouette limit (3.6% and 4.0%) and over the 65% skin-share limit (66%).", "Wave frame 4 reads a bit like a salute.", "Never loaded in the engine. Tint proven only by the build script.", "2 sock-cuff pixels in seated/up still trip the outline rim check."],
+  "_source": "Grid and rows are Ryze's relay of Sydney's layout, not verified in code.",
+  "_base_rule": "The base is never an unclothed figure: bald kid with face, fixed white tee, slate shorts, white socks. Wardrobe paints over the base clothes.",
+  "sheet": { "width": 960, "height": 2400, "cell": [240, 300], "cols": 4, "rows": 8, "anchor": "bottom-centre", "baseline_y": 295 },
+  "rows": [
+    { "row": 1, "name": "down",   "cols": ["stand", "step-a", "stand-copy", "step-b"] },
+    { "row": 2, "name": "left",   "cols": ["stand", "step-a", "stand-copy", "step-b"] },
+    { "row": 3, "name": "right",  "cols": ["stand", "step-a", "stand-copy", "step-b"] },
+    { "row": 4, "name": "up",     "cols": ["stand", "step-a", "stand-copy", "step-b"] },
+    { "row": 5, "name": "seated", "cols": ["down", "left", "right", "up"] },
+    { "row": 6, "name": "wave",   "cols": ["f0", "f1", "f2", "f3"], "_confirmed": "4 frames facing down: confirmed by Sydney via Ryze's relay 2026-12-30, not verified in code" },
+    { "row": 7, "name": "dance",  "cols": ["f0", "f1", "f2", "f3"], "_confirmed": "4 frames facing down: confirmed by Sydney via Ryze's relay 2026-12-30, not verified in code" },
+    { "row": 8, "name": "sleep",  "cols": ["f0", "f1", "f2", "f3"], "_confirmed": "4 frames facing down, seated doze in a normal cell: confirmed by Sydney via Ryze's relay 2026-12-30, not verified in code" }
+  ],
+  "stack": [
+    { "layer": "hair-back",  "file": "hair-back/<hairStyle>.png",  "tint": "S.player.hair", "optional": true },
+    { "layer": "skin",       "file": "body/skin-master.png",       "tint": "S.player.skin", "_note": "grey; only head, neck, arms, lower legs, plus the ink line and pale edge light that hug them. The open mouth is not in this layer. Grey near every skin edge is capped so no light rim shows on dark tints. Grown 2px under the next layer so there is no seam." },
+    { "layer": "underlayer", "file": "body/body-fixed.png",        "tint": null, "_note": "fixed base clothing (tee, shorts, socks) plus eyes, the whole open mouth (interior, tongue, lip line, teeth), cheek blush and clothing ink. The blush is not tinted, so every skin tone has it. Always drawn, so the figure is never unclothed." },
+    { "layer": "bottom",     "file": "bottom/<name>.png",          "tint": "per outfit" },
+    { "layer": "shoes",      "file": "shoes/<name>.png",           "tint": null },
+    { "layer": "top",        "file": "top/<name>.png",             "tint": "S.player.shirt or per outfit" },
+    { "layer": "hair-front", "file": "hair-front/<hairStyle>.png", "tint": "S.player.hair", "_note": "bald has no file" },
+    { "layer": "accessory",  "file": "accessory/<item id>.png",    "tint": null, "anchored": true }
+  ],
+  "_stack_changes": "Differs from CHARACTER-KIT-SCOPE.md: 'body' is split into skin + underlayer, and the face is baked into those two (brows tint with the skin, eyes and the open mouth are fixed; a closed smile line is ink and tints with the skin) instead of being its own layer. A separate face layer is still possible later.",
+  "_known_catch": "Sleeveless tops, swimwear and anything shorter than the base tee/shorts would show base clothes. Those items need their own skin patch painted with them (upper arm, thigh), or a per-item flag that hides the underlayer.",
+  "tint": { "method": "multiply grey master by hex, keep alpha, cache the stacked sheet", "master_mid_value": 205,
+            "skins": ["#f6d3b3", "#eec2a0", "#d9a172", "#b87b4c", "#8d5a33", "#f2dcc9", "#c98f63"],
+            "_note": "Proven by script only (out/skin-proof/). Multiply gives one-hue shading; the painted warm shadow is lost." },
+  "outfits": { "_todo": "outfit id -> top/bottom/shoes, filled when wardrobe layers exist" },
+  "accessory_anchors": { "_todo": "per row/col head anchor, to be measured from body-master.png" },
+  "save": "No new save key and no renamed id. Lookups use values already in yoville-save-v1."
+}

@@ -1,0 +1,539 @@
+{
+ "note": "Rows 1-5 vs the current player sheet. tool_drift_px = where the image tool put the figure before the script snapped it; final = after snapping.",
+ "tool_drift_px": {
+  "down/0": {
+   "base": -10.0,
+   "centre": -1.1
+  },
+  "down/1": {
+   "base": -9.4,
+   "centre": -0.1
+  },
+  "down/2": {
+   "base": -10.6,
+   "centre": -0.6
+  },
+  "down/3": {
+   "base": -9.4,
+   "centre": -0.5
+  },
+  "left/0": {
+   "base": -6.9,
+   "centre": -1.4
+  },
+  "left/1": {
+   "base": -8.8,
+   "centre": 0.3
+  },
+  "left/2": {
+   "base": -6.9,
+   "centre": 0.4
+  },
+  "left/3": {
+   "base": -8.1,
+   "centre": 4.1
+  },
+  "right/0": {
+   "base": -1.9,
+   "centre": -1.6
+  },
+  "right/1": {
+   "base": -3.1,
+   "centre": -3.4
+  },
+  "right/2": {
+   "base": -1.9,
+   "centre": -0.9
+  },
+  "right/3": {
+   "base": -3.1,
+   "centre": -1.5
+  },
+  "up/0": {
+   "base": 9.4,
+   "centre": -1.2
+  },
+  "up/1": {
+   "base": 9.4,
+   "centre": -0.9
+  },
+  "up/2": {
+   "base": 9.4,
+   "centre": 0.3
+  },
+  "up/3": {
+   "base": 9.4,
+   "centre": 2.0
+  },
+  "seated/0": {
+   "base": 4.4,
+   "centre": -3.5
+  },
+  "seated/1": {
+   "base": 4.4,
+   "centre": -3.2
+  },
+  "seated/2": {
+   "base": 4.4,
+   "centre": 1.4
+  },
+  "seated/3": {
+   "base": -23.8,
+   "centre": 0.3
+  }
+ },
+ "fix_pass": {
+  "seated/1": "repaint (3.6% out, was 4.2%, dx -5)",
+  "seated/2": "repaint (4.0% out, was 4.7%, dx 5)",
+  "seated/3": "repaint (0.7% out, was 10.3%, dx 1)",
+  "wave/0": "repaint",
+  "wave/1": "repaint",
+  "wave/2": "repaint",
+  "wave/3": "repaint"
+ },
+ "layer_cut": {
+  "mouth": "open-mouth pixels (interior, tongue, lip line) are in body-fixed.png, never tinted; found by colour and region in the painted base, see mouth_mask()",
+  "mouth_px_tinted_before": 2905,
+  "mouth_px_tinted_now": 0,
+  "rim": "skin-master grey near every skin edge capped to 0.96 x the local skin value; skin pixels are no longer copied into body-fixed.png; the pale edge light on the outline is handed to the skin layer",
+  "rim_light_px_before": 11777,
+  "rim_light_px_now": 2,
+  "rim_master_px_before": 7159,
+  "rim_master_px_now": 0,
+  "stack_alpha_vs_painting_max": 63,
+  "_alpha_note": "at soft outer-edge pixels the two layers together are a little denser than the painting; same as before the cut fix"
+ },
+ "blush_spots": {
+  "down/0": [
+   [
+    96.0,
+    118
+   ],
+   [
+    148.5,
+    118
+   ]
+  ],
+  "down/1": [
+   [
+    93.0,
+    119
+   ],
+   [
+    145.0,
+    118
+   ]
+  ],
+  "down/2": [
+   [
+    95.5,
+    118
+   ],
+   [
+    148.5,
+    119
+   ]
+  ],
+  "down/3": [
+   [
+    95.5,
+    118
+   ],
+   [
+    147.5,
+    117
+   ]
+  ],
+  "left/0": [
+   [
+    100.0,
+    117
+   ]
+  ],
+  "left/1": [
+   [
+    107.5,
+    122
+   ]
+  ],
+  "left/2": [
+   [
+    100.0,
+    118
+   ]
+  ],
+  "left/3": [
+   [
+    103.5,
+    121
+   ]
+  ],
+  "right/0": [
+   [
+    142.5,
+    118
+   ]
+  ],
+  "right/1": [
+   [
+    137.5,
+    120
+   ]
+  ],
+  "right/2": [
+   [
+    146.5,
+    138
+   ]
+  ],
+  "right/3": [
+   [
+    137.5,
+    120
+   ]
+  ],
+  "up/0": [],
+  "up/1": [],
+  "up/2": [],
+  "up/3": [],
+  "seated/0": [
+   [
+    97.0,
+    140
+   ],
+   [
+    149.0,
+    140
+   ]
+  ],
+  "seated/1": [
+   [
+    110.0,
+    137
+   ]
+  ],
+  "seated/2": [
+   [
+    131.0,
+    138
+   ]
+  ],
+  "seated/3": [],
+  "wave/0": [
+   [
+    96.0,
+    118
+   ],
+   [
+    148.5,
+    118
+   ]
+  ],
+  "wave/1": [
+   [
+    95.5,
+    118
+   ],
+   [
+    149.5,
+    119
+   ]
+  ],
+  "wave/2": [
+   [
+    95.5,
+    118
+   ],
+   [
+    148.5,
+    118
+   ]
+  ],
+  "wave/3": [
+   [
+    96.0,
+    118
+   ],
+   [
+    148.5,
+    117
+   ]
+  ],
+  "dance/0": [
+   [
+    112.0,
+    123
+   ],
+   [
+    163.5,
+    134
+   ]
+  ],
+  "dance/1": [
+   [
+    101.0,
+    128
+   ],
+   [
+    154.0,
+    134
+   ]
+  ],
+  "dance/2": [
+   [
+    110.0,
+    125
+   ],
+   [
+    160.5,
+    136
+   ]
+  ],
+  "dance/3": [
+   [
+    108.0,
+    123
+   ],
+   [
+    159.0,
+    134
+   ]
+  ],
+  "sleep/0": [
+   [
+    93.0,
+    146
+   ],
+   [
+    145.0,
+    143
+   ]
+  ],
+  "sleep/1": [
+   [
+    90.5,
+    153
+   ],
+   [
+    141.0,
+    148
+   ]
+  ],
+  "sleep/2": [
+   [
+    89.0,
+    157
+   ],
+   [
+    140.0,
+    154
+   ]
+  ],
+  "sleep/3": [
+   [
+    88.5,
+    156
+   ],
+   [
+    140.5,
+    152
+   ]
+  ]
+ },
+ "final": {
+  "down/0": {
+   "base": 0,
+   "centre": 0.3,
+   "outside_pct": 0.0,
+   "mouth_px": 199,
+   "skin_pct": 51.8
+  },
+  "down/1": {
+   "base": 0,
+   "centre": 0.5,
+   "outside_pct": 0.3,
+   "mouth_px": 191,
+   "skin_pct": 55.8
+  },
+  "down/2": {
+   "base": 0,
+   "centre": 0.4,
+   "outside_pct": 0.1,
+   "mouth_px": 205,
+   "skin_pct": 51.9
+  },
+  "down/3": {
+   "base": 0,
+   "centre": 0.1,
+   "outside_pct": 0.3,
+   "mouth_px": 191,
+   "skin_pct": 55.9
+  },
+  "left/0": {
+   "base": 0,
+   "centre": 0.2,
+   "outside_pct": 0.0,
+   "mouth_px": 46,
+   "skin_pct": 63.6
+  },
+  "left/1": {
+   "base": 0,
+   "centre": 0.1,
+   "outside_pct": 0.0,
+   "mouth_px": 56,
+   "skin_pct": 61.0
+  },
+  "left/2": {
+   "base": 0,
+   "centre": 0.0,
+   "outside_pct": 0.1,
+   "mouth_px": 58,
+   "skin_pct": 63.0
+  },
+  "left/3": {
+   "base": 0,
+   "centre": 0.4,
+   "outside_pct": 0.1,
+   "mouth_px": 67,
+   "skin_pct": 61.3
+  },
+  "right/0": {
+   "base": 0,
+   "centre": 0.5,
+   "outside_pct": 0.0,
+   "mouth_px": 50,
+   "skin_pct": 64.1
+  },
+  "right/1": {
+   "base": 0,
+   "centre": 0.5,
+   "outside_pct": 0.2,
+   "mouth_px": 52,
+   "skin_pct": 61.5
+  },
+  "right/2": {
+   "base": 0,
+   "centre": 0.4,
+   "outside_pct": 0.4,
+   "mouth_px": 53,
+   "skin_pct": 64.0
+  },
+  "right/3": {
+   "base": 0,
+   "centre": 0.3,
+   "outside_pct": 0.0,
+   "mouth_px": 51,
+   "skin_pct": 61.8
+  },
+  "up/0": {
+   "base": 0,
+   "centre": 0.3,
+   "outside_pct": 0.5,
+   "mouth_px": 0,
+   "skin_pct": 54.1
+  },
+  "up/1": {
+   "base": 0,
+   "centre": 0.4,
+   "outside_pct": 0.2,
+   "mouth_px": 0,
+   "skin_pct": 53.4
+  },
+  "up/2": {
+   "base": 0,
+   "centre": 0.2,
+   "outside_pct": 0.5,
+   "mouth_px": 0,
+   "skin_pct": 54.2
+  },
+  "up/3": {
+   "base": 0,
+   "centre": 0.2,
+   "outside_pct": 0.2,
+   "mouth_px": 0,
+   "skin_pct": 53.3
+  },
+  "seated/0": {
+   "base": 0,
+   "centre": 0.2,
+   "outside_pct": 1.5,
+   "mouth_px": 177,
+   "skin_pct": 61.9
+  },
+  "seated/1": {
+   "base": 0,
+   "centre": 4.6,
+   "outside_pct": 3.6,
+   "mouth_px": 0,
+   "skin_pct": 65.6
+  },
+  "seated/2": {
+   "base": 0,
+   "centre": 4.7,
+   "outside_pct": 4.0,
+   "mouth_px": 0,
+   "skin_pct": 65.8
+  },
+  "seated/3": {
+   "base": 0,
+   "centre": 0.9,
+   "outside_pct": 0.7,
+   "mouth_px": 0,
+   "skin_pct": 51.0
+  },
+  "wave/0": {
+   "mouth_px": 201,
+   "skin_pct": 53.0
+  },
+  "wave/1": {
+   "mouth_px": 208,
+   "skin_pct": 54.2
+  },
+  "wave/2": {
+   "mouth_px": 209,
+   "skin_pct": 53.9
+  },
+  "wave/3": {
+   "mouth_px": 205,
+   "skin_pct": 51.2
+  },
+  "dance/0": {
+   "mouth_px": 215,
+   "skin_pct": 54.5
+  },
+  "dance/1": {
+   "mouth_px": 220,
+   "skin_pct": 54.4
+  },
+  "dance/2": {
+   "mouth_px": 212,
+   "skin_pct": 54.5
+  },
+  "dance/3": {
+   "mouth_px": 216,
+   "skin_pct": 54.1
+  },
+  "sleep/0": {
+   "mouth_px": 0,
+   "skin_pct": 56.4
+  },
+  "sleep/1": {
+   "mouth_px": 0,
+   "skin_pct": 57.3
+  },
+  "sleep/2": {
+   "mouth_px": 0,
+   "skin_pct": 57.4
+  },
+  "sleep/3": {
+   "mouth_px": 0,
+   "skin_pct": 57.2
+  }
+ },
+ "worst_final": {
+  "base": 0,
+  "centre": 4.724571406141138,
+  "outside": 0.040434294271808315
+ },
+ "skin_median_lum": 192.9949951171875
+}
