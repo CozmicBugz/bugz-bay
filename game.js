@@ -5488,11 +5488,21 @@ setInterval(padTick, 50);
     d.appendChild(b);
     label(text, cx, cy, 24);
   }
-  btn("Single Player", [.0635,.3565,.225,.0889], .176, .4009, function () { d.remove(); });
+  btn("Single Player", [.0635,.3565,.225,.0889], .176, .4009, function () { d.remove(); var mp=document.querySelector("#menuPlay"); if(mp) mp.click(); });
   btn("Multiplayer", [.0599,.4981,.225,.0889], .1724, .5426, function () {
     try { localStorage.setItem("bugzbay-online", "1"); } catch (e) {}
-    d.remove(); netConnect();
+    label("Connecting…", .5, .9, 20);
+    netConnect();
+    setTimeout(function () {
+      if (!NET.ws || NET.ws.readyState !== 1) label("No server found — tap Single Player", .5, .94, 18);
+      else { d.remove(); var mp=document.querySelector("#menuPlay"); if(mp) mp.click(); }
+    }, 2500);
   });
+  var gear = document.createElement("button");
+  gear.textContent = "⚙"; gear.setAttribute("aria-label","Version history and credits");
+  gear.style.cssText = "position:absolute;left:92.66%;top:82.31%;transform:translate(-50%,-50%);font-size:28px;background:transparent;border:0;cursor:pointer;color:#fff4d6;text-shadow:2px 2px 0 #5c2e0e";
+  gear.onclick = function () { d.remove(); var h=document.querySelector("#menuHistory"); if(h) h.click(); };
+  d.appendChild(gear);
   document.body.appendChild(d);
 })();
 })();
