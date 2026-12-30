@@ -1825,18 +1825,22 @@ function isIso(place) { return !!ISO_PLACES[place || S.place] && !(typeof SCENES
 /* Built-in placeholder manifest in the exact REDESIGN-SPEC section 5
    schema; Ren's assets/scenes/cafe/scene.json replaces it at load. */
 var SCENES = {
+  /* Ren's live Cafe manifest, embedded: packaged Electron may block
+     fetch() over file://, and the fallback must never be wrong
+     numbers. scene.json on disk still wins when fetch works. */
   cafe: {
-    place: "cafe", bg: "bg.png", fg: "fg.png",
-    walk: [[.06,.42],[.94,.42],[.97,.97],[.03,.97]],
-    spawn: { x: .50, y: .88, face: "up" },
-    doors: [{ id: "cafe-door", zone: [.44,.36,.12,.10], target: "downtown",
+    place: "cafe", bg: "bg.png",
+    walk: [[.02,.72],[.36,.575],[.58,.60],[.98,.70],[.98,.97],[.02,.97]],
+    spawn: { x: .49, y: .67, face: "down" },
+    doors: [{ id: "cafe-door", zone: [.43,.575,.13,.045], target: "downtown",
       spawn: { x: .39, y: .62, face: "down" }, label: "To Downtown" }],
     pieces: [
-      { file: "pieces/counter.png", x: .50, y: .46, footprint: [.30,.40,.40,.09], interact: "shop" },
-      { file: "../pieces-shared/cafe-table.png", x: .28, y: .68, footprint: [.22,.64,.12,.07] },
-      { file: "../pieces-shared/cafe-chair.png", x: .28, y: .76, footprint: [.24,.73,.08,.05], sit: { x: .28, y: .74, face: "up" } },
-      { file: "../pieces-shared/cafe-table.png", x: .72, y: .72, footprint: [.66,.68,.12,.07] },
-      { file: "../pieces-shared/cafe-chair.png", x: .72, y: .80, footprint: [.68,.77,.08,.05], sit: { x: .72, y: .78, face: "up" } }
+      { file: "pieces/counter.png", x: .76, y: .83, footprint: [.664,.755,.192,.075], interact: "shop" },
+      { file: "../pieces-shared/cafe-table.png", x: .27, y: .84, footprint: [.247,.80,.045,.04] },
+      { file: "../pieces-shared/cafe-chair.png", x: .165, y: .86, footprint: [.134,.82,.062,.04], sit: { x: .165, y: .865, face: "down" } },
+      { file: "../pieces-shared/cafe-table.png", x: .47, y: .90, footprint: [.447,.86,.045,.04] },
+      { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "down" } },
+      { file: "../pieces-shared/plant.png", x: .065, y: .775, footprint: [.041,.74,.049,.035] }
     ]
   }
 };
