@@ -1842,7 +1842,8 @@ var SCENES = {
       { file: "../pieces-shared/cafe-chair.png", x: .575, y: .92, footprint: [.544,.88,.062,.04], sit: { x: .575, y: .925, face: "down" } },
       { file: "../pieces-shared/plant.png", x: .065, y: .775, footprint: [.041,.74,.049,.035] }
     ]
-  }
+  },
+  downtown: {"place": "downtown", "bg": "bg.png", "walk": [[0.0, 0.725], [0.065, 0.715], [0.065, 0.672], [0.119, 0.672], [0.119, 0.645], [0.171, 0.645], [0.171, 0.672], [0.282, 0.672], [0.282, 0.645], [0.334, 0.645], [0.334, 0.672], [0.441, 0.672], [0.441, 0.645], [0.493, 0.645], [0.493, 0.672], [0.602, 0.672], [0.602, 0.645], [0.654, 0.645], [0.654, 0.672], [0.726, 0.672], [0.726, 0.645], [0.778, 0.645], [0.778, 0.672], [0.921, 0.672], [0.921, 0.645], [0.955, 0.645], [0.955, 0.672], [0.955, 0.71], [1.0, 0.72], [1.0, 0.9], [0.1, 0.9], [0.0, 0.83]], "spawn": {"x": 0.5, "y": 0.79, "face": "down"}, "doors": [{"id": "downtown-cafe", "zone": [0.119, 0.645, 0.052, 0.02], "target": "cafe", "label": "To Caf\u00e9"}, {"id": "downtown-market", "zone": [0.282, 0.645, 0.052, 0.02], "target": "market", "label": "To Market"}, {"id": "downtown-petshop", "zone": [0.441, 0.645, 0.052, 0.02], "target": "petshop", "label": "To Pet Shop"}, {"id": "downtown-arcade", "zone": [0.602, 0.645, 0.052, 0.02], "target": "arcade", "label": "To Arcade"}, {"id": "downtown-bank", "zone": [0.726, 0.645, 0.052, 0.02], "target": "bank", "label": "To Bank"}, {"id": "downtown-club", "zone": [0.921, 0.645, 0.034, 0.02], "target": "club", "label": "To Club"}, {"id": "downtown-west", "zone": [0.0, 0.725, 0.012, 0.105], "target": "neighborhood", "label": "To Neighborhood"}, {"id": "downtown-east", "zone": [0.988, 0.72, 0.012, 0.18], "target": "park", "label": "To Park"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.228, "y": 0.73, "footprint": [0.215, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.388, "y": 0.73, "footprint": [0.375, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.69, "y": 0.73, "footprint": [0.677, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.85, "y": 0.73, "footprint": [0.837, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.547, "y": 0.89, "footprint": [0.514, 0.84, 0.067, 0.05]}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -1987,7 +1988,7 @@ function drawScene(t) {
   ctx.fillStyle = "#ffd98a"; ctx.beginPath();
   ctx.arc((dz[0] + dz[2] - .015) * W, H * .47, 5, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "rgba(60,35,15,.85)"; ctx.font = "900 " + Math.round(W / 55) + "px Nunito, sans-serif";
-  ctx.textAlign = "center"; ctx.fillText("To Downtown", (dz[0] + dz[2] / 2) * W, H * .33);
+  ctx.textAlign = "center"; ctx.fillText((sc.doors[0] && sc.doors[0].label) || "", (dz[0] + dz[2] / 2) * W, H * .33);
 }
 function isoGeom() {
   var pl = PLACES[S.place];
