@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Market flags fixed pushing (shift counter spot market .79,.74 / cafe .76,.70, counter menu title by place).
-- NEXT: UI re-theme + next interior wiring as Ren art lands.
-- WAITING-ON: Ren — UI set + next interior art.
+- NOW: Pet ownership landed; customization tint wiring when Ren masters land. Folded rooms: home=living, home-kitchen, home-bed, home-yard. Home door zones y .76 h .035: kitchen x .25 w .10, bedroom x .45 w .10, yard x .65 w .10; room exits x .10 y .76 w .10 h .035.
+- NEXT: Kitchen wiring when Ren art lands.
+- WAITING-ON: Ren — kitchen art + grey masters.
