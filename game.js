@@ -1955,6 +1955,23 @@ function sceneImg(path) {
 }
 /* Character sheets (spec section 5): player 240x300, Ash 200x160,
    rows down/left/right/up (+ player row 5 seated), cols stand/step. */
+
+/* Kit tint loader: grey skin master multiply-tinted + fixed layer. */
+var kitCache = {};
+function kitSheet(skin) {
+  if (kitCache[skin]) return kitCache[skin];
+  var sm = sceneImg("assets/scenes/characters/kit/body/skin-master.png");
+  var fx = sceneImg("assets/scenes/characters/kit/body/body-fixed.png");
+  if (!sm || !fx) return null;
+  var c = document.createElement("canvas"); c.width = 960; c.height = 2400;
+  var g = c.getContext("2d");
+  g.drawImage(sm, 0, 0);
+  g.globalCompositeOperation = "multiply"; g.fillStyle = skin || "#f2c79b"; g.fillRect(0, 0, 960, 2400);
+  g.globalCompositeOperation = "destination-in"; g.drawImage(sm, 0, 0);
+  g.globalCompositeOperation = "source-over"; g.drawImage(fx, 0, 0);
+  kitCache[skin] = c;
+  return c;
+}
 function drawSheet(path, fw, fh, x, y, scale, face, walk, moving, seated) {
   var img = sceneImg(path); if (!img) return false;
   var fidx = { down: 0, left: 1, right: 2, up: 3 }[face || "down"];
