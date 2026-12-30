@@ -3822,7 +3822,8 @@ function drawBubbles(t) {
     lines.forEach(function (L) { tw = Math.max(tw, ctx.measureText(L).width); });
     var bw = tw + 18 * k, bh = lines.length * (fontPx + 3) + 11 * k;
     var bx = clamp(anchor.x, bw / 2 + 6, W - bw / 2 - 6);
-    var by = anchor.y - 64 * k - bh - si * (bh + 5);
+    var lift = sceneOf() ? (b.who === "Ash" ? 160 : 300) / 1080 * H * sceneScale(b.ref ? b.ref.y : b.y) + 10 * k : 64 * k;
+    var by = anchor.y - lift - bh - si * (bh + 5);
     if (by < 4) by = 4;
     ctx.save();
     ctx.globalAlpha = Math.min(1, clamp((b.until - now()) / 350, 0, 1) + .15);
