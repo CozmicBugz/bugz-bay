@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Decorate gate pushing (own home only; mia/leo permission flag default off; public never). UI re-theme wiring when Ren UI art lands.
-- NEXT: Market wiring when Ren's Market art lands.
-- WAITING-ON: Ren — Market painted art + UI set art.
+- NOW: Market wired (manifest embedded, counter shop, door to Downtown) — pushing; bg/pieces pending Ren.
+- NEXT: UI re-theme + next interior wiring as Ren art lands.
+- WAITING-ON: Ren — Market bg/pieces + UI set art.
