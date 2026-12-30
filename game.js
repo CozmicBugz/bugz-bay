@@ -4519,12 +4519,13 @@ function buildCloset() {
 }
 
 function buildMap() {
-  $("#sheetBody").innerHTML = '<div class="section-t">Go anywhere</div>' + PLACE_ORDER.map(function (p) {
+  var painted = !!sceneOf();
+  $("#sheetBody").innerHTML = '<div class="section-t">' + (painted ? "Town map — walk through doors to travel" : "Go anywhere") + '</div>' + PLACE_ORDER.map(function (p) {
     var pl = PLACES[p], here = S.place === p, visited = !!S.flags["visited_" + p];
     return '<div class="h-row ' + (here ? "here" : "") + '">' +
       '<span class="sw" style="display:grid;place-items:center;font-size:18px;background:#f2ecff">' + PLACE_ICON[p] + "</span>" +
       "<span><span class=\"t\">" + esc(pl.name) + '</span><br><span class="s">' + (here ? "You are here" : visited ? "Visited" : "Not visited yet · +8 XP") + "</span></span>" +
-      '<button class="act ' + (here ? "ghost" : "") + '" data-warp="' + p + '">' + (here ? "Here" : "Go") + "</button></div>";
+      (painted ? "" : '<button class="act ' + (here ? "ghost" : "") + '" data-warp="' + p + '">' + (here ? "Here" : "Go") + "</button>") + "</div>";
   }).join("");
   $$("[data-warp]", $("#sheetBody")).forEach(function (b) {
     b.onclick = function () { goTo(b.dataset.warp); closeSheet(); };
