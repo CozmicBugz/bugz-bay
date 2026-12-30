@@ -1833,7 +1833,7 @@ var SCENES = {
     walk: [[.02,.72],[.36,.575],[.58,.60],[.98,.70],[.98,.97],[.02,.97]],
     spawn: { x: .49, y: .67, face: "down" },
     doors: [{ id: "cafe-door", zone: [.43,.575,.13,.045], target: "downtown",
-      spawn: { x: .39, y: .62, face: "down" }, label: "To Downtown" }],
+      spawn: { x: .145, y: .70, face: "down" }, label: "To Downtown" }],
     pieces: [
       { file: "pieces/counter.png", x: .76, y: .83, footprint: [.664,.755,.192,.075], interact: "shop" },
       { file: "../pieces-shared/cafe-table.png", x: .27, y: .84, footprint: [.247,.80,.045,.04] },
