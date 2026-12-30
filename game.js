@@ -5438,3 +5438,18 @@ function padTick() {
   if (edge(1)) { closeCtx(); closeSheet(); } /* B: close */
 }
 setInterval(padTick, 50);
+
+/* Touch: long-press = right-click */
+(function () {
+  var lpTimer = null, lpX = 0, lpY = 0;
+  document.addEventListener("touchstart", function (e) {
+    var t = e.touches[0]; lpX = t.clientX; lpY = t.clientY;
+    lpTimer = setTimeout(function () {
+      var ev = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: lpX, clientY: lpY });
+      (document.elementFromPoint(lpX, lpY) || document.body).dispatchEvent(ev);
+    }, 550);
+  }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(function (n) {
+    document.addEventListener(n, function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }, { passive: true });
+  });
+})();
