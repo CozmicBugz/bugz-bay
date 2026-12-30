@@ -228,7 +228,12 @@
         0.18
       ],
       "target": "park",
-      "label": "To Park"
+      "label": "To Park",
+      "spawn": {
+        "x": 0.06,
+        "y": 0.91,
+        "face": "right"
+      }
     }
   ],
   "pieces": [
