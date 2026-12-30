@@ -1815,7 +1815,7 @@ function drawStars(t) {
    Room coords (u,v in 0..1) project onto a diamond floor with two
    back walls. Everything in an iso place is positioned via posOf(). */
 var ISO_PLACES = { home: 1, mia: 1, leo: 1, market: 1, club: 1, arcade: 1, petshop: 1, bank: 1, garage: 1, downtown: 1, neighborhood: 1, park: 1, beach: 1 }; /* v2.15: EVERYTHING is iso */
-function isIso(place) { return !!ISO_PLACES[place || S.place]; }
+function isIso(place) { return !!ISO_PLACES[place || S.place] && !(typeof SCENES !== "undefined" && SCENES[place || S.place] && SCENES[place || S.place]._live); }
 
 /* ---- World engine (BugzVille Redesign): painted 2D scenes ----
    One SCENES entry per place as art lands. Coordinates normalized
@@ -1845,10 +1845,12 @@ function loadSceneManifest(place) {
   fetch("assets/scenes/" + place + "/scene.json").then(function (r) {
     return r.ok ? r.json() : null;
   }).then(function (m) {
-    if (m && m.place === place && m.walk && m.doors) SCENES[place] = m;
+    if (m && m.place === place && m.walk && m.doors) { m._live = true; SCENES[place] = m; if (S.place === place) document.body.classList.toggle("scene-mode", true); }
   }).catch(function () { /* placeholder manifest stands until art lands */ });
 }
-Object.keys(SCENES).forEach(loadSceneManifest);
+/* Every place converts the moment its scene.json lands (spec 3);
+   places without one keep current rendering. */
+PLACE_ORDER.concat(["mia", "leo"]).forEach(loadSceneManifest);
 var sceneImgs = {};
 function sceneOf(place) { return SCENES[place || S.place] || null; }
 function sceneScale(y) {
