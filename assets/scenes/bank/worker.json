@@ -1,0 +1,23 @@
+{
+  "sheet": "worker-sheet.png",
+  "frame": [
+    240,
+    320
+  ],
+  "anchor": "bottom-centre",
+  "frames": {
+    "idle": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      3
+    ]
+  },
+  "role": "Bank teller",
+  "note": "Art proposal; the engine reads no worker.json today. Counter piece pieces/teller-counter.png is anchored at (0.50, 0.88). The worker's y must stay below 0.88 so the worker is drawn first and the counter covers the legs.",
+  "x": 0.5,
+  "y": 0.805,
+  "face": "down"
+}

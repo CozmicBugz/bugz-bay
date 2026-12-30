@@ -1,0 +1,23 @@
+{
+  "sheet": "worker-sheet.png",
+  "frame": [
+    240,
+    320
+  ],
+  "anchor": "bottom-centre",
+  "frames": {
+    "idle": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      3
+    ]
+  },
+  "role": "Club DJ",
+  "note": "Art proposal; the engine reads no worker.json today. Depth order: the DJ (y 0.625) is drawn before the DJ booth piece pieces/dj-booth.png (anchor (0.50, 0.66)) and the speaker stacks (y 0.66), so the booth and decks cover the legs. The booth and decks were not repainted. The engine's disco ball at (0.502, 0.084) is clear: the top of the DJ's hair is about 290 px below the ball's centre on the 1080 px stage.",
+  "x": 0.5,
+  "y": 0.625,
+  "face": "down"
+}

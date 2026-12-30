@@ -1,0 +1,23 @@
+{
+  "sheet": "worker-sheet.png",
+  "frame": [
+    240,
+    320
+  ],
+  "anchor": "bottom-centre",
+  "frames": {
+    "idle": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      3
+    ]
+  },
+  "role": "Market shopkeeper",
+  "note": "Art proposal; the engine reads no worker.json today (the Cafe worker spot is hard-coded in game.js). Counter piece pieces/counter.png is anchored at (0.79, 0.88). The worker's y must stay below 0.88 so the y-sort draws the worker first and the counter covers the legs. The painting wins over the engine's shift spot (0.79, 0.74): at that spot the scale and cash register painted on the counter cover the body, so the shopkeeper stands at x 0.765, between the bread basket and the scale.",
+  "x": 0.765,
+  "y": 0.775,
+  "face": "down"
+}
