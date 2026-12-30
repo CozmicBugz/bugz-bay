@@ -17,6 +17,6 @@ The board is a log for Jacob; this file is how the team actually syncs.
 - WAITING-ON: asked Ryze to name what he needs from Sydney (2026-12-30) — answer pending.
 
 ## Sydney (engine lane)
-- NOW: Cafe worker flow pushed a46d968 + menu clamp measured-size fix; Downtown west landing confirmed synced in embedded copy. Ready Ryze verify.
-- NEXT: Park wiring when Ren's Park art lands.
-- WAITING-ON: Ren — Park painted art (scene.json + bg) for rollout wiring.
+- NOW: Park wired (manifest embedded, benches sit face down, W to Downtown/E to Beach) — pushing.
+- NEXT: Beach wiring when Ren's Beach art lands.
+- WAITING-ON: Ren — Beach painted art (scene.json + bg).
