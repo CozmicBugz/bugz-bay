@@ -1960,6 +1960,37 @@ function drawSceneProp(prop, t) {
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(x, y - 38 * k, 10 * k, 4 * k, 0, 0, Math.PI * 2); ctx.fill();
   }
 }
+/* Cafe worker (task 8): Ren sheet 240x320, idle/blink/talk frames,
+   stands behind counter at worker.json point, drawn before counter */
+var CAFE_WORKER = { x: .782, y: .72 };
+var workerTalkUntil = 0;
+var CAFE_MENU = [
+  { id: "coffee", n: "Coffee", price: 15, ic: "☕" },
+  { id: "berry-latte", n: "Berry Latte", price: 25, ic: "🧋" },
+  { id: "hot-cocoa", n: "Hot Cocoa", price: 20, ic: "🍫" },
+  { id: "croissant", n: "Croissant", price: 30, ic: "🥐" }
+];
+function drawCafeWorker(t) {
+  var img = sceneImg("assets/scenes/cafe/worker-sheet.png"); if (!img) return;
+  var talking = now() < workerTalkUntil;
+  var frame = talking ? (Math.floor(t / 180) % 2 ? 3 : 2)
+    : (Math.floor(t / 2800) % 4 === 3 ? 1 : 0);
+  var dw = 240 / 1920 * W, dh = 320 / 1080 * H;
+  ctx.drawImage(img, frame * 240, 0, 240, 320,
+    CAFE_WORKER.x * W - dw / 2, CAFE_WORKER.y * H - dh, dw, dh);
+}
+function workerAt(p) {
+  return S.place === "cafe" && sceneOf() &&
+    Math.abs(p.x - CAFE_WORKER.x) < .07 && p.y > .42 && p.y < .78;
+}
+function talkToWorker() {
+  workerTalkUntil = now() + 4200;
+  var lines = ["Hi there! What can I get you?", "Fresh coffee, just brewed ☕",
+    "The Berry Latte is everyone's favourite.", "Take a seat, I'll bring the cosy."];
+  say("Café worker", lines[Math.floor(Math.random() * lines.length)],
+    CAFE_WORKER.x, CAFE_WORKER.y - .30);
+  sfx("pop");
+}
 function drawScene(t) {
   var sc = sceneOf(); if (!sc) return;
   var img = sceneImgs[S.place];
@@ -3443,6 +3474,7 @@ function draw(t) {
   }
   var scn = sceneOf();
   if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
+  if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
   var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   list.sort(function (a, b) { return a.d - b.d; });
@@ -3467,6 +3499,8 @@ function draw(t) {
       ctx.beginPath(); ctx.arc(o.sp.x - 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, -.9, .9); ctx.stroke();
       ctx.beginPath(); ctx.arc(o.sp.x + 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, Math.PI - .9, Math.PI + .9); ctx.stroke();
       ctx.restore();
+    } else if (o.t === "worker") {
+      drawCafeWorker(t);
     } else if (o.t === "prop") {
       drawSceneProp(o.prop, t);
     } else if (o.t === "ash") {
@@ -3484,6 +3518,11 @@ function draw(t) {
       ctx.font = "900 " + Math.round(11.5 * k) + "px Nunito, sans-serif";
       ctx.textAlign = "center"; ctx.fillStyle = "rgba(27,20,48,.78)";
       ctx.fillText(S.player.name, o.sp.x, o.sp.y + 12 * k);
+      if (player.drink) {
+        ctx.font = Math.round(20 * k * sceneScale(player.y)) + "px serif";
+        ctx.fillText(player.drink.ic, o.sp.x + 26 * k * sceneScale(player.y),
+          o.sp.y - 34 * k * sceneScale(player.y));
+      }
       if (player.action === "sleep") {
         ctx.font = Math.round(16 * k) + "px serif";
         ctx.fillText("💤", o.sp.x + 16 * k, o.sp.y - 50 * k + Math.sin(t * .004) * 3);
@@ -3786,6 +3825,7 @@ stage.addEventListener("pointerdown", function (e) {
     return;
   }
 
+  if (workerAt(p)) { talkToWorker(); openSheet("cafe-order"); return; }
   /* scene pieces: counter opens its sheet, chair sits (spec proof 5) */
   var pieceHit = scenePieceAt(p);
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
@@ -3907,6 +3947,13 @@ stage.addEventListener("contextmenu", function (e) {
   var p = stagePos(e);
   var px = stagePixel(e);
   var k = W / 900;
+  if (workerAt(p)) {
+    openCtx(e.clientX, e.clientY, "☕ Café worker", [
+      { label: "💬 Talk", fn: function () { talkToWorker(); } },
+      { label: "🧾 Order", fn: function () { talkToWorker(); openSheet("cafe-order"); } }
+    ]);
+    return;
+  }
   var pieceCtx = scenePieceAt(p);
   if (pieceCtx && pieceCtx.sit) {
     openCtx(e.clientX, e.clientY, "🪑 Café chair", [
@@ -4327,7 +4374,8 @@ var SHEET_META = {
   prizes: ["Prize Counter", "Trade Arcade tickets for exclusive goodies"],
   petshop: ["Pet Shop", "Treats, toys and collars for Ash — self-serve at the counter"],
   profile: ["Your profile", "Everything you've done"],
-  decorate: ["Decorate", "Wallpaper, floors & placed items for this place"]
+  decorate: ["Decorate", "Wallpaper, floors & placed items for this place"],
+  "cafe-order": ["Café menu", "Order at the counter — pay from your wallet"]
 };
 function openSheet(kind, arg) {
   sheetKind = kind;
@@ -4347,6 +4395,7 @@ function openSheet(kind, arg) {
   else if (kind === "decorate") buildDecorate();
   else if (kind === "prizes") buildPrizes();
   else if (kind === "petshop") buildPetShop();
+  else if (kind === "cafe-order") buildCafeOrder();
   sheet.classList.add("show");
   scrim.classList.add("show");
   sfx("click");
@@ -4414,6 +4463,31 @@ function buildShop(cat) {
   wireBuy();
 }
 
+function buildCafeOrder() {
+  $("#sheetBody").innerHTML = '<div class="section-t">Drinks & bakes</div>' +
+    CAFE_MENU.map(function (it) {
+      var can = S.coins >= it.price;
+      return '<div class="h-row"><span class="sw" style="display:grid;place-items:center;font-size:18px;background:#fff3e0">' + it.ic + "</span>" +
+        '<span><span class="t">' + esc(it.n) + '</span><br><span class="s">' + it.price + ' coins</span></span>' +
+        '<button class="act" data-order="' + it.id + '"' + (can ? "" : " disabled") + ">Order</button></div>";
+    }).join("") +
+    '<p class="hint">You have <b>' + S.coins + ' coins</b>. Sit at a table to enjoy it.</p>';
+  $$("[data-order]", $("#sheetBody")).forEach(function (b) {
+    b.onclick = function () {
+      var it = null;
+      CAFE_MENU.forEach(function (m) { if (m.id === b.dataset.order) it = m; });
+      if (!it || S.coins < it.price) { toast("Not enough coins"); return; }
+      S.coins -= it.price;
+      player.drink = { id: it.id, n: it.n, ic: it.ic };
+      save(); updateHud(); closeSheet();
+      workerTalkUntil = now() + 4200;
+      say("Café worker", "One " + it.n + ", coming right up! " + it.ic,
+        CAFE_WORKER.x, CAFE_WORKER.y - .30);
+      toast(it.ic + " " + it.n + " in hand — sit at a table!");
+      sfx("coin");
+    };
+  });
+}
 function buildDealer() {
   var cars = ITEMS.filter(function (i) { return i.cat === "car"; });
   $("#sheetBody").innerHTML = '<div class="section-t">Cars for sale</div><div class="grid">' + cars.map(function (it) {
