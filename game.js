@@ -5409,3 +5409,32 @@ function netChat(text) {
 }
 setTimeout(netConnect, 1500);
 setInterval(netTick, 100);
+
+/* Gamepad (Xbox layout): additive, no pad = no change. */
+var padPrev = {};
+function padTick() {
+  var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+  var gp = null;
+  for (var i = 0; i < gps.length; i++) if (gps[i] && gps[i].connected) { gp = gps[i]; break; }
+  if (!gp) return;
+  var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, dz = .25;
+  heldDirs.left = ax < -dz || !!(gp.buttons[14] && gp.buttons[14].pressed);
+  heldDirs.right = ax > dz || !!(gp.buttons[15] && gp.buttons[15].pressed);
+  heldDirs.up = ay < -dz || !!(gp.buttons[12] && gp.buttons[12].pressed);
+  heldDirs.down = ay > dz || !!(gp.buttons[13] && gp.buttons[13].pressed);
+  function edge(idx) {
+    var down = !!(gp.buttons[idx] && gp.buttons[idx].pressed);
+    var was = !!padPrev[idx]; padPrev[idx] = down;
+    return down && !was;
+  }
+  if (edge(0)) { /* A: interact in front */
+    var fx = player.x + (player.face === "left" ? -.06 : player.face === "right" ? .06 : 0);
+    var fy = player.y + (player.face === "up" ? -.06 : player.face === "down" ? .06 : 0);
+    var pc = scenePieceAt({ x: fx, y: fy });
+    if (workerAt({ x: fx, y: fy })) { talkToWorker(); openSheet("cafe-order"); }
+    else if (pc && pc.interact === "shop") openSheet("shop");
+    else if (pc && pc.sit) { setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.sitFace = pc.sit.face || null; }
+  }
+  if (edge(1)) { closeCtx(); closeSheet(); } /* B: close */
+}
+setInterval(padTick, 50);
