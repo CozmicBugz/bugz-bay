@@ -1,0 +1,237 @@
+{
+ "note": "Wood & parchment UI set. All art is painted at 2x the on-screen size (draw at half the pixel size on a 1920x1080 stage). No lettering in any file: all text is CSS. slice = [left, top, right, bottom] in source pixels for border-image-slice (use 'fill'; border-image-width = slice / 2). Proposal for the CSS author; nothing here is wired into the game.",
+ "scale": 2,
+ "pieces": [
+  {
+   "file": "place-sign.png",
+   "w": 363,
+   "h": 202,
+   "screen_w": 181,
+   "screen_h": 101,
+   "use": "Hanging place sign. border-image 3-slice (left/right fixed, middle stretches). Place name is CSS text centred on the plank (lower 144 px of the image).",
+   "slice": [
+    112,
+    0,
+    108,
+    0
+   ]
+  },
+  {
+   "file": "plaque.png",
+   "w": 376,
+   "h": 128,
+   "screen_w": 188,
+   "screen_h": 64,
+   "use": "Decorate/Build plaque and sheet/menu title plank. 3-slice. Text + icon by CSS.",
+   "slice": [
+    70,
+    0,
+    70,
+    0
+   ]
+  },
+  {
+   "file": "chat-bar.png",
+   "w": 2051,
+   "h": 136,
+   "screen_w": 1025,
+   "screen_h": 68,
+   "use": "Slim chat bar body. 3-slice.",
+   "slice": [
+    76,
+    0,
+    76,
+    0
+   ]
+  },
+  {
+   "file": "chat-field.png",
+   "w": 383,
+   "h": 104,
+   "screen_w": 191,
+   "screen_h": 52,
+   "use": "Parchment text field inside the chat bar. 3-slice; input text by CSS.",
+   "slice": [
+    40,
+    0,
+    40,
+    0
+   ]
+  },
+  {
+   "file": "token.png",
+   "w": 128,
+   "h": 128,
+   "screen_w": 64,
+   "screen_h": 64,
+   "use": "Round button (camera, zoom, send) and, smaller, each icon well in the chat bar."
+  },
+  {
+   "file": "token-active.png",
+   "w": 128,
+   "h": 128,
+   "screen_w": 64,
+   "screen_h": 64,
+   "use": "Round button hover/pressed/on state."
+  },
+  {
+   "file": "sheet-frame.png",
+   "w": 198,
+   "h": 198,
+   "screen_w": 99,
+   "screen_h": 99,
+   "use": "Sheet/panel frame: wood border, parchment fill. border-image 9-slice with fill. Title plank = plaque.png laid over the top edge.",
+   "slice": [
+    66,
+    66,
+    66,
+    66
+   ]
+  },
+  {
+   "file": "menu-frame.png",
+   "w": 132,
+   "h": 132,
+   "screen_w": 66,
+   "screen_h": 66,
+   "use": "Right-click menu frame: thin wood border, parchment fill. 9-slice with fill. Title plank = plaque.png (small) over the top edge.",
+   "slice": [
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  {
+   "file": "row-hover.png",
+   "w": 333,
+   "h": 72,
+   "screen_w": 166,
+   "screen_h": 36,
+   "use": "Hover/selected row highlight in menus and lists. 3-slice.",
+   "slice": [
+    36,
+    0,
+    36,
+    0
+   ]
+  },
+  {
+   "file": "icons/pencil.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Decorate (#btnDecorate)"
+  },
+  {
+   "file": "icons/camera.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Photo (#btnPhoto, #slimPhoto)"
+  },
+  {
+   "file": "icons/magnifier.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Zoom (#btnZoom)"
+  },
+  {
+   "file": "icons/send.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: chat Send"
+  },
+  {
+   "file": "icons/gift.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: spare (in concept bar; no matching button today)"
+  },
+  {
+   "file": "icons/shirt.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Wardrobe (data-open=closet)"
+  },
+  {
+   "file": "icons/star.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Quests (data-open=quests)"
+  },
+  {
+   "file": "icons/picture.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: spare (in concept bar; no matching button today)"
+  },
+  {
+   "file": "icons/smiley.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: spare (in concept bar; no matching button today)"
+  },
+  {
+   "file": "icons/bag.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Shop (data-open=shop) - not in concept"
+  },
+  {
+   "file": "icons/map.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Map (data-open=map) - not in concept"
+  },
+  {
+   "file": "icons/gear.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Profile (data-open=profile) - not in concept"
+  },
+  {
+   "file": "icons/house.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: Build (#btnBuild) - not in concept"
+  },
+  {
+   "file": "icons/close.png",
+   "w": 96,
+   "h": 96,
+   "screen_w": 48,
+   "screen_h": 48,
+   "use": "Icon, draw at 28-36 px: sheet close (#sheetClose) - not in concept"
+  }
+ ],
+ "layout_hint": {
+  "place_sign": "top-left, 12px in",
+  "plaque+tokens": "top-right row, 8px gap, 64px tall",
+  "chat_bar": "bottom centre, 68px tall, six 50px wells (token.png) + field + 56px send token"
+ }
+}
