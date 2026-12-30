@@ -1,0 +1,23 @@
+{
+  "sheet": "worker-sheet.png",
+  "frame": [
+    240,
+    320
+  ],
+  "anchor": "bottom-centre",
+  "frames": {
+    "idle": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      3
+    ]
+  },
+  "role": "Prize counter attendant",
+  "note": "Art proposal; the engine reads no worker.json today. Counter piece pieces/prize-counter.png is anchored at (0.90, 0.785) and stands against the back wall, so there is no painted floor behind it: the stand point y 0.70 is above the walk area top (0.715) and is a draw position only, never a walk target. y must stay below 0.785 so the worker is drawn first. The attendant's head overlaps the prize shelf painted on the wall. The 240 px frame spans x 0.8375 to 0.9625, inside the stage.",
+  "x": 0.9,
+  "y": 0.7,
+  "face": "down"
+}

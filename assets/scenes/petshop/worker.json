@@ -1,0 +1,23 @@
+{
+  "sheet": "worker-sheet.png",
+  "frame": [
+    240,
+    320
+  ],
+  "anchor": "bottom-centre",
+  "frames": {
+    "idle": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      3
+    ]
+  },
+  "role": "Pet Shop keeper",
+  "note": "Art proposal; the engine reads no worker.json today. Counter piece pieces/shop-counter.png is anchored at (0.52, 0.90). The worker's y must stay below 0.90 so the worker is drawn first and the counter covers the legs. The painting wins: the treat jar painted at the counter's centre would cover the face at x 0.52, so the keeper stands left of the jar at x 0.475.",
+  "x": 0.475,
+  "y": 0.825,
+  "face": "down"
+}
