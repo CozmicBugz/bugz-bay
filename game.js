@@ -722,7 +722,10 @@ function openCtx(clientX, clientY, title, items) {
   ctxEl.innerHTML = html;
   wrap.appendChild(ctxEl);
   var x = clientX - wr.left, y = clientY - wr.top;
-  x = Math.min(x, wr.width - 190); y = Math.min(y, wr.height - 40 - items.length * 38);
+  /* clamp by measured size: wrapped long labels are taller than the
+     old 38px-per-item estimate and overflowed the bottom corner */
+  x = Math.min(x, wr.width - ctxEl.offsetWidth - 4);
+  y = Math.min(y, wr.height - ctxEl.offsetHeight - 4);
   ctxEl.style.left = Math.max(4, x) + "px";
   ctxEl.style.top = Math.max(4, y) + "px";
   items.forEach(function (it, i) {
@@ -1843,8 +1846,9 @@ var SCENES = {
       { file: "../pieces-shared/plant.png", x: .065, y: .775, footprint: [.041,.74,.049,.035] }
     ]
   },
-  downtown: {"place": "downtown", "bg": "bg.png", "walk": [[0.0, 0.725], [0.065, 0.715], [0.065, 0.672], [0.119, 0.672], [0.119, 0.645], [0.171, 0.645], [0.171, 0.672], [0.282, 0.672], [0.282, 0.645], [0.334, 0.645], [0.334, 0.672], [0.441, 0.672], [0.441, 0.645], [0.493, 0.645], [0.493, 0.672], [0.602, 0.672], [0.602, 0.645], [0.654, 0.645], [0.654, 0.672], [0.726, 0.672], [0.726, 0.645], [0.778, 0.645], [0.778, 0.672], [0.921, 0.672], [0.921, 0.645], [0.955, 0.645], [0.955, 0.672], [0.955, 0.71], [1.0, 0.72], [1.0, 0.9], [0.1, 0.9], [0.0, 0.83]], "spawn": {"x": 0.5, "y": 0.79, "face": "down"}, "doors": [{"id": "downtown-cafe", "zone": [0.119, 0.645, 0.052, 0.02], "target": "cafe", "label": "To Caf\u00e9"}, {"id": "downtown-market", "zone": [0.282, 0.645, 0.052, 0.02], "target": "market", "label": "To Market"}, {"id": "downtown-petshop", "zone": [0.441, 0.645, 0.052, 0.02], "target": "petshop", "label": "To Pet Shop"}, {"id": "downtown-arcade", "zone": [0.602, 0.645, 0.052, 0.02], "target": "arcade", "label": "To Arcade"}, {"id": "downtown-bank", "zone": [0.726, 0.645, 0.052, 0.02], "target": "bank", "label": "To Bank"}, {"id": "downtown-club", "zone": [0.921, 0.645, 0.034, 0.02], "target": "club", "label": "To Club"}, {"id": "downtown-west", "zone": [0.0, 0.725, 0.012, 0.105], "target": "neighborhood", "label": "To Neighborhood"}, {"id": "downtown-east", "zone": [0.988, 0.72, 0.012, 0.18], "target": "park", "label": "To Park"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.228, "y": 0.73, "footprint": [0.215, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.388, "y": 0.73, "footprint": [0.375, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.69, "y": 0.73, "footprint": [0.677, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.85, "y": 0.73, "footprint": [0.837, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.547, "y": 0.89, "footprint": [0.514, 0.84, 0.067, 0.05]}]},
-  neighborhood: {"place": "neighborhood", "bg": "bg.png", "walk": [[0.02, 0.705], [0.06, 0.7], [0.06, 0.678], [0.077, 0.678], [0.077, 0.656], [0.177, 0.656], [0.177, 0.678], [0.285, 0.678], [0.285, 0.656], [0.337, 0.656], [0.337, 0.678], [0.524, 0.678], [0.524, 0.656], [0.576, 0.656], [0.576, 0.678], [0.776, 0.678], [0.776, 0.656], [0.828, 0.656], [0.828, 0.678], [0.955, 0.678], [0.965, 0.7], [1.0, 0.705], [1.0, 0.9], [0.1, 0.9], [0.02, 0.84]], "spawn": {"x": 0.311, "y": 0.73, "face": "down"}, "doors": [{"id": "neighborhood-garage", "zone": [0.077, 0.656, 0.1, 0.02], "target": "garage", "label": "To Garage"}, {"id": "neighborhood-home", "zone": [0.285, 0.656, 0.052, 0.02], "target": "home", "label": "To My Home"}, {"id": "neighborhood-mia", "zone": [0.524, 0.656, 0.052, 0.02], "target": "mia", "label": "To Mia's House"}, {"id": "neighborhood-leo", "zone": [0.776, 0.656, 0.052, 0.02], "target": "leo", "label": "To Leo's House"}, {"id": "neighborhood-east", "zone": [0.988, 0.705, 0.012, 0.195], "target": "downtown", "spawn": {"x": 0.06, "y": 0.78, "face": "right"}, "label": "To Downtown"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.215, "y": 0.725, "footprint": [0.202, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.905, "y": 0.725, "footprint": [0.892, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.05, "y": 0.85, "footprint": [0.017, 0.8, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.43, "y": 0.89, "footprint": [0.396, 0.84, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.675, "y": 0.89, "footprint": [0.642, 0.84, 0.067, 0.05]}]}
+  downtown: {"place": "downtown", "bg": "bg.png", "walk": [[0.0, 0.725], [0.065, 0.715], [0.065, 0.672], [0.119, 0.672], [0.119, 0.645], [0.171, 0.645], [0.171, 0.672], [0.282, 0.672], [0.282, 0.645], [0.334, 0.645], [0.334, 0.672], [0.441, 0.672], [0.441, 0.645], [0.493, 0.645], [0.493, 0.672], [0.602, 0.672], [0.602, 0.645], [0.654, 0.645], [0.654, 0.672], [0.726, 0.672], [0.726, 0.645], [0.778, 0.645], [0.778, 0.672], [0.921, 0.672], [0.921, 0.645], [0.955, 0.645], [0.955, 0.672], [0.955, 0.71], [1.0, 0.72], [1.0, 0.9], [0.1, 0.9], [0.0, 0.83]], "spawn": {"x": 0.5, "y": 0.79, "face": "down"}, "doors": [{"id": "downtown-cafe", "zone": [0.119, 0.645, 0.052, 0.02], "target": "cafe", "label": "To Caf\u00e9"}, {"id": "downtown-market", "zone": [0.282, 0.645, 0.052, 0.02], "target": "market", "label": "To Market"}, {"id": "downtown-petshop", "zone": [0.441, 0.645, 0.052, 0.02], "target": "petshop", "label": "To Pet Shop"}, {"id": "downtown-arcade", "zone": [0.602, 0.645, 0.052, 0.02], "target": "arcade", "label": "To Arcade"}, {"id": "downtown-bank", "zone": [0.726, 0.645, 0.052, 0.02], "target": "bank", "label": "To Bank"}, {"id": "downtown-club", "zone": [0.921, 0.645, 0.034, 0.02], "target": "club", "label": "To Club"}, {"id": "downtown-west", "zone": [0.0, 0.725, 0.012, 0.105], "target": "neighborhood", "label": "To Neighborhood", "spawn": {"x": 0.94, "y": 0.8, "face": "left"}}, {"id": "downtown-east", "zone": [0.988, 0.72, 0.012, 0.18], "target": "park", "label": "To Park"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.228, "y": 0.73, "footprint": [0.215, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.388, "y": 0.73, "footprint": [0.375, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.69, "y": 0.73, "footprint": [0.677, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.85, "y": 0.73, "footprint": [0.837, 0.71, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.547, "y": 0.89, "footprint": [0.514, 0.84, 0.067, 0.05]}]},
+  neighborhood: {"place": "neighborhood", "bg": "bg.png", "walk": [[0.02, 0.705], [0.06, 0.7], [0.06, 0.678], [0.077, 0.678], [0.077, 0.656], [0.177, 0.656], [0.177, 0.678], [0.285, 0.678], [0.285, 0.656], [0.337, 0.656], [0.337, 0.678], [0.524, 0.678], [0.524, 0.656], [0.576, 0.656], [0.576, 0.678], [0.776, 0.678], [0.776, 0.656], [0.828, 0.656], [0.828, 0.678], [0.955, 0.678], [0.965, 0.7], [1.0, 0.705], [1.0, 0.9], [0.1, 0.9], [0.02, 0.84]], "spawn": {"x": 0.311, "y": 0.73, "face": "down"}, "doors": [{"id": "neighborhood-garage", "zone": [0.077, 0.656, 0.1, 0.02], "target": "garage", "label": "To Garage"}, {"id": "neighborhood-home", "zone": [0.285, 0.656, 0.052, 0.02], "target": "home", "label": "To My Home"}, {"id": "neighborhood-mia", "zone": [0.524, 0.656, 0.052, 0.02], "target": "mia", "label": "To Mia's House"}, {"id": "neighborhood-leo", "zone": [0.776, 0.656, 0.052, 0.02], "target": "leo", "label": "To Leo's House"}, {"id": "neighborhood-east", "zone": [0.988, 0.705, 0.012, 0.195], "target": "downtown", "spawn": {"x": 0.06, "y": 0.78, "face": "right"}, "label": "To Downtown"}], "pieces": [{"file": "../pieces-shared/street-lamp.png", "x": 0.215, "y": 0.725, "footprint": [0.202, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.905, "y": 0.725, "footprint": [0.892, 0.705, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.05, "y": 0.85, "footprint": [0.017, 0.8, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.43, "y": 0.89, "footprint": [0.396, 0.84, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.675, "y": 0.89, "footprint": [0.642, 0.84, 0.067, 0.05]}]},
+  park: {"place": "park", "bg": "bg.png", "walk": [[0.0, 0.56], [0.09, 0.5], [0.17, 0.46], [0.465, 0.455], [0.556, 0.455], [0.513, 0.483], [0.482, 0.518], [0.465, 0.558], [0.463, 0.599], [0.476, 0.64], [0.502, 0.677], [0.541, 0.707], [0.59, 0.729], [0.645, 0.742], [0.703, 0.743], [0.759, 0.734], [0.81, 0.715], [0.853, 0.687], [0.884, 0.652], [0.901, 0.612], [0.903, 0.571], [0.89, 0.53], [0.864, 0.493], [0.825, 0.463], [0.81, 0.455], [0.9, 0.455], [1.0, 0.47], [1.0, 0.955], [0.0, 0.955]], "spawn": {"x": 0.405, "y": 0.9, "face": "down"}, "doors": [{"id": "park-west", "zone": [0.0, 0.865, 0.012, 0.09], "target": "downtown", "spawn": {"x": 0.94, "y": 0.81, "face": "left"}, "label": "To Downtown"}, {"id": "park-east", "zone": [0.988, 0.865, 0.012, 0.09], "target": "beach", "label": "To Beach"}], "pieces": [{"file": "../pieces-shared/park-bench.png", "x": 0.3, "y": 0.72, "footprint": [0.228, 0.685, 0.143, 0.035], "sit": {"x": 0.308, "y": 0.725, "face": "down"}}, {"file": "../pieces-shared/park-bench.png", "x": 0.895, "y": 0.8, "footprint": [0.824, 0.765, 0.143, 0.035], "sit": {"x": 0.903, "y": 0.805, "face": "down"}}, {"file": "../pieces-shared/park-sign.png", "x": 0.135, "y": 0.86, "footprint": [0.12, 0.84, 0.03, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.36, "y": 0.49, "footprint": [0.347, 0.47, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.46, "y": 0.865, "footprint": [0.447, 0.845, 0.026, 0.02]}, {"file": "../pieces-shared/street-lamp.png", "x": 0.6, "y": 0.865, "footprint": [0.587, 0.845, 0.026, 0.02]}, {"file": "../pieces-shared/town-tree.png", "x": 0.06, "y": 0.63, "footprint": [0.026, 0.58, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.25, "y": 0.53, "footprint": [0.216, 0.48, 0.067, 0.05]}, {"file": "../pieces-shared/town-tree.png", "x": 0.955, "y": 0.6, "footprint": [0.921, 0.55, 0.067, 0.05]}]}
 };
 function loadSceneManifest(place) {
   if (!window.fetch) return;
@@ -1885,6 +1889,10 @@ function clampToWalk(sc, x, y) {
   return best;
 }
 function sceneBlocked(x, y) {
+  if (S.place === "park") {
+    var pdx = (x - .683) / .19, pdy = (y - .588) / .135;
+    if (pdx * pdx + pdy * pdy < 1) return true;
+  }
   var sc = sceneOf(); if (!sc || !sc.pieces) return false;
   for (var i = 0; i < sc.pieces.length; i++) {
     var f = sc.pieces[i].footprint; if (!f) continue;
@@ -1959,6 +1967,37 @@ function drawSceneProp(prop, t) {
     ctx.fillStyle = "#a9714b"; ctx.beginPath(); ctx.ellipse(x, y - 34 * k, w / 2, 15 * k, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(x, y - 38 * k, 10 * k, 4 * k, 0, 0, Math.PI * 2); ctx.fill();
   }
+}
+/* Cafe worker (task 8): Ren sheet 240x320, idle/blink/talk frames,
+   stands behind counter at worker.json point, drawn before counter */
+var CAFE_WORKER = { x: .782, y: .72 };
+var workerTalkUntil = 0;
+var CAFE_MENU = [
+  { id: "coffee", n: "Coffee", price: 15, ic: "☕" },
+  { id: "berry-latte", n: "Berry Latte", price: 25, ic: "🧋" },
+  { id: "hot-cocoa", n: "Hot Cocoa", price: 20, ic: "🍫" },
+  { id: "croissant", n: "Croissant", price: 30, ic: "🥐" }
+];
+function drawCafeWorker(t) {
+  var img = sceneImg("assets/scenes/cafe/worker-sheet.png"); if (!img) return;
+  var talking = now() < workerTalkUntil;
+  var frame = talking ? (Math.floor(t / 180) % 2 ? 3 : 2)
+    : (Math.floor(t / 2800) % 4 === 3 ? 1 : 0);
+  var dw = 240 / 1920 * W, dh = 320 / 1080 * H;
+  ctx.drawImage(img, frame * 240, 0, 240, 320,
+    CAFE_WORKER.x * W - dw / 2, CAFE_WORKER.y * H - dh, dw, dh);
+}
+function workerAt(p) {
+  return S.place === "cafe" && sceneOf() &&
+    Math.abs(p.x - CAFE_WORKER.x) < .07 && p.y > .42 && p.y < .78;
+}
+function talkToWorker() {
+  workerTalkUntil = now() + 4200;
+  var lines = ["Hi there! What can I get you?", "Fresh coffee, just brewed ☕",
+    "The Berry Latte is everyone's favourite.", "Take a seat, I'll bring the cosy."];
+  say("Café worker", lines[Math.floor(Math.random() * lines.length)],
+    CAFE_WORKER.x, CAFE_WORKER.y - .30);
+  sfx("pop");
 }
 function drawScene(t) {
   var sc = sceneOf(); if (!sc) return;
@@ -2546,6 +2585,7 @@ var SCENERY = [
   { place: "neighborhood", x: .245, y: .335, kind: "sign", name: "Wooden Sign", text: "🪧 A blank sign. It says nothing, proudly." }
 ];
 function sceneryAt(p) {
+  if (sceneOf()) return null; /* painted pieces replace old scenery */
   var best = null, bd = .06;
   for (var i = 0; i < SCENERY.length; i++) {
     var sc = SCENERY[i]; if (sc.place !== S.place) continue;
@@ -2556,7 +2596,7 @@ function sceneryAt(p) {
 }
 function waterAt(p) {
   if (S.place === "park") {
-    var dx = (p.x - .68) / .20, dy = (p.y - .55) / .20;
+    var dx = (p.x - .683) / .157, dy = (p.y - .588) / .11; /* painted pond ellipse */
     if (dx * dx + dy * dy < 1) return "pond";
   }
   if (S.place === "beach" && p.y < .30) return "sea";
@@ -2571,8 +2611,7 @@ function sitScenery(sc) {
 function splashAt(kind, p) {
   var ex, ey;
   if (kind === "pond") {
-    var dx = player.x - .68, dy = player.y - .55, d = Math.hypot(dx, dy) || 1;
-    ex = .68 + dx / d * .215; ey = .55 + dy / d * .215;
+    ex = clamp(player.x, .55, .82); ey = .723; /* south rim of painted pond */
   } else { ex = clamp(player.x, .06, .94); ey = .335; }
   setPlayerTarget(ex, ey);
   pendingSplash = { x: ex, y: ey };
@@ -3443,6 +3482,7 @@ function draw(t) {
   }
   var scn = sceneOf();
   if (scn && scn.pieces) scn.pieces.forEach(function (prop) { list.push({ t: "prop", d: prop.y, prop: prop }); });
+  if (S.place === "cafe" && scn) list.push({ t: "worker", d: CAFE_WORKER.y });
   var asp = posOf(ash); list.push({ t: "ash", d: asp.d, sp: asp });
   var psp = posOf(player); list.push({ t: "player", d: psp.d, sp: psp });
   list.sort(function (a, b) { return a.d - b.d; });
@@ -3467,6 +3507,8 @@ function draw(t) {
       ctx.beginPath(); ctx.arc(o.sp.x - 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, -.9, .9); ctx.stroke();
       ctx.beginPath(); ctx.arc(o.sp.x + 3 * k, o.sp.y - 5 * k - bLift, 4.2 * k, Math.PI - .9, Math.PI + .9); ctx.stroke();
       ctx.restore();
+    } else if (o.t === "worker") {
+      drawCafeWorker(t);
     } else if (o.t === "prop") {
       drawSceneProp(o.prop, t);
     } else if (o.t === "ash") {
@@ -3484,6 +3526,11 @@ function draw(t) {
       ctx.font = "900 " + Math.round(11.5 * k) + "px Nunito, sans-serif";
       ctx.textAlign = "center"; ctx.fillStyle = "rgba(27,20,48,.78)";
       ctx.fillText(S.player.name, o.sp.x, o.sp.y + 12 * k);
+      if (player.drink) {
+        ctx.font = Math.round(20 * k * sceneScale(player.y)) + "px serif";
+        ctx.fillText(player.drink.ic, o.sp.x + 26 * k * sceneScale(player.y),
+          o.sp.y - 34 * k * sceneScale(player.y));
+      }
       if (player.action === "sleep") {
         ctx.font = Math.round(16 * k) + "px serif";
         ctx.fillText("💤", o.sp.x + 16 * k, o.sp.y - 50 * k + Math.sin(t * .004) * 3);
@@ -3786,6 +3833,7 @@ stage.addEventListener("pointerdown", function (e) {
     return;
   }
 
+  if (workerAt(p)) { talkToWorker(); openSheet("cafe-order"); return; }
   /* scene pieces: counter opens its sheet, chair sits (spec proof 5) */
   var pieceHit = scenePieceAt(p);
   if (pieceHit && pieceHit.interact === "shop") { openSheet("shop"); return; }
@@ -3907,9 +3955,16 @@ stage.addEventListener("contextmenu", function (e) {
   var p = stagePos(e);
   var px = stagePixel(e);
   var k = W / 900;
+  if (workerAt(p)) {
+    openCtx(e.clientX, e.clientY, "☕ Café worker", [
+      { label: "💬 Talk", fn: function () { talkToWorker(); } },
+      { label: "🧾 Order", fn: function () { talkToWorker(); openSheet("cafe-order"); } }
+    ]);
+    return;
+  }
   var pieceCtx = scenePieceAt(p);
   if (pieceCtx && pieceCtx.sit) {
-    openCtx(e.clientX, e.clientY, "🪑 Café chair", [
+    openCtx(e.clientX, e.clientY, /bench/.test(pieceCtx.file || "") ? "🪑 Park bench" : "🪑 Café chair", [
       { label: "🪑 Sit", fn: (function (pc) { return function () {
         setPlayerTarget(pc.sit.x, pc.sit.y); player.action = "sit"; player.actionT = 0;
         player.sitFace = pc.sit.face || null; sfx("pop");
@@ -4327,7 +4382,8 @@ var SHEET_META = {
   prizes: ["Prize Counter", "Trade Arcade tickets for exclusive goodies"],
   petshop: ["Pet Shop", "Treats, toys and collars for Ash — self-serve at the counter"],
   profile: ["Your profile", "Everything you've done"],
-  decorate: ["Decorate", "Wallpaper, floors & placed items for this place"]
+  decorate: ["Decorate", "Wallpaper, floors & placed items for this place"],
+  "cafe-order": ["Café menu", "Order at the counter — pay from your wallet"]
 };
 function openSheet(kind, arg) {
   sheetKind = kind;
@@ -4347,6 +4403,7 @@ function openSheet(kind, arg) {
   else if (kind === "decorate") buildDecorate();
   else if (kind === "prizes") buildPrizes();
   else if (kind === "petshop") buildPetShop();
+  else if (kind === "cafe-order") buildCafeOrder();
   sheet.classList.add("show");
   scrim.classList.add("show");
   sfx("click");
@@ -4414,6 +4471,31 @@ function buildShop(cat) {
   wireBuy();
 }
 
+function buildCafeOrder() {
+  $("#sheetBody").innerHTML = '<div class="section-t">Drinks & bakes</div>' +
+    CAFE_MENU.map(function (it) {
+      var can = S.coins >= it.price;
+      return '<div class="h-row"><span class="sw" style="display:grid;place-items:center;font-size:18px;background:#fff3e0">' + it.ic + "</span>" +
+        '<span><span class="t">' + esc(it.n) + '</span><br><span class="s">' + it.price + ' coins</span></span>' +
+        '<button class="act" data-order="' + it.id + '"' + (can ? "" : " disabled") + ">Order</button></div>";
+    }).join("") +
+    '<p class="hint">You have <b>' + S.coins + ' coins</b>. Sit at a table to enjoy it.</p>';
+  $$("[data-order]", $("#sheetBody")).forEach(function (b) {
+    b.onclick = function () {
+      var it = null;
+      CAFE_MENU.forEach(function (m) { if (m.id === b.dataset.order) it = m; });
+      if (!it || S.coins < it.price) { toast("Not enough coins"); return; }
+      S.coins -= it.price;
+      player.drink = { id: it.id, n: it.n, ic: it.ic };
+      save(); updateHud(); closeSheet();
+      workerTalkUntil = now() + 4200;
+      say("Café worker", "One " + it.n + ", coming right up! " + it.ic,
+        CAFE_WORKER.x, CAFE_WORKER.y - .30);
+      toast(it.ic + " " + it.n + " in hand — sit at a table!");
+      sfx("coin");
+    };
+  });
+}
 function buildDealer() {
   var cars = ITEMS.filter(function (i) { return i.cat === "car"; });
   $("#sheetBody").innerHTML = '<div class="section-t">Cars for sale</div><div class="grid">' + cars.map(function (it) {

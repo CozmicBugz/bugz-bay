@@ -290,3 +290,34 @@ body.scene-mode .chat-in{display:flex;gap:6px;align-items:center;padding:0;borde
 body.scene-mode .chat-in input{height:38px}
 body.scene-mode .chat-in>button{width:38px;height:38px;border-radius:50%}
 body.scene-mode .chat-in input{flex:1}
+
+/* Painted right-click menus (BugzVille Redesign, Ren): a warm paper card
+   with a wood title plank, the same family as the painted scenes and the
+   concept chat bar. Look only: markup, classes, positioning and behaviour
+   are unchanged. Scoped to scene-mode so places that are not painted yet
+   keep the old menu. Sizes stay inside the clamp openCtx() uses
+   (190px wide, 40px + 38px per entry), so a menu opened at the edge
+   of the stage still lands fully inside it. */
+body.scene-mode .ctxmenu{
+  padding:4px;border-radius:16px;color:#4a2e1c;
+  background:
+    radial-gradient(130% 90% at 18% 0%,rgba(255,255,255,.60),rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#fff6e3 0%,#fbe8c6 100%);
+  border:2px solid #8a5a34;
+  box-shadow:0 2px 0 #6b4226,0 12px 26px rgba(74,44,20,.38),inset 0 0 0 1.5px rgba(255,255,255,.55)}
+body.scene-mode .ctxmenu .ctx-head{
+  font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.2px;color:#fff3da;
+  margin:0 0 2px;padding:4px 10px;border-radius:11px 11px 7px 7px;
+  background:
+    repeating-linear-gradient(92deg,rgba(74,44,20,0) 0 21px,rgba(74,44,20,.12) 21px 22px),
+    linear-gradient(180deg,#c98b50 0%,#a8683a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,200,.55),inset 0 -2px 0 rgba(74,44,20,.26);
+  text-shadow:0 1px 0 rgba(74,44,20,.55)}
+body.scene-mode .ctxmenu button{
+  border-radius:10px;font-weight:800;color:#4a2e1c;
+  background-image:linear-gradient(90deg,rgba(138,90,52,0),rgba(138,90,52,.20) 12%,rgba(138,90,52,.20) 88%,rgba(138,90,52,0));
+  background-size:100% 1px;background-repeat:no-repeat;background-position:0 0}
+body.scene-mode .ctxmenu .ctx-head + button,body.scene-mode .ctxmenu button:first-child{background-image:none}
+body.scene-mode .ctxmenu button:hover{background:#ffd98c;box-shadow:inset 0 0 0 1.5px #dba04a,inset 0 -2px 0 rgba(160,104,44,.22)}
+body.scene-mode .ctxmenu button:active{background:#f7c668}
+body.scene-mode .ctxmenu button:focus-visible{outline:3px solid #d9822b;outline-offset:1px;border-radius:10px}
