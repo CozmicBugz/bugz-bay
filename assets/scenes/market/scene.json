@@ -1,0 +1,92 @@
+{
+  "place": "market",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.69
+    ],
+    [
+      0.98,
+      0.69
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.175,
+    "y": 0.78,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "market-door",
+      "zone": [
+        0.125,
+        0.69,
+        0.1,
+        0.035
+      ],
+      "target": "downtown",
+      "spawn": {
+        "x": 0.308,
+        "y": 0.7,
+        "face": "down"
+      },
+      "label": "To Downtown"
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/produce-stand.png",
+      "x": 0.42,
+      "y": 0.775,
+      "footprint": [
+        0.367,
+        0.725,
+        0.106,
+        0.05
+      ]
+    },
+    {
+      "file": "pieces/barrel-basket.png",
+      "x": 0.6,
+      "y": 0.765,
+      "footprint": [
+        0.532,
+        0.725,
+        0.136,
+        0.04
+      ]
+    },
+    {
+      "file": "../pieces-shared/plant.png",
+      "x": 0.945,
+      "y": 0.75,
+      "footprint": [
+        0.921,
+        0.715,
+        0.049,
+        0.035
+      ]
+    },
+    {
+      "file": "pieces/counter.png",
+      "x": 0.79,
+      "y": 0.88,
+      "footprint": [
+        0.695,
+        0.76,
+        0.189,
+        0.12
+      ],
+      "interact": "shop"
+    }
+  ]
+}

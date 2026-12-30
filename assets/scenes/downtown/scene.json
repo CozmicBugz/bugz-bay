@@ -157,7 +157,12 @@
         0.02
       ],
       "target": "market",
-      "label": "To Market"
+      "label": "To Market",
+      "spawn": {
+        "x": 0.175,
+        "y": 0.78,
+        "face": "down"
+      }
     },
     {
       "id": "downtown-petshop",
