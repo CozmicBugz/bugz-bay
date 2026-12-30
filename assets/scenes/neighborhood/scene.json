@@ -134,7 +134,12 @@
         0.02
       ],
       "target": "home",
-      "label": "To My Home"
+      "label": "To My Home",
+      "spawn": {
+        "x": 0.15,
+        "y": 0.86,
+        "face": "down"
+      }
     },
     {
       "id": "neighborhood-mia",
