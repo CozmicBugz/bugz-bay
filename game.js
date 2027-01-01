@@ -5270,6 +5270,7 @@ $("#startBtn").onclick = function () {
   S.outfit = draft.style;
   S.started = true;
   save();
+  if (typeof netConnect === "function") netConnect();
   $("#creator").classList.add("hide");
   startGame();
 };
@@ -5471,16 +5472,19 @@ function netConnect() {
       var hello = { t: "hello", v: 1, name: S.player.name,
         look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory },
         place: S.place, x: player.x, y: player.y, face: player.face };
-      if (savedChar && savedChar.id && savedChar.token) { hello.charId = savedChar.id; hello.token = savedChar.token; }
+      if (savedChar && savedChar.id && savedChar.token) { hello.char = { id: savedChar.id, token: savedChar.token }; }
       else hello.create = { name: S.player.name, look: hello.look };
       ws.send(JSON.stringify(hello));
     };
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-      if (m.t === "welcome") { NET.id = m.id; if (m.character && m.token) { try { localStorage.setItem("bugzbay-char", JSON.stringify({ id: m.character.id, token: m.token })); } catch (e) {} NET.character = m.character; } (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
+      if (m.t === "welcome") { NET.id = m.id; if (m.char) { NET.character = m.char; if (m.token) { try { localStorage.setItem("bugzbay-char", JSON.stringify({ id: m.char.charId, token: m.token })); } catch (e) {} } } (m.players || []).forEach(function (pl) { NET.players[pl.id] = pl; }); }
       else if (m.t === "join") NET.players[m.player.id] = m.player;
       else if (m.t === "state") (m.players || []).forEach(function (pl) { Object.assign(NET.players[pl.id] || (NET.players[pl.id] = {}), pl); });
       else if (m.t === "leave") delete NET.players[m.id];
+      else if (m.t === "look" && NET.players[m.id]) NET.players[m.id].look = m.look;
+      else if (m.t === "ok" && m.char) NET.character = m.char;
+      else if (m.t === "no") { /* rejected update: keep server look */ }
       else if (m.t === "chat" && NET.players[m.id]) say(NET.players[m.id].name || "Bug", m.text, NET.players[m.id].x, NET.players[m.id].y - .12);
     };
     ws.onclose = function () { NET.ws = null; NET.players = {}; };
@@ -5499,7 +5503,7 @@ function netCharUpdate() {
   if (!NET.ws || NET.ws.readyState !== 1 || !NET.character) return;
   var key = JSON.stringify([S.player.skin, S.player.hair, S.player.shirt, S.player.hairStyle, S.outfit, S.player.accessory]);
   if (key === netLastLook) return; netLastLook = key;
-  NET.ws.send(JSON.stringify({ t: "char_update", id: netReqId++,
+  NET.ws.send(JSON.stringify({ t: "char_update", rid: netReqId++,
     look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory } }));
 }
 function netChat(text) {
@@ -5576,6 +5580,7 @@ setInterval(padTick, 50);
   btn("Single Player", [.0635,.3565,.225,.0889], .176, .4009, function () { d.remove(); var mp=document.querySelector("#menuPlay"); if(mp) mp.click(); });
   btn("Multiplayer", [.0599,.4981,.225,.0889], .1724, .5426, function () {
     try { localStorage.setItem("bugzbay-online", "1"); } catch (e) {}
+    if (!S.started) { d.remove(); var mp0=document.querySelector("#menuPlay"); if(mp0) mp0.click(); return; }
     label("Connecting…", .5, .9, 20);
     netConnect();
     setTimeout(function () {
