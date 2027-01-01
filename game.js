@@ -251,7 +251,7 @@ function load() {
   } catch (e) { return false; }
 }
 var saveTimer = 0;
-function save() {
+function save() { if (typeof netCharUpdate === "function") netCharUpdate();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(function () {
     try {
@@ -5490,6 +5490,15 @@ function netTick() {
   var t = now(); if (t - NET.lastSend < 100) return;
   NET.lastSend = t;
   NET.ws.send(JSON.stringify({ t: "move", x: player.x, y: player.y, face: player.face, action: player.action || null, place: S.place }));
+}
+var netReqId = 1;
+var netLastLook = "";
+function netCharUpdate() {
+  if (!NET.ws || NET.ws.readyState !== 1 || !NET.character) return;
+  var key = JSON.stringify([S.player.skin, S.player.hair, S.player.shirt, S.player.hairStyle, S.outfit, S.player.accessory]);
+  if (key === netLastLook) return; netLastLook = key;
+  NET.ws.send(JSON.stringify({ t: "char_update", id: netReqId++,
+    look: { skin: S.player.skin, hair: S.player.hair, shirt: S.player.shirt, hairStyle: S.player.hairStyle, outfit: S.outfit, accessory: S.player.accessory } }));
 }
 function netChat(text) {
   if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify({ t: "chat", text: text }));
