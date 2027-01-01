@@ -1,0 +1,88 @@
+{
+  "place": "home-yard",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.76
+    ],
+    [
+      0.98,
+      0.76
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.15,
+    "y": 0.86,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "yard-door",
+      "zone": [
+        0.1,
+        0.76,
+        0.1,
+        0.035
+      ],
+      "target": "home",
+      "label": "To My Home",
+      "spawn": {
+        "x": 0.7,
+        "y": 0.84,
+        "face": "down"
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/apple-tree.png",
+      "x": 0.45,
+      "y": 0.79,
+      "footprint": [
+        0.42,
+        0.76,
+        0.06,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/flower-patch.png",
+      "x": 0.665,
+      "y": 0.79,
+      "footprint": [
+        0.605,
+        0.76,
+        0.12,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/picnic-table.png",
+      "x": 0.84,
+      "y": 0.9,
+      "footprint": [
+        0.77,
+        0.86,
+        0.14,
+        0.04
+      ]
+    }
+  ],
+  "flat": [
+    {
+      "file": "pieces/picnic-blanket.png",
+      "x": 0.52,
+      "y": 0.965,
+      "baked": true
+    }
+  ]
+}

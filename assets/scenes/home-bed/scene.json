@@ -1,0 +1,88 @@
+{
+  "place": "home-bed",
+  "bg": "bg.png",
+  "walk": [
+    [
+      0.02,
+      0.76
+    ],
+    [
+      0.98,
+      0.76
+    ],
+    [
+      0.98,
+      0.97
+    ],
+    [
+      0.02,
+      0.97
+    ]
+  ],
+  "spawn": {
+    "x": 0.15,
+    "y": 0.86,
+    "face": "down"
+  },
+  "doors": [
+    {
+      "id": "bed-door",
+      "zone": [
+        0.1,
+        0.76,
+        0.1,
+        0.035
+      ],
+      "target": "home",
+      "label": "To My Home",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84,
+        "face": "down"
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "file": "pieces/bed.png",
+      "x": 0.42,
+      "y": 0.79,
+      "footprint": [
+        0.285,
+        0.76,
+        0.27,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/nightstand.png",
+      "x": 0.635,
+      "y": 0.79,
+      "footprint": [
+        0.6,
+        0.76,
+        0.07,
+        0.03
+      ]
+    },
+    {
+      "file": "pieces/dresser.png",
+      "x": 0.84,
+      "y": 0.79,
+      "footprint": [
+        0.775,
+        0.76,
+        0.13,
+        0.03
+      ]
+    }
+  ],
+  "flat": [
+    {
+      "file": "pieces/rug.png",
+      "x": 0.6,
+      "y": 0.963,
+      "baked": true
+    }
+  ]
+}
