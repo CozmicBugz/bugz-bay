@@ -48,9 +48,11 @@ var PLACES = {
   bank:         { name: "Bank",         kind: "indoor",  theme: "bank",   n: 3, wx: [.25, .75] },
   mia:          { name: "Mia's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
   leo:          { name: "Leo's House",  kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
-  "home-kitchen": { name: "Kitchen",    kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] }
+  "home-kitchen": { name: "Kitchen",    kind: "indoor",  theme: "home",   n: 1, wx: [.30, .70] },
+  "home-bed": { name: "Bedroom", kind: "indoor", theme: "home", n: 1, wx: [.30, .70] },
+  "home-yard": { name: "Yard", kind: "outdoor", theme: "home", n: 1, wx: [.30, .70] }
 };
-var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop", "mia", "leo", "home-kitchen"];
+var PLACE_ORDER = ["downtown", "neighborhood", "home", "garage", "market", "bank", "park", "beach", "cafe", "club", "arcade", "petshop", "mia", "leo", "home-kitchen", "home-bed", "home-yard"];
 var PLACE_ICON = { downtown: "🏙️", neighborhood: "🏘️", home: "🏠", garage: "🚗", market: "🛒", bank: "🏦", park: "🌳", beach: "🏖️", cafe: "☕", club: "🪩", arcade: "🕹️", petshop: "🐾" };
 
 var ITEMS = [
@@ -2418,7 +2420,7 @@ function blockedAt(u, v) {
     if (Math.abs(u - .22) < .10 && Math.abs(v - .26) < .07) return true;
     if (Math.abs(u - .80) < .06 && Math.abs(v - .32) < .06) return true;
   }
-  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
+  var placed = (typeof sceneOf === "function" && sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || []);
   for (var i = 0; i < placed.length; i++) {
     var def = itemDef(placed[i].id);
     if (!def || def.kind === "rug") continue;
@@ -3567,7 +3569,7 @@ function draw(t) {
   var k = W / 900;
   var list = [];
   /* painted scene: manifest pieces replace old placed furniture */
-  ((sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || [])).forEach(function (it) {
+  ((sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || [])).forEach(function (it) {
     var idef = itemDef(it.id);
     var isp = posOf(it);
     list.push({ t: "item", d: isp.d - (idef && idef.kind === "rug" ? .6 : 0), sp: isp, it: it });
@@ -4043,7 +4045,7 @@ stage.addEventListener("pointerdown", function (e) {
   if (shift && shift.order && distPx(shift.order, px) < 62 * k + 14) { serveOrder(); return; }
 
   /* 2) objects */
-  var placed = (sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
+  var placed = (sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || []);
   var obj = null, objD = Infinity;
   for (var j = 0; j < placed.length; j++) {
     var dd = distPx(placed[j], px);
@@ -4210,7 +4212,7 @@ stage.addEventListener("contextmenu", function (e) {
     openCtx(e.clientX, e.clientY, "🐶 Ash · " + ashTierName() + (S.ash.bond ? " · " + S.ash.bond + "❤️" : ""), ashItems);
     return;
   }
-  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
+  var placed = (typeof sceneOf === "function" && sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || []);
   var obj = null, od = Infinity;
   for (var j = 0; j < placed.length; j++) {
     var dd = distPx(placed[j], px);
@@ -4407,7 +4409,7 @@ function dance() {
   addXP(4); sfx("coin");
 }
 function sitAction() {
-  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
+  var placed = (typeof sceneOf === "function" && sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || []);
   var seat = null;
   for (var i = 0; i < placed.length; i++) {
     var d = itemDef(placed[i].id);
@@ -4421,7 +4423,7 @@ function sitAction() {
   }
 }
 function sleepButton() {
-  var placed = (typeof sceneOf === "function" && sceneOf() && S.place !== "home") ? [] : (S.placed[S.place] || []);
+  var placed = (typeof sceneOf === "function" && sceneOf() && !/^home/.test(S.place)) ? [] : (S.placed[S.place] || []);
   var bed = null;
   for (var i = 0; i < placed.length; i++) { var d = itemDef(placed[i].id); if (d && d.kind === "bed") { bed = placed[i]; break; } }
   if (bed) sleepAction(bed);
